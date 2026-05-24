@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>计算机组成原理 · 408 复习</title>
+<title>计算机组成原理 · 408 完整复习</title>
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/base.css">
 <link rel="stylesheet" href="../assets/themes/blueprint.css">
@@ -16,367 +16,866 @@
 
   <!-- 1. Cover -->
   <section class="slide" data-title="Cover">
-    <p class="kicker">408 · COMPUTER ORGANIZATION · 唐朔飞 / 白中英</p>
+    <p class="kicker">408 · COMPUTER ORGANIZATION · 唐朔飞 / 白中英 完整版</p>
     <h1 class="h1 huge anim-fade-up" data-anim="fade-up">计算机组成原理</h1>
     <h2 class="h2" style="font-weight:400;color:var(--text-2);margin-top:-8px"><span class="gradient-text">从一根线、一个门</span>，到一台能跑程序的机器。</h2>
-    <p class="lede mt-l">数据怎么编码？指令怎么执行？Cache 为什么这么快？流水线如何把吞吐做到极致？我们沿着冯诺依曼五大部件，一节一节拼起一台真实的 CPU。</p>
+    <p class="lede mt-l">28 节课，覆盖王道 8 章。从二进制编码、定点 / 浮点运算，到存储层次、Cache 算例、指令系统、CPU、流水线、总线、IO 完整链路。</p>
     <div class="label-strip">
       <span class="pill">~45 分</span>
-      <span class="pill">大题：Cache + 流水线 + 地址</span>
-      <span class="pill">小题：原反补 / IEEE 754 / 寻址</span>
+      <span class="pill">8 章 28 节</span>
+      <span class="pill">大题：Cache + 指令 + 流水线</span>
     </div>
-    <div class="deck-footer"><span class="mono">#计组 #408</span><span class="slide-number" data-current="1" data-total="14"></span></div>
+    <div class="deck-footer"><span class="mono">#计组 #408</span><span class="slide-number" data-current="1" data-total="28"></span></div>
   </section>
 
   <!-- 2. TOC -->
   <section class="slide" data-title="目录">
     <p class="kicker">// agenda</p>
-    <h2 class="h2">13 节课构建一台 CPU</h2>
-    <div class="grid g2 mt-l" style="gap:32px">
-      <ol class="steps" style="counter-reset:s 0">
-        <li>数据表示 · 进制 / 原反补 / 移码</li>
-        <li>浮点数 · IEEE 754</li>
-        <li>定点运算 · 加减乘除 / 溢出</li>
-        <li>存储层次 · SRAM / DRAM / ROM</li>
-        <li>主存与 CPU · 字扩展 / 位扩展</li>
-        <li>Cache · 三种映射 + 替换</li>
-      </ol>
-      <ol class="steps" style="counter-reset:s 6">
-        <li>指令系统 · 格式 / 寻址方式</li>
-        <li>CPU 数据通路 · 单周期 / 多周期</li>
-        <li>控制器 · 微程序 vs 硬布线</li>
-        <li>流水线 · 五段 / 冒险 / CPI</li>
-        <li>总线 · 分类 / 仲裁 / 通信</li>
-        <li>IO 系统 · 中断 / DMA / 通道</li>
-        <li>串联回顾：取指 → 执行</li>
-      </ol>
-    </div>
-    <div class="deck-footer"><span class="mono">// →/Space 翻页</span><span class="slide-number" data-current="2" data-total="14"></span></div>
-  </section>
-
-  <!-- 3. 数据表示 -->
-  <section class="slide" data-title="数据表示">
-    <p class="kicker">01 · 二进制</p>
-    <h2 class="h2">原码 / 反码 / 补码 / 移码。</h2>
-    <div class="grid g2 mt-l" style="align-items:start">
+    <h2 class="h2">28 张卡片：从 0/1 到完整计算机</h2>
+    <div class="grid g3 mt-l" style="gap:24px;font-size:13px">
       <div>
-        <h4>四种机器码（以 8 位为例）</h4>
-        <table class="cmp-table mt-s">
-          <tr><th></th><th>+0</th><th>-0</th><th>表示范围</th></tr>
-          <tr><td>原码</td><td>0 0000000</td><td>1 0000000</td><td>−127 ~ +127</td></tr>
-          <tr><td>反码</td><td>0 0000000</td><td>1 1111111</td><td>−127 ~ +127</td></tr>
-          <tr><td>补码</td><td colspan="2">唯一 0 0000000</td><td>−128 ~ +127</td></tr>
-          <tr><td>移码</td><td colspan="2">补码符号位取反</td><td>同补码</td></tr>
-        </table>
-        <h4 class="mt-l">补码运算口诀</h4>
-        <ul class="dim mt-s" style="font-size:14px;line-height:1.85">
-          <li>负数补码：原码除符号位按位取反，末位 +1</li>
-          <li>补码 → 真值：负数从补码再取一次补码</li>
-          <li>[A-B]补 = [A]补 + [-B]补，<b>符号位一起参加运算</b></li>
-        </ul>
+        <h4 style="font-size:15px">数据 & 运算</h4>
+        <ol class="steps mt-s" style="counter-reset:s 0">
+          <li>计算机性能指标</li>
+          <li>进制 + 原反补移</li>
+          <li>补码运算 + 溢出</li>
+          <li>IEEE 754 浮点</li>
+          <li>浮点运算</li>
+          <li>加法器与 CLA</li>
+          <li>原码 + Booth 乘法</li>
+          <li>定点除法</li>
+        </ol>
       </div>
       <div>
-        <h4>溢出判断（双符号位）</h4>
-        <div class="viz mt-s">
-两个正数相加得负数 → 上溢
-两个负数相加得正数 → 下溢
-
-双符号位法：
-  00 正数  01 上溢
-  11 负数  10 下溢
-
-或：异或法
-  ⊕ = C_s ⊕ C_(s-1)
-  最高位进位 ⊕ 次高位进位 = 1 即溢出</div>
-        <h4 class="mt-l">无符号 vs 有符号</h4>
-        <p class="dim" style="font-size:14px">同一组比特，含义由"如何解读符号位"决定。<br>n 位无符号：0 ~ 2ⁿ−1；n 位补码：−2ⁿ⁻¹ ~ 2ⁿ⁻¹−1。</p>
-      </div>
-    </div>
-    <div class="deck-footer"><span class="mono">关键：补码是为统一加减法发明的</span><span class="slide-number" data-current="3" data-total="14"></span></div>
-  </section>
-
-  <!-- 4. IEEE 754 -->
-  <section class="slide" data-title="IEEE 754">
-    <p class="kicker">02 · 浮点数</p>
-    <h2 class="h2">符号 · 阶码（移码）· 尾数</h2>
-    <div class="grid g2 mt-l" style="align-items:start">
-      <div>
-        <h4>单精度 32 bit · 双精度 64 bit</h4>
-        <div class="mt-s">
-          <div class="bits"><span class="s">S 1</span><span class="e">Exponent 8</span><span class="m">Mantissa 23</span></div>
-          <p class="dim mt-s" style="font-size:13px">单精度：偏置 127，规格化形式 ±1.M × 2^(E−127)</p>
-        </div>
-        <div class="mt-m">
-          <div class="bits"><span class="s">S 1</span><span class="e">Exponent 11</span><span class="m">Mantissa 52</span></div>
-          <p class="dim mt-s" style="font-size:13px">双精度：偏置 1023，±1.M × 2^(E−1023)</p>
-        </div>
-        <h4 class="mt-l">规格化要点</h4>
-        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
-          <li>尾数最高位永远是 1 → 不存（隐含位）</li>
-          <li>E = 0 且 M = 0 → 表示 ±0</li>
-          <li>E = 全 1 且 M = 0 → 表示 ±∞</li>
-          <li>E = 全 1 且 M ≠ 0 → NaN</li>
-        </ul>
+        <h4 style="font-size:15px">存储 & 指令</h4>
+        <ol class="steps mt-s" style="counter-reset:s 8">
+          <li>存储层次</li>
+          <li>SRAM / DRAM 内部</li>
+          <li>ROM 家族</li>
+          <li>主存扩展</li>
+          <li>Cache 三种映射</li>
+          <li>Cache 替换 + 写</li>
+          <li>虚拟存储与 TLB</li>
+          <li>指令格式 + 寻址</li>
+        </ol>
       </div>
       <div>
-        <h4>例：5.75 → IEEE 754 单精度</h4>
-        <pre class="code-block" style="font-size:13px">
-5.75 = 101.11(B)
-     = 1.0111 × 2^2
-
-S = 0       <span class="c">// 正数</span>
-E = 2 + 127 = 129 = 10000001
-M = 0111000_0000000_0000000_0  <span class="c">// 23 位</span>
-
-结果: 0 10000001 01110000000000000000000
-HEX :   0x40B80000</pre>
-        <h4 class="mt-l">浮点加减步骤</h4>
-        <ol class="dim mt-s" style="font-size:13.5px;line-height:1.85">
-          <li>对阶：小阶向大阶看齐（小阶尾数右移）</li>
-          <li>尾数加减</li>
-          <li>规格化（左规 / 右规）</li>
-          <li>舍入（就近偶舍入最常用）</li>
-          <li>溢出判断（阶码上溢 → ∞）</li>
+        <h4 style="font-size:15px">CPU & IO</h4>
+        <ol class="steps mt-s" style="counter-reset:s 16">
+          <li>CPU 内部结构</li>
+          <li>数据通路</li>
+          <li>控制器（硬布线/微程序）</li>
+          <li>流水线五段</li>
+          <li>流水线性能 + 冒险</li>
+          <li>总线分类</li>
+          <li>总线仲裁 / 通信</li>
+          <li>中断完整流程</li>
+          <li>IO 控制方式</li>
+          <li>整机一图回顾</li>
         </ol>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">考点：表示真值 / 计算精度</span><span class="slide-number" data-current="4" data-total="14"></span></div>
+    <div class="deck-footer"><span class="mono">// →/Space 翻页</span><span class="slide-number" data-current="2" data-total="28"></span></div>
   </section>
 
-  <!-- 5. 定点运算 -->
-  <section class="slide" data-title="定点运算">
-    <p class="kicker">03 · 加减乘除</p>
-    <h2 class="h2">从加法器开始拼出乘除。</h2>
+  <!-- 3. 性能指标 -->
+  <section class="slide" data-title="性能指标">
+    <p class="kicker">01 · 性能</p>
+    <h2 class="h2">字长 · 主频 · CPI · MIPS · MFLOPS。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
-        <h4>原码一位乘法</h4>
-        <p class="dim mt-s" style="font-size:13.5px">符号位单独异或；数值绝对值按"乘数末位决定 +X 还是 +0"逐次累加并右移。</p>
-        <h4 class="mt-m">补码一位乘（Booth）</h4>
-        <pre class="code-block" style="font-size:12.5px">
-比较 Y_n+1 · Y_n  (附加位 Y_n+1 初值 0)
-00 / 11  →  +0,    右移
-01       →  +[X]补, 右移
-10       →  −[X]补, 右移
-
-n 位补码乘需要 n 次操作 (符号自动参加)</pre>
-        <h4 class="mt-l">补码除法 · 加减交替</h4>
-        <p class="dim" style="font-size:13.5px">余数与除数同号则商 1、−Y；异号则商 0、+Y。共 n 次。</p>
+        <h4>核心定义</h4>
+        <ul class="dim mt-s" style="font-size:14px;line-height:1.9">
+          <li><b>字长</b>：CPU 一次处理的二进制位数（8/16/32/64）</li>
+          <li><b>主频 f</b>：时钟频率（Hz），周期 T = 1/f</li>
+          <li><b>CPI</b>：每条指令平均周期数</li>
+          <li><b>MIPS</b>：百万条指令/秒</li>
+          <li><b>MFLOPS</b>：百万浮点运算/秒</li>
+        </ul>
+        <h4 class="mt-l">关键公式</h4>
+        <p class="mono mt-s" style="font-size:13.5px;background:var(--surface-2);padding:12px;border-radius:8px;line-height:1.95">
+          T_程序 = 指令数 × CPI × T_时钟<br>
+          &emsp;&emsp;&emsp;= 指令数 × CPI / f<br><br>
+          MIPS = f / (CPI × 10⁶)<br>
+          加速比 S = T_old / T_new
+        </p>
       </div>
       <div>
-        <h4>溢出与进位</h4>
-        <table class="cmp-table mt-s">
-          <tr><th>情形</th><th>C（进位）</th><th>V（溢出）</th></tr>
-          <tr><td>同号相加结果异号</td><td>—</td><td>1</td></tr>
-          <tr><td>异号相加</td><td>—</td><td>0</td></tr>
-          <tr><td>无符号数加超界</td><td>1</td><td>—</td></tr>
-        </table>
-        <h4 class="mt-l">ALU 结构要素</h4>
-        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
-          <li>全加器：A ⊕ B ⊕ Cin → Sum；进位 = AB+(A⊕B)Cin</li>
-          <li>串行进位 → 时延 O(n)；先行进位 CLA → 时延 O(log n)</li>
-          <li>ALU 多功能由控制信号选择执行 +、−、AND、OR…</li>
+        <h4>Amdahl 定律</h4>
+        <p class="mono mt-s" style="font-size:13.5px;background:var(--surface-2);padding:12px;border-radius:8px;line-height:1.95">
+          S = 1 / [(1-f) + f/p]<br>
+          <span class="dim">// f: 可加速比例, p: 加速倍数</span>
+        </p>
+        <p class="dim mt-s" style="font-size:13px">例：90% 可并行，10% 串行。无论多少处理器，最大加速 = 1/0.1 = 10。</p>
+        <h4 class="mt-l">基准程序 Benchmark</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>SPEC CPU：综合整数/浮点</li>
+          <li>TPC：事务处理</li>
+          <li>Linpack：高性能计算</li>
+        </ul>
+        <h4 class="mt-m">三种地址</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>主存物理地址：内存芯片真实地址</li>
+          <li>逻辑/虚拟地址：进程视角</li>
+          <li>指令地址：取指地址</li>
         </ul>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">手算 Booth 是经典考点</span><span class="slide-number" data-current="5" data-total="14"></span></div>
+    <div class="deck-footer"><span class="mono">考点：MIPS 计算 + 加速比</span><span class="slide-number" data-current="3" data-total="28"></span></div>
   </section>
 
-  <!-- 6. 存储层次 -->
-  <section class="slide" data-title="存储层次">
-    <p class="kicker">04 · 存储</p>
-    <h2 class="h2">用"金字塔"换价格与速度的折衷。</h2>
+  <!-- 4. 进制 + 原反补 -->
+  <section class="slide" data-title="进制 + 编码">
+    <p class="kicker">02 · 数据表示</p>
+    <h2 class="h2">原码 / 反码 / 补码 / 移码（8 位为例）。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
-        <div class="viz">
-寄存器  →  Cache  →  主存  →  外存  →  磁带
+        <h4>对比表</h4>
+        <table class="cmp-table mt-s">
+          <tr><th></th><th>+0</th><th>-0</th><th>范围</th></tr>
+          <tr><td>原码</td><td>0 0000000</td><td>1 0000000</td><td>−127~+127</td></tr>
+          <tr><td>反码</td><td>0 0000000</td><td>1 1111111</td><td>−127~+127</td></tr>
+          <tr><td>补码</td><td colspan="2">唯一 0 0000000</td><td>−128~+127</td></tr>
+          <tr><td>移码</td><td colspan="2">补码符号位取反</td><td>同补码</td></tr>
+        </table>
+        <h4 class="mt-l">转换口诀</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li>正数：三码相同</li>
+          <li>负数：反码 = 原码符号位不动其余取反</li>
+          <li>负数：补码 = 反码 + 1（或原码符号位不动其余取反末位+1）</li>
+          <li>补码 → 真值：补码再取一次补码，加负号</li>
+        </ul>
+      </div>
+      <div>
+        <h4>典型转换例</h4>
+        <p class="mono" style="font-size:13.5px">x = -22 (8 位)</p>
+        <pre class="code-block" style="font-size:12.5px">
+|x| = 22 = 00010110
+原码 = 1 0010110
+反码 = 1 1101001  (除符号位取反)
+补码 = 1 1101010  (反码 +1)
+移码 = 0 1101010  (补码符号位取反)</pre>
+        <h4 class="mt-l">三种进制互换</h4>
+        <div class="viz mt-s" style="font-size:12px">
+2 → 10:  按位权展开
+2 → 16:  4 位一组
+10 → 2: 整数除 2 取余, 小数乘 2 取整
 
-向上：更快、更小、更贵
-向下：更慢、更大、更便宜
+例 0.625 → 二进制:
+  0.625 × 2 = 1.25  → 1
+  0.25  × 2 = 0.50  → 0
+  0.50  × 2 = 1.00  → 1
+结果: 0.101</div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">补码：n 位可表示比原 / 反多 1 个数</span><span class="slide-number" data-current="4" data-total="28"></span></div>
+  </section>
 
-局部性原理：
- · 时间局部性：刚用过的还会用
- · 空间局部性：附近地址会一起用
-↓
-缓存命中率 → 平均访问时间</div>
-        <h4 class="mt-m">RAM 家族</h4>
+  <!-- 5. 补码运算 + 溢出 -->
+  <section class="slide" data-title="补码运算">
+    <p class="kicker">02 · 加减乘除</p>
+    <h2 class="h2">补码加减法 + 三种溢出判定。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>补码加法规则</h4>
+        <p class="dim mt-s" style="font-size:13.5px">[A]补 + [B]补 = [A+B]补<br>[A-B]补 = [A]补 + [-B]补<br><b>符号位一起参加运算</b>，进位丢弃。</p>
+        <h4 class="mt-l">三种溢出判定</h4>
+        <table class="cmp-table mt-s">
+          <tr><th>方法</th><th>判别</th></tr>
+          <tr><td>双符号位</td><td>结果符号位为 01 → 上溢, 10 → 下溢</td></tr>
+          <tr><td>单符号位 + 进位</td><td>最高位进位 C_s ≠ 次高位进位 C_{s-1} → 溢出</td></tr>
+          <tr><td>OF 标志</td><td>同号相加，结果异号 → 溢出</td></tr>
+        </table>
+        <h4 class="mt-l">实例</h4>
+        <pre class="code-block" style="font-size:12.5px">
+A = +120 = 01111000
+B = +50  = 00110010
+A+B  =    10101010 (= -86?)
+真值: 120+50 = 170 &gt; 127 → 溢出!
+双符: 0 0|1111000 + 0 0|0110010
+       = 0 1|0101010 → 01 上溢</pre>
+      </div>
+      <div>
+        <h4>定点小数 vs 整数</h4>
+        <p class="dim mt-s" style="font-size:13.5px">定点表示：小数点位置约定，硬件不存。<br><b>定点纯整数</b>：小数点在最低位之右<br><b>定点纯小数</b>：小数点在符号位之右</p>
+        <h4 class="mt-l">逻辑移位 vs 算术移位</h4>
+        <table class="cmp-table mt-s">
+          <tr><th></th><th>左移</th><th>右移</th></tr>
+          <tr><td>逻辑</td><td>末补 0</td><td>首补 0</td></tr>
+          <tr><td>算术 (原码)</td><td>符号位不变,末补 0</td><td>符号位不变,首补 0</td></tr>
+          <tr><td>算术 (补码)</td><td>符号位不变,末补 0</td><td>符号位不变,首补符号位</td></tr>
+          <tr><td>意义</td><td>×2 (溢出注意)</td><td>÷2</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">溢出判定：双符 / 异或法</span><span class="slide-number" data-current="5" data-total="28"></span></div>
+  </section>
+
+  <!-- 6. IEEE 754 -->
+  <section class="slide" data-title="IEEE 754">
+    <p class="kicker">03 · 浮点</p>
+    <h2 class="h2">符号 · 阶码（移码）· 尾数</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>三种规格</h4>
+        <p class="dim mt-s" style="font-size:13px">单精度 32 bit：S(1) | E(8) | M(23)，偏置 127</p>
+        <p class="dim" style="font-size:13px">双精度 64 bit：S(1) | E(11) | M(52)，偏置 1023</p>
+        <h4 class="mt-l">规格化数</h4>
+        <p class="mono mt-s" style="font-size:14px;background:var(--surface-2);padding:12px;border-radius:8px">
+          值 = (−1)^S × 1.M × 2^(E−bias)
+        </p>
+        <p class="dim mt-s" style="font-size:13px">尾数最高位"1"隐含不存 → 多 1 位精度。</p>
+        <h4 class="mt-m">四种特殊值</h4>
+        <table class="cmp-table mt-s">
+          <tr><th>E</th><th>M</th><th>意义</th></tr>
+          <tr><td>00…0</td><td>0</td><td>±0</td></tr>
+          <tr><td>00…0</td><td>≠0</td><td>非规格化数（接近 0）</td></tr>
+          <tr><td>11…1</td><td>0</td><td>±∞</td></tr>
+          <tr><td>11…1</td><td>≠0</td><td>NaN</td></tr>
+        </table>
+      </div>
+      <div>
+        <h4>完整算例：5.75 → IEEE 754 单精度</h4>
+        <pre class="code-block" style="font-size:12.5px">
+5.75 = 101.11(二)
+     = 1.0111 × 2²
+
+S = 0
+E = 2 + 127 = 129 = 10000001
+M = 0111000_0000000_0000000 0  (23位)
+
+结果: 0 10000001 01110000...0
+HEX:  0x40B80000
+
+反过来: 0xC2820000 是多少?
+S=1, E=10000101=133, M=00000100...0
+值 = -1.0000100... × 2^(133-127)
+   = -1.03125 × 64
+   = -66.0</pre>
+        <h4 class="mt-m">表示范围</h4>
+        <p class="mono mt-s" style="font-size:12.5px;background:var(--surface-2);padding:10px;border-radius:8px">
+          单精度最大 ≈ 3.4×10³⁸<br>
+          单精度最小（规格化）≈ 1.18×10⁻³⁸<br>
+          精度 ≈ 7 位十进制
+        </p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">大题：互转 / 求真值</span><span class="slide-number" data-current="6" data-total="28"></span></div>
+  </section>
+
+  <!-- 7. 浮点运算 -->
+  <section class="slide" data-title="浮点运算">
+    <p class="kicker">03 · 浮点</p>
+    <h2 class="h2">对阶 → 尾数运算 → 规格化 → 舍入。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>加减法 5 步</h4>
+        <ol class="steps mt-s" style="counter-reset:s 0">
+          <li>对阶：<b>小阶向大阶看齐</b>（小阶尾数右移，阶码加）</li>
+          <li>尾数求和（差）</li>
+          <li>规格化：左规 / 右规<br>左规：尾数首两位异号，左移 + 阶码减<br>右规：尾数溢出，右移 + 阶码加</li>
+          <li>舍入：就近偶舍入、0 舍 1 入</li>
+          <li>溢出判断：阶码上溢 → ∞</li>
+        </ol>
+      </div>
+      <div>
+        <h4>实例</h4>
+        <pre class="code-block" style="font-size:12px">
+A = 0.1101 × 2^011
+B = 0.1011 × 2^001
+
+step1 对阶: B → 0.001011 × 2^011
+step2 加:   0.1101    0
+          + 0.001011  0
+          = 0.111111  0
+
+step3 规格化: 已规格化
+step4 舍入:   保持 0.1111 (4 位)
+step5 溢出:   无
+
+结果 = 0.1111 × 2^011</pre>
+        <h4 class="mt-m">乘除法</h4>
+        <p class="dim mt-s" style="font-size:13px">乘法：阶码相加，尾数相乘，结果规格化。<br>除法：阶码相减，尾数相除，结果规格化。</p>
+        <h4 class="mt-m">舍入方式</h4>
+        <ul class="dim mt-s" style="font-size:12.5px;line-height:1.85">
+          <li><b>就近偶</b>：默认；中间数向偶数舍</li>
+          <li>朝零 / 朝正无穷 / 朝负无穷</li>
+          <li>0 舍 1 入：截断高位为 1 时+1</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">"小阶向大阶看齐"</span><span class="slide-number" data-current="7" data-total="28"></span></div>
+  </section>
+
+  <!-- 8. 加法器 / 全加器 -->
+  <section class="slide" data-title="加法器 / CLA">
+    <p class="kicker">04 · ALU 内部</p>
+    <h2 class="h2">从全加器到 CLA 先行进位。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>半加器 vs 全加器</h4>
+        <table class="cmp-table mt-s">
+          <tr><th></th><th>半加器</th><th>全加器</th></tr>
+          <tr><td>输入</td><td>A, B</td><td>A, B, Cin</td></tr>
+          <tr><td>Sum</td><td>A⊕B</td><td>A⊕B⊕Cin</td></tr>
+          <tr><td>Cout</td><td>AB</td><td>AB + (A⊕B)Cin</td></tr>
+        </table>
+        <h4 class="mt-l">串行进位 CRA</h4>
+        <p class="dim mt-s" style="font-size:13.5px">n 个全加器首尾串接，C_i+1 = G_i + P_i · C_i。<br>延迟 O(n)，每级 2 个门级延迟。</p>
+        <p class="mono mt-s" style="font-size:13px;background:var(--surface-2);padding:10px;border-radius:8px">
+          G_i = A_i · B_i &nbsp;<span class="dim">// 生成</span><br>
+          P_i = A_i ⊕ B_i &nbsp;<span class="dim">// 传播</span>
+        </p>
+      </div>
+      <div>
+        <h4>先行进位 CLA</h4>
+        <p class="dim mt-s" style="font-size:13.5px">把 C_i+1 完全用 G_0..G_i、P_0..P_i、C_0 展开 → 不再依赖前一级。</p>
+        <p class="mono mt-s" style="font-size:12.5px;background:var(--surface-2);padding:10px;border-radius:8px;line-height:1.85">
+          C₁ = G₀ + P₀·C₀<br>
+          C₂ = G₁ + P₁·G₀ + P₁·P₀·C₀<br>
+          C₃ = G₂ + P₂·G₁ + P₂·P₁·G₀ + …
+        </p>
+        <p class="dim mt-s" style="font-size:13px">单级 CLA 不可能做得很大（指数级门数）。实际：4 位一组 CLA，组间再 CLA → O(log n) 延迟。</p>
+        <h4 class="mt-l">ALU 结构</h4>
+        <p class="dim mt-s" style="font-size:13px">ALU = 加法器 + 控制信号选择运算（+ / − / AND / OR / XOR）。复杂运算（×/÷）由多个加减循环完成。</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">CLA = 加法器变快的关键</span><span class="slide-number" data-current="8" data-total="28"></span></div>
+  </section>
+
+  <!-- 9. 原码 + Booth -->
+  <section class="slide" data-title="原码 + Booth 乘法">
+    <p class="kicker">05 · 乘法</p>
+    <h2 class="h2">原码一位乘 + 补码 Booth。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>原码一位乘</h4>
+        <ol class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>符号位单独 XOR 决定结果符号</li>
+          <li>数值部分按绝对值乘</li>
+          <li>初始部分积 = 0；乘数末位为 1 → +|X|，否则 +0</li>
+          <li>部分积逻辑右移 1 位</li>
+          <li>n 位乘数循环 n 次</li>
+        </ol>
+        <p class="mono mt-s" style="font-size:13px">X = 0.1101, Y = 0.1011</p>
+        <pre class="code-block" style="font-size:12px">
+部分积      乘数
+00.0000   1011
++ X=0.1101
+00.1101 → 右移
+00.01101  1101.1...    Y末位1→+X
++ X
+01.00111 → 右移
+00.10011 11.01...      Y末位1→+X
++ X
+01.01111 → 右移
+00.101111 1.110...     Y末位0→不加
++ 0
+00.101111 → 右移
+00.0101111  1.1110     Y末位1→+X
++ X
+01.0010111 → 右移
+00.10010111  完成
+
+结果: +0.10001111  (5/8 × 11/16)</pre>
+      </div>
+      <div>
+        <h4>Booth 补码乘法</h4>
+        <p class="dim mt-s" style="font-size:13.5px">乘数末尾加附加位 Y_n+1 = 0。每次比较 (Y_n, Y_n+1)：</p>
+        <table class="cmp-table mt-s">
+          <tr><th>Y_n Y_n+1</th><th>操作</th></tr>
+          <tr><td>0 0 / 1 1</td><td>+0, 右移</td></tr>
+          <tr><td>0 1</td><td>+[X]补, 右移</td></tr>
+          <tr><td>1 0</td><td>−[X]补 = +[-X]补, 右移</td></tr>
+        </table>
+        <p class="dim mt-s" style="font-size:13px">n 位补码乘 → n 次操作（自动处理符号）。结果即直接为乘积补码。</p>
+        <h4 class="mt-l">两位 Booth</h4>
+        <p class="dim mt-s" style="font-size:13px">同时看 3 位 (Y_n−1, Y_n, Y_n+1)，每次右移 2 位 → 减半操作次数。实际硬件常用。</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">Booth 是经典考题</span><span class="slide-number" data-current="9" data-total="28"></span></div>
+  </section>
+
+  <!-- 10. 除法 -->
+  <section class="slide" data-title="定点除法">
+    <p class="kicker">05 · 除法</p>
+    <h2 class="h2">恢复余数 vs 加减交替。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>原码恢复余数法</h4>
+        <ol class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>余数 R = 被除数 X</li>
+          <li>R = R − Y</li>
+          <li>若 R ≥ 0：商位 = 1</li>
+          <li>若 R &lt; 0：商位 = 0，<b>恢复 R = R + Y</b></li>
+          <li>R 左移一位</li>
+          <li>循环 n 次</li>
+        </ol>
+        <p class="dim mt-s" style="font-size:13px">缺点：恢复操作浪费时间；步骤数不定。</p>
+      </div>
+      <div>
+        <h4>加减交替法（不恢复余数）</h4>
+        <ol class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>余数 R 与除数 Y 同号 → 商 1，R = R − Y</li>
+          <li>余数 R 与除数 Y 异号 → 商 0，R = R + Y</li>
+          <li>每次 R 左移一位</li>
+          <li>n 步后得到 n 位商</li>
+          <li>最后若末位上商 0，可加 Y 恢复正余数</li>
+        </ol>
+        <p class="dim mt-s" style="font-size:13px">优点：步骤数固定，硬件实现简洁。补码除法的标准算法。</p>
+        <h4 class="mt-l">除法溢出</h4>
+        <p class="dim mt-s" style="font-size:13px">商超出表示范围（如 0.X / 0.Y 商 ≥ 1）→ 触发溢出异常。</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">加减交替 = 不恢复余数</span><span class="slide-number" data-current="10" data-total="28"></span></div>
+  </section>
+
+  <!-- 11. 存储层次 -->
+  <section class="slide" data-title="存储层次">
+    <p class="kicker">06 · 存储</p>
+    <h2 class="h2">金字塔 + 局部性原理 = 高速 / 大容量错觉。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <div class="viz mt-s" style="font-size:12px">
+寄存器  ←→  ns       数十字节
+Cache    ←→  ns       数十 MB
+TLB      ←→  ns       数百项
+主存      ←→  100ns    GB
+SSD       ←→  μs       TB
+HDD       ←→  ms       TB
+
+向上: 快、小、贵
+向下: 慢、大、便宜</div>
+        <h4 class="mt-l">局部性原理</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li><b>时间局部性</b>：刚访问的近期还会用</li>
+          <li><b>空间局部性</b>：附近地址会被一起用</li>
+          <li>循环、数组遍历、子程序 → 局部性强</li>
+          <li>随机访问 → 局部性差，Cache 无效</li>
+        </ul>
+      </div>
+      <div>
+        <h4>三级存储观点</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li><b>Cache-主存</b>：硬件管理，对编程透明</li>
+          <li><b>主存-辅存（虚拟存储）</b>：硬件+OS 共同管，对编程透明</li>
+          <li><b>主存-辅存（文件系统）</b>：OS 管，编程感知</li>
+        </ul>
+        <h4 class="mt-l">三种存储分类</h4>
+        <table class="cmp-table mt-s">
+          <tr><th>按介质</th><td>半导体 / 磁表面 / 光</td></tr>
+          <tr><th>按存取方式</th><td>RAM (随机) / 顺序 (磁带) / 直接 (磁盘)</td></tr>
+          <tr><th>易失性</th><td>RAM 易失 / ROM 不易失</td></tr>
+          <tr><th>可改写</th><td>RAM 可改 / ROM 多次改 / 只读</td></tr>
+        </table>
+        <p class="dim mt-s" style="font-size:13px">CPU 访问主存的两个指标：<b>带宽</b>（每秒字节）+ <b>访存时间</b>。</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">局部性是 Cache 的灵魂</span><span class="slide-number" data-current="11" data-total="28"></span></div>
+  </section>
+
+  <!-- 12. SRAM / DRAM -->
+  <section class="slide" data-title="SRAM / DRAM">
+    <p class="kicker">06 · 半导体存储器</p>
+    <h2 class="h2">触发器 vs 电容：两种主存技术。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
         <table class="cmp-table mt-s">
           <tr><th></th><th>SRAM</th><th>DRAM</th></tr>
-          <tr><td>存储元</td><td>触发器</td><td>电容</td></tr>
-          <tr><td>是否刷新</td><td>否</td><td>需要（2 ms 内）</td></tr>
-          <tr><td>速度</td><td>快</td><td>慢</td></tr>
-          <tr><td>密度</td><td>低</td><td>高</td></tr>
-          <tr><td>用途</td><td>Cache</td><td>主存</td></tr>
+          <tr><td>存储元</td><td>双稳态触发器（6T）</td><td>电容（1T1C）</td></tr>
+          <tr><td>每位元件</td><td>6 个晶体管</td><td>1 个晶体管 + 1 电容</td></tr>
+          <tr><td>速度</td><td>快（几 ns）</td><td>慢（几十 ns）</td></tr>
+          <tr><td>密度</td><td>低</td><td>高 (~4 倍)</td></tr>
+          <tr><td>是否刷新</td><td>否</td><td>需要（电荷会泄漏）</td></tr>
+          <tr><td>功耗</td><td>低（静态）</td><td>较高（刷新）</td></tr>
+          <tr><td>价格</td><td>贵</td><td>便宜</td></tr>
+          <tr><td>用途</td><td>Cache、寄存器</td><td>主存（DDR）</td></tr>
         </table>
       </div>
       <div>
-        <h4>DRAM 刷新方式</h4>
-        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
-          <li><b>集中</b>：每隔 2 ms 集中刷一遍 → 出现"死区"</li>
-          <li><b>分散</b>：每次访存后刷一行 → 周期变长</li>
-          <li><b>异步</b>：每行单独周期 2 ms 内刷一次 → 折中</li>
+        <h4>DRAM 刷新</h4>
+        <p class="dim mt-s" style="font-size:13.5px">每隔 2 ms 必须刷一遍（电容电荷保持时间）。3 种方式：</p>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li><b>集中刷新</b>：每 2 ms 内集中刷一段时间（停止访存的"死区"）</li>
+          <li><b>分散刷新</b>：每次访存后顺便刷一行 → 访存周期变长</li>
+          <li><b>异步刷新</b>：每行单独定时 → 折中</li>
         </ul>
-        <h4 class="mt-l">ROM 家族</h4>
-        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
-          <li>掩膜 ROM：出厂决定，最便宜</li>
-          <li>PROM：一次性熔丝</li>
-          <li>EPROM：紫外线擦除</li>
-          <li>EEPROM / Flash：电擦写，BIOS / SSD</li>
-        </ul>
-        <h4 class="mt-m">主存扩展</h4>
-        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
-          <li><b>位扩展</b>：每个字位数不够 → 多片并行（共用地址）</li>
-          <li><b>字扩展</b>：字数不够 → 多片串接（共用数据线，地址多一位选片）</li>
-          <li><b>字位扩展</b>：两者结合</li>
-        </ul>
+        <p class="dim mt-s" style="font-size:13px">若主存有 128 行 → 集中需 128 × 0.5μs = 64μs"死区"；分散将访存周期从 0.5μs 增至 1μs。</p>
+        <h4 class="mt-l">DRAM 行列地址复用</h4>
+        <p class="dim mt-s" style="font-size:13px">为减少地址引脚，DRAM 把地址分行 / 列两次发送（RAS / CAS 选通信号）。</p>
+        <h4 class="mt-m">现代 DRAM</h4>
+        <p class="dim mt-s" style="font-size:13px">SDRAM → DDR → DDR2/3/4/5；带宽提升靠预取 + 并行 bank。</p>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">考点：芯片选择 + 扩展计算</span><span class="slide-number" data-current="6" data-total="14"></span></div>
+    <div class="deck-footer"><span class="mono">SRAM 快不刷新；DRAM 大要刷新</span><span class="slide-number" data-current="12" data-total="28"></span></div>
   </section>
 
-  <!-- 7. Cache -->
-  <section class="slide" data-title="Cache">
-    <p class="kicker">05 · Cache</p>
-    <h2 class="h2">三种映射 · 三种替换 · 两种写策略。</h2>
+  <!-- 13. ROM -->
+  <section class="slide" data-title="ROM 家族">
+    <p class="kicker">06 · ROM</p>
+    <h2 class="h2">五种 ROM 各自的"擦写性"。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <table class="cmp-table mt-s">
+          <tr><th>类型</th><th>编程方式</th><th>擦写</th></tr>
+          <tr><td>掩膜 ROM</td><td>出厂时光刻</td><td>不可改</td></tr>
+          <tr><td>PROM</td><td>一次性熔丝</td><td>仅写一次</td></tr>
+          <tr><td>EPROM</td><td>电写紫外擦</td><td>可重复</td></tr>
+          <tr><td>EEPROM</td><td>电写电擦</td><td>可按字节擦</td></tr>
+          <tr><td>Flash</td><td>电写电擦</td><td>按块擦</td></tr>
+        </table>
+        <h4 class="mt-l">应用场景</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>掩膜：大量生产的固件</li>
+          <li>EEPROM：BIOS / 配置数据</li>
+          <li>Flash：SSD / U 盘 / 手机存储</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Flash 内部</h4>
+        <p class="dim mt-s" style="font-size:13.5px">NOR Flash：按字节访问，可直接执行代码（XIP）；常用于 BIOS。<br>NAND Flash：按页 / 块访问，密度高；用于 SSD、U 盘。</p>
+        <h4 class="mt-l">SSD vs HDD</h4>
+        <table class="cmp-table mt-s">
+          <tr><th></th><th>HDD</th><th>SSD</th></tr>
+          <tr><td>介质</td><td>磁盘</td><td>NAND Flash</td></tr>
+          <tr><td>随机读</td><td>~10ms</td><td>~50μs</td></tr>
+          <tr><td>抗振</td><td>差</td><td>好</td></tr>
+          <tr><td>寿命</td><td>长（机械）</td><td>有写次数限制（磨损）</td></tr>
+          <tr><td>FTL</td><td>无</td><td>有（闪存翻译层 + 磨损均衡）</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">EEPROM 字节擦；Flash 块擦</span><span class="slide-number" data-current="13" data-total="28"></span></div>
+  </section>
+
+  <!-- 14. 主存扩展 -->
+  <section class="slide" data-title="主存扩展">
+    <p class="kicker">06 · 容量扩展</p>
+    <h2 class="h2">位扩展 · 字扩展 · 字位扩展。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>位扩展</h4>
+        <p class="dim mt-s" style="font-size:13.5px">每字位数不够 → 多片<b>并行</b>组合。共用地址线，各管自己的数据位。</p>
+        <div class="viz mt-s" style="font-size:12px">
+8K×4 → 扩成 8K×8：用两片
+                  A0~A12 同时给两片
+                  片1 → D0~D3
+                  片2 → D4~D7</div>
+        <h4 class="mt-m">字扩展</h4>
+        <p class="dim mt-s" style="font-size:13.5px">字数不够 → 多片<b>串接</b>。共用数据线，地址多出的高位用来选片（片选信号）。</p>
+        <div class="viz mt-s" style="font-size:12px">
+8K×8 → 扩成 16K×8：用两片
+                   A0~A12 给两片
+                   A13 → 译码器 → CS₁/CS₂
+                   D0~D7 共享</div>
+      </div>
+      <div>
+        <h4>字位扩展（同时）</h4>
+        <p class="dim mt-s" style="font-size:13.5px">例：用 1K×4 芯片，组成 4K×8 主存。</p>
+        <p class="mono mt-s" style="font-size:13px;background:var(--surface-2);padding:12px;border-radius:8px">
+          需芯片数 = (4K/1K) × (8/4) = 4 × 2 = 8 片<br>
+          每两片并联补位（8 位）<br>
+          四组串联补字（4K）<br>
+          A0~A9 给所有片；A10A11 译码片选
+        </p>
+        <h4 class="mt-l">译码器</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>线选法：每片用一根高位线选；浪费</li>
+          <li>译码法：用 2-4、3-8 译码器分配片选</li>
+          <li>n 选 1：log₂n 根地址线 → n 片</li>
+        </ul>
+        <h4 class="mt-m">CPU ↔ 主存接口</h4>
+        <p class="dim mt-s" style="font-size:13px">CPU 通过 MAR 给地址、MDR 给/收数据、读/写控制线发命令；主存通过 DRDY 应答。</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">字扩展用片选；位扩展并联</span><span class="slide-number" data-current="14" data-total="28"></span></div>
+  </section>
+
+  <!-- 15. Cache 映射 -->
+  <section class="slide" data-title="Cache 三种映射">
+    <p class="kicker">07 · Cache</p>
+    <h2 class="h2">直接 / 全相联 / 组相联 + 地址划分。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
         <h4>地址划分</h4>
-        <div class="viz mt-s" style="font-size:12.5px">
-主存地址  =  Tag | Cache 行号 | 块内地址
+        <p class="dim mt-s" style="font-size:13.5px">主存地址 = 块地址 + 块内偏移；块地址再分：</p>
+        <div class="viz mt-s" style="font-size:12px">
+全相联:  Tag                |  块内
+直接:    Tag |  Cache 行号  |  块内
+组相联:  Tag |  组号        |  块内
 
-全相联：     Tag |       —     | 块内
-直接：       Tag | Cache 行号 | 块内
-组相联：     Tag |   组号       | 块内
+例: 主存 1M, Cache 32KB, 块 32B
+   主存地址 20 位
+   块大小 = 2⁵ → 块内 5 位
+   块数 = 2¹⁵ 个 Cache 块
+        2¹⁵ 个块号
 
-  · 直接：模运算 i = j mod m，硬件简单，但抖动
-  · 全相联：自由放置，电路最复杂
-  · 组相联（最常用）：组间直接，组内全相联</div>
-        <h4 class="mt-m">替换算法</h4>
-        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
-          <li><b>随机</b>：实现简单</li>
-          <li><b>FIFO</b>：进入早的先走</li>
-          <li><b>LRU</b>：最近最久未使用（性能好，常用）</li>
-          <li><b>LFU</b>：最不常用</li>
-        </ul>
+直接映射: 行号 = 块号 mod (Cache 块数 = 1024)
+         = 10 位 → Tag = 5 位
+全相联:   Tag 完整 15 位
+4 路组相联: 组数 = 1024/4 = 256
+          组号 7 位, Tag 8 位</div>
+      </div>
+      <div>
+        <h4>对比</h4>
+        <table class="cmp-table mt-s">
+          <tr><th></th><th>直接</th><th>全相联</th><th>组相联</th></tr>
+          <tr><td>放置自由度</td><td>固定</td><td>任意</td><td>组内任意</td></tr>
+          <tr><td>查找</td><td>1 次</td><td>n 次并行</td><td>组内并行</td></tr>
+          <tr><td>电路复杂</td><td>低</td><td>高</td><td>中</td></tr>
+          <tr><td>冲突</td><td>抖动严重</td><td>无</td><td>较少</td></tr>
+        </table>
+        <p class="dim mt-s" style="font-size:13px">实际系统多用 <b>4 路 / 8 路组相联</b>，在自由度和电路复杂度间折中。</p>
+        <h4 class="mt-l">命中率公式</h4>
+        <p class="mono mt-s" style="font-size:13.5px;background:var(--surface-2);padding:12px;border-radius:8px">
+          T_avg = h·t_c + (1−h)·t_m<br>
+          <span class="dim">// h 命中率, t_c Cache 时间, t_m 主存时间</span>
+        </p>
+        <p class="dim mt-s" style="font-size:13px">例：h=0.95, t_c=2ns, t_m=100ns → T = 0.95·2 + 0.05·100 = 6.9 ns</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">大题：地址划分 + 命中率</span><span class="slide-number" data-current="15" data-total="28"></span></div>
+  </section>
+
+  <!-- 16. Cache 替换 + 写 -->
+  <section class="slide" data-title="Cache 替换 / 写">
+    <p class="kicker">07 · 替换与一致</p>
+    <h2 class="h2">3 种替换 + 2 种写策略。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>替换算法</h4>
+        <table class="cmp-table mt-s">
+          <tr><th>算法</th><th>策略</th><th>特点</th></tr>
+          <tr><td>随机</td><td>随机选一行替换</td><td>硬件最简单</td></tr>
+          <tr><td>FIFO</td><td>替换最早调入</td><td>有 Belady</td></tr>
+          <tr><td>LRU</td><td>替换最近最久未用</td><td>性能好，硬件复杂</td></tr>
+          <tr><td>LFU</td><td>替换最少使用</td><td>需计数器</td></tr>
+        </table>
+        <p class="dim mt-s" style="font-size:13px">直接映射不需要替换算法（位置已固定）；只有全 / 组相联需要。</p>
       </div>
       <div>
         <h4>写策略</h4>
         <table class="cmp-table mt-s">
           <tr><th></th><th>Write-through</th><th>Write-back</th></tr>
-          <tr><td>写时</td><td>同时写 Cache + 主存</td><td>只写 Cache，置 dirty 位</td></tr>
-          <tr><td>替换时</td><td>无需写回</td><td>dirty=1 才写回</td></tr>
-          <tr><td>一致性</td><td>立即一致</td><td>滞后</td></tr>
-          <tr><td>性能</td><td>慢，但简单</td><td>快，复杂</td></tr>
+          <tr><td>写时</td><td>同时写 Cache + 主存</td><td>只写 Cache，置 dirty</td></tr>
+          <tr><td>替换</td><td>不写回</td><td>dirty=1 才写回</td></tr>
+          <tr><td>多处理一致性</td><td>容易</td><td>需缓存一致性协议</td></tr>
+          <tr><td>性能</td><td>每写都慢</td><td>积攒成块写</td></tr>
         </table>
-        <p class="dim mt-s" style="font-size:13px">写不命中：写分配（先调入再写）vs 非写分配（直接写主存）。<br>常组合：Write-back + 写分配 / Write-through + 非写分配。</p>
-        <h4 class="mt-l">平均访问时间</h4>
-        <p class="mono mt-s" style="background:var(--surface-2);padding:12px;border-radius:8px;font-size:14px">
-          T = h·t_c + (1−h)·t_m<br>
-          <span class="dim">h = 命中率, t_c Cache 访问, t_m 主存访问</span>
-        </p>
+        <h4 class="mt-l">写不命中</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li><b>写分配</b>：先把块调入 Cache 再写</li>
+          <li><b>非写分配</b>：直接写主存</li>
+          <li>常组合：<b>WB + 写分配</b>（块未来要读）<br>&emsp;&emsp;&emsp;&emsp;<b>WT + 非写分配</b></li>
+        </ul>
+        <h4 class="mt-m">多核一致性</h4>
+        <p class="dim mt-s" style="font-size:13px">MESI 协议：每行有 Modified / Exclusive / Shared / Invalid 状态；总线监听（snooping）。</p>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">大题：算地址划分、命中率</span><span class="slide-number" data-current="7" data-total="14"></span></div>
+    <div class="deck-footer"><span class="mono">写策略影响一致性</span><span class="slide-number" data-current="16" data-total="28"></span></div>
   </section>
 
-  <!-- 8. 指令系统 -->
+  <!-- 17. 虚拟存储 -->
+  <section class="slide" data-title="虚拟存储">
+    <p class="kicker">08 · 虚拟存储</p>
+    <h2 class="h2">从硬件视角看 TLB 与页表。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>地址变换硬件流程</h4>
+        <ol class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li>CPU 发出虚拟地址 (P, d)</li>
+          <li>查 TLB：命中 → 直接得 PFN，访存</li>
+          <li>TLB 未命中 → 查内存页表</li>
+          <li>页表命中且 V=1 → 更新 TLB → 访存</li>
+          <li>V=0 → 缺页中断 → OS 处理</li>
+          <li>访存前还要查 Cache</li>
+        </ol>
+        <h4 class="mt-l">EAT 公式</h4>
+        <p class="mono mt-s" style="font-size:13px;background:var(--surface-2);padding:10px;border-radius:8px;line-height:1.85">
+          假设 TLB 命中率 h，未命中需两次访存：<br>
+          EAT = h·(t_TLB + t_mem) + (1−h)·(t_TLB + 2·t_mem)
+        </p>
+        <p class="dim mt-s" style="font-size:13px">实测：x86 TLB 64-1024 项，命中率 &gt; 99%。</p>
+      </div>
+      <div>
+        <h4>段页式硬件</h4>
+        <div class="viz mt-s" style="font-size:12px">
+逻辑 = 段号 S | 段内页号 P | 页内偏移 d
+
+S → 段表 → 段内页表起址
+   (同时验证 S &lt; 段表长度)
+P → 页表 → 物理块号 F
+   (检查页号 &lt; 段长 / 页大小)
+物理 = F | d
+
+带 TLB: 同时缓存 (S, P) → F 映射</div>
+        <h4 class="mt-m">TLB / Cache / 主存关系</h4>
+        <table class="cmp-table mt-s">
+          <tr><th>目的</th><th>缓存什么</th></tr>
+          <tr><td>TLB</td><td>页表项（虚 → 物理）</td></tr>
+          <tr><td>Cache</td><td>主存数据 / 指令</td></tr>
+          <tr><td>主存</td><td>磁盘上的页 / 段</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">TLB 命中率影响 EAT</span><span class="slide-number" data-current="17" data-total="28"></span></div>
+  </section>
+
+  <!-- 18. 指令系统 -->
   <section class="slide" data-title="指令系统">
-    <p class="kicker">06 · 指令</p>
-    <h2 class="h2">CPU 听得懂的语言。</h2>
+    <p class="kicker">09 · 指令</p>
+    <h2 class="h2">指令格式 + 9 种寻址方式。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
         <h4>指令格式</h4>
-        <div class="viz mt-s" style="font-size:12.5px">
-| OPCODE | 操作数 1 | 操作数 2 | … |
-
-三地址：     OP, Rs1, Rs2, Rd
-二地址：     OP, dst, src
-一地址：     OP, addr (用累加器)
-零地址：     OP   (栈式 / NOP)
-
-定长 / 变长 / 扩展操作码</div>
-        <h4 class="mt-m">CISC vs RISC</h4>
-        <table class="cmp-table mt-s">
-          <tr><th></th><th>CISC</th><th>RISC</th></tr>
-          <tr><td>指令数</td><td>多</td><td>少</td></tr>
-          <tr><td>长度</td><td>变长</td><td>定长</td></tr>
-          <tr><td>寻址</td><td>多种</td><td>少且简单</td></tr>
-          <tr><td>访存</td><td>多种指令可访存</td><td>仅 load / store</td></tr>
-          <tr><td>实现</td><td>微程序</td><td>硬布线 + 流水线</td></tr>
-          <tr><td>例</td><td>x86</td><td>ARM, RISC-V, MIPS</td></tr>
-        </table>
+        <p class="dim mt-s" style="font-size:13.5px">操作码 OP + 地址码。按地址数分：</p>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li><b>三地址</b>：OP, A₁, A₂, A₃（A₁ ⊕ A₂ → A₃）</li>
+          <li><b>二地址</b>：OP, dst, src（dst ← dst ⊕ src）</li>
+          <li><b>一地址</b>：OP, A（隐含累加器：AC ← AC ⊕ A）</li>
+          <li><b>零地址</b>：OP（栈式 / NOP / HALT）</li>
+        </ul>
+        <h4 class="mt-l">操作码扩展</h4>
+        <p class="dim mt-s" style="font-size:13.5px">定长操作码无法兼顾"指令数多"与"地址位长"。扩展法：<br>· 短地址指令用长 OP（少地址腾出位给 OP）<br>· 长地址指令用短 OP</p>
+        <p class="dim mt-s" style="font-size:13px">例：4 位 OP + 12 位地址（三地址 4 位 × 3）。当 OP=1111 时表示扩展，剩下用次 4 位再做选择。</p>
       </div>
       <div>
-        <h4>常见寻址方式</h4>
+        <h4>9 种寻址方式</h4>
         <table class="cmp-table mt-s">
-          <tr><th>方式</th><th>EA</th><th>用途</th></tr>
-          <tr><td>立即寻址</td><td>操作数即在指令中</td><td>常数</td></tr>
-          <tr><td>直接寻址</td><td>EA = A</td><td>固定地址</td></tr>
-          <tr><td>间接寻址</td><td>EA = (A)</td><td>跳转表</td></tr>
-          <tr><td>寄存器</td><td>R</td><td>最快</td></tr>
+          <tr><th>方式</th><th>EA 计算</th><th>用途</th></tr>
+          <tr><td>立即</td><td>A 本身就是数</td><td>常数</td></tr>
+          <tr><td>直接</td><td>EA = A</td><td>定位变量</td></tr>
+          <tr><td>间接</td><td>EA = (A)</td><td>跳转表</td></tr>
+          <tr><td>寄存器</td><td>R 本身存数</td><td>最快</td></tr>
           <tr><td>寄存器间接</td><td>EA = (R)</td><td>指针</td></tr>
-          <tr><td>相对寻址</td><td>EA = PC + A</td><td>转移指令</td></tr>
-          <tr><td>基址寻址</td><td>EA = BR + A</td><td>程序定位</td></tr>
-          <tr><td>变址寻址</td><td>EA = IX + A</td><td>数组遍历</td></tr>
-          <tr><td>堆栈寻址</td><td>SP 隐含</td><td>函数调用</td></tr>
+          <tr><td>相对</td><td>EA = PC + A</td><td>跳转、循环</td></tr>
+          <tr><td>基址</td><td>EA = BR + A</td><td>程序定位</td></tr>
+          <tr><td>变址</td><td>EA = IX + A</td><td>数组访问</td></tr>
+          <tr><td>堆栈</td><td>SP 隐含</td><td>函数调用</td></tr>
         </table>
-        <p class="dim mt-s" style="font-size:13px">📌 区分：基址 = 程序定位（OS 改 BR）；变址 = 用户访问数组（程序改 IX）。</p>
+        <p class="dim mt-s" style="font-size:13px"><b>基址 vs 变址</b>：基址寄存器对用户透明（OS 改 BR）；变址寄存器对用户开放（程序改 IX，遍历数组）。</p>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">高频选择：寻址方式辨识</span><span class="slide-number" data-current="8" data-total="14"></span></div>
+    <div class="deck-footer"><span class="mono">小题：寻址方式辨识</span><span class="slide-number" data-current="18" data-total="28"></span></div>
   </section>
 
-  <!-- 9. CPU 数据通路 -->
-  <section class="slide" data-title="CPU 数据通路">
-    <p class="kicker">07 · CPU</p>
-    <h2 class="h2">取指 → 译码 → 执行 → 访存 → 写回。</h2>
+  <!-- 19. CPU 内部 -->
+  <section class="slide" data-title="CPU 内部结构">
+    <p class="kicker">10 · CPU</p>
+    <h2 class="h2">PC · IR · MAR · MDR · ALU · CU · PSW。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
-        <h4>CPU 关键部件</h4>
-        <ul class="dim mt-s" style="font-size:14px;line-height:1.85">
+        <h4>关键部件</h4>
+        <ul class="dim mt-s" style="font-size:14px;line-height:1.95">
           <li><b>PC</b> 程序计数器 · 下一条指令地址</li>
-          <li><b>IR</b> 指令寄存器 · 当前执行指令</li>
+          <li><b>IR</b> 指令寄存器 · 当前指令</li>
           <li><b>MAR</b> · 当前访存地址</li>
           <li><b>MDR</b> · 当前访存数据</li>
           <li><b>ALU</b> · 算逻运算单元</li>
-          <li><b>通用寄存器组</b></li>
-          <li><b>CU</b> 控制单元 · 产生控制信号</li>
-          <li><b>PSW</b> · 标志位（ZF, CF, OF, SF）</li>
-        </ul>
-        <h4 class="mt-l">三种数据通路</h4>
-        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
-          <li>单总线：所有部件挂同一根 → 简单慢</li>
-          <li>多总线：多条并行</li>
-          <li>专用：固定线路连接，最快</li>
+          <li><b>通用寄存器组</b> R0…R31</li>
+          <li><b>PSW</b> · 标志位（Z/C/V/S/I）</li>
+          <li><b>CU</b> · 控制单元，产生微命令</li>
         </ul>
       </div>
       <div>
-        <h4>指令周期</h4>
-        <div class="viz mt-s" style="font-size:12.5px">
-单周期：    一指令一拍 (慢但简单)
-多周期：    一指令多拍，每拍做一事
-流水线：    多指令同时执行不同段
-
-公式：
-  CPU 时间 = 指令数 × CPI × 周期
-  MIPS = 频率 / (CPI × 10⁶)
-  MFLOPS = 浮点运算数 / 10⁶ 秒</div>
-        <h4 class="mt-m">硬布线 vs 微程序</h4>
+        <h4>三种数据通路</h4>
         <table class="cmp-table mt-s">
-          <tr><th></th><th>硬布线</th><th>微程序</th></tr>
-          <tr><td>实现</td><td>组合电路</td><td>ROM 微指令</td></tr>
-          <tr><td>速度</td><td>快</td><td>慢</td></tr>
-          <tr><td>修改</td><td>难</td><td>易</td></tr>
-          <tr><td>适合</td><td>RISC</td><td>CISC</td></tr>
+          <tr><th>结构</th><th>特点</th></tr>
+          <tr><td>单总线</td><td>所有部件挂同一总线；逻辑简单但同时只能传一次</td></tr>
+          <tr><td>多总线</td><td>多条并行总线；提高并发</td></tr>
+          <tr><td>专用</td><td>固定线路连接；最快，电路复杂</td></tr>
         </table>
+        <h4 class="mt-l">单总线下一条加法指令</h4>
+        <pre class="code-block" style="font-size:12px">
+<span class="c">// ADD R0, R1</span>
+<span class="c">// 假设 ALU 有两个输入锁存器 Y、Z</span>
+T1:  R1out, Yin              <span class="c">// R1 → Y</span>
+T2:  R0out, ALUop=add, Zin   <span class="c">// R0+Y → Z</span>
+T3:  Zout, R0in              <span class="c">// Z → R0</span></pre>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">PC ↔ MAR ↔ MDR ↔ IR ↔ ALU</span><span class="slide-number" data-current="9" data-total="14"></span></div>
+    <div class="deck-footer"><span class="mono">PC ↔ MAR ↔ 主存 ↔ MDR ↔ IR ↔ CU</span><span class="slide-number" data-current="19" data-total="28"></span></div>
   </section>
 
-  <!-- 10. 流水线 -->
-  <section class="slide" data-title="流水线">
-    <p class="kicker">08 · 流水线</p>
-    <h2 class="h2">五段流水：IF · ID · EX · MEM · WB。</h2>
+  <!-- 20. 数据通路 -->
+  <section class="slide" data-title="数据通路">
+    <p class="kicker">10 · 数据通路</p>
+    <h2 class="h2">取指 → 译码 → 执行 → 访存 → 写回。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>取指阶段 IF（公共）</h4>
+        <pre class="code-block" style="font-size:12.5px">
+T1: PCout, MARin
+T2: MEMrd, PCout, ALUop=+1, Zin
+T3: MDRout(IR), Zout, PCin
+T4: IRout</pre>
+        <p class="dim mt-s" style="font-size:13px">指令送 IR、PC 自增。</p>
+        <h4 class="mt-l">译码阶段 ID</h4>
+        <p class="dim mt-s" style="font-size:13px">控制器分析 OP 字段 → 决定接下来的微操作序列。读出寄存器送 ALU 输入端。</p>
+      </div>
+      <div>
+        <h4>执行举例：ADD R1, [R2]</h4>
+        <pre class="code-block" style="font-size:12.5px">
+T5: R2out, MARin          <span class="c">// R2 给地址</span>
+T6: MEMrd                  <span class="c">// 读主存</span>
+T7: MDRout, Yin            <span class="c">// 数据 → Y</span>
+T8: R1out, ALUop=add, Zin  <span class="c">// R1 + Y → Z</span>
+T9: Zout, R1in             <span class="c">// 写回 R1</span>
+T10: PSW 更新 Z/C/V/S
+T11: End</pre>
+        <h4 class="mt-l">指令周期 4 阶段</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li><b>取指</b>：取指令 + PC+1</li>
+          <li><b>间址</b>：若需间接寻址</li>
+          <li><b>执行</b>：完成指令功能</li>
+          <li><b>中断</b>：检查 / 响应中断</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">考点：列微操作序列</span><span class="slide-number" data-current="20" data-total="28"></span></div>
+  </section>
+
+  <!-- 21. 控制器 -->
+  <section class="slide" data-title="控制器">
+    <p class="kicker">11 · 控制器</p>
+    <h2 class="h2">硬布线 vs 微程序。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>硬布线 Hardwired</h4>
+        <p class="dim mt-s" style="font-size:13.5px">由组合逻辑电路产生控制信号。一条信号 = OP × 节拍 × 标志位 → 与门。</p>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>✅ 速度快（直接组合逻辑）</li>
+          <li>❌ 修改 / 扩展难（重画电路）</li>
+          <li>典型 RISC 用</li>
+        </ul>
+        <h4 class="mt-l">微程序 Microprogrammed</h4>
+        <p class="dim mt-s" style="font-size:13.5px">把每条机器指令分解成微指令序列，存入控制存储器（CM，通常 ROM）。每个时钟读一条微指令 → 控制信号。</p>
+      </div>
+      <div>
+        <h4>微指令结构</h4>
+        <table class="cmp-table mt-s">
+          <tr><th>格式</th><th>说明</th></tr>
+          <tr><td>水平型</td><td>一字段一信号；并行多，存大</td></tr>
+          <tr><td>垂直型</td><td>类似机器指令；存少，需译码</td></tr>
+          <tr><td>混合型</td><td>折中</td></tr>
+        </table>
+        <h4 class="mt-l">微指令地址形成</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>下一条由当前微指令的下址字段指出</li>
+          <li>计数器自增</li>
+          <li>分支 / 转移由标志位修改地址</li>
+        </ul>
+        <h4 class="mt-m">CISC vs RISC</h4>
+        <p class="dim mt-s" style="font-size:13px">CISC（x86）：指令多、变长、寻址复杂 → 微程序；RISC（ARM、RISC-V）：指令少、定长、Load-Store → 硬布线 + 流水线。</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">微程序 = 把控制信号"存"起来</span><span class="slide-number" data-current="21" data-total="28"></span></div>
+  </section>
+
+  <!-- 22. 流水线 -->
+  <section class="slide" data-title="流水线 5 段">
+    <p class="kicker">12 · 流水线</p>
+    <h2 class="h2">IF · ID · EX · MEM · WB。</h2>
     <div class="grid g2 mt-l" style="align-items:start;gap:32px">
       <div>
         <div class="pipe">
@@ -408,214 +907,304 @@ n 位补码乘需要 n 次操作 (符号自动参加)</pre>
           <div class="c empty"></div><div class="c empty"></div><div class="c empty"></div>
           <div class="c if">IF</div><div class="c id">ID</div><div class="c ex">EX</div><div class="c me">MEM</div><div class="c wb">WB</div>
         </div>
-        <h4 class="mt-l">流水线性能</h4>
-        <p class="mono mt-s" style="background:var(--surface-2);padding:12px;border-radius:8px;font-size:14px">
-          k 段流水，n 条指令：<br>
-          T = (k + n − 1) × Δt<br>
-          加速比 S = nk / (k + n − 1)<br>
-          n → ∞ 时 S → k （最大加速比）
-        </p>
+        <h4 class="mt-l">五段功能</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li><b>IF</b> 取指：从 ICache 读指令，PC+4</li>
+          <li><b>ID</b> 译码：解析 + 读寄存器</li>
+          <li><b>EX</b> 执行：ALU 运算 / 计算分支地址</li>
+          <li><b>MEM</b> 访存：读写 DCache（仅 load/store）</li>
+          <li><b>WB</b> 写回：结果写回寄存器</li>
+        </ul>
       </div>
       <div>
-        <h4>三种冒险</h4>
-        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
-          <li><b>结构冒险</b>：同时段争用同一资源（如取指 / 访存）<br>对策：增加端口 / 错开</li>
-          <li><b>数据冒险 RAW</b>：后指令需要前指令结果<br>对策：转发 forwarding / 插气泡 / 编译重排</li>
-          <li><b>控制冒险</b>：分支指令未定时的取指<br>对策：分支预测 / 延迟槽 / 提前判断</li>
-        </ul>
-        <h4 class="mt-l">进阶：超标量 / 超流水 / 乱序</h4>
-        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
-          <li>超标量：多条并发执行通路</li>
-          <li>超流水：把段切更细，频率更高</li>
-          <li>乱序执行：动态调度，无依赖即可发射</li>
+        <h4>性能公式</h4>
+        <p class="mono mt-s" style="font-size:13.5px;background:var(--surface-2);padding:12px;border-radius:8px;line-height:1.95">
+          k 段流水，n 条指令：<br>
+          T = (k + n − 1) × Δt<br><br>
+          加速比 S = nk / (k + n − 1)<br>
+          n → ∞ 时 S → k （最大加速比）<br><br>
+          吞吐率 TP = n / T<br>
+          n → ∞ 时 TP → 1/Δt
+        </p>
+        <h4 class="mt-l">流水线分类</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li><b>单功能</b> vs <b>多功能</b>：能处理几种任务</li>
+          <li><b>静态</b> vs <b>动态</b>：能否动态切换功能</li>
+          <li><b>线性</b> vs <b>非线性</b>：是否有反馈</li>
+          <li><b>标量</b> vs <b>超标量</b>：每周期完成几条</li>
         </ul>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">大题：流水线时空图</span><span class="slide-number" data-current="10" data-total="14"></span></div>
+    <div class="deck-footer"><span class="mono">大题：流水线时空图</span><span class="slide-number" data-current="22" data-total="28"></span></div>
   </section>
 
-  <!-- 11. 总线 -->
-  <section class="slide" data-title="总线">
-    <p class="kicker">09 · 总线</p>
-    <h2 class="h2">几条共享的线，把所有部件连起来。</h2>
+  <!-- 23. 流水线冒险 -->
+  <section class="slide" data-title="流水线冒险">
+    <p class="kicker">12 · 冒险</p>
+    <h2 class="h2">结构 · 数据 · 控制 三种冒险。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
-        <h4>分类</h4>
+        <h4>三种冒险</h4>
         <table class="cmp-table mt-s">
-          <tr><th>按功能</th><td>数据 / 地址 / 控制总线</td></tr>
-          <tr><th>按层次</th><td>片内 / 系统 / 通信</td></tr>
-          <tr><th>按时序</th><td>同步 / 异步 / 半同步 / 分离</td></tr>
-          <tr><th>按数据传送</th><td>串行 / 并行</td></tr>
+          <tr><th>类型</th><th>原因</th><th>对策</th></tr>
+          <tr><td>结构冒险</td><td>同时刻争抢一份资源（如取指 + 访存）</td><td>独立 ICache/DCache；增端口</td></tr>
+          <tr><td>数据冒险 RAW</td><td>后指令读上一指令未写回的值</td><td>转发 forwarding / 插气泡 / 编译重排</td></tr>
+          <tr><td>控制冒险</td><td>分支指令未定时仍取下一条</td><td>分支预测 / 延迟槽 / 提前判断</td></tr>
         </table>
-        <h4 class="mt-l">仲裁</h4>
-        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
-          <li><b>集中式 · 链式查询</b>：按物理位置优先级；硬件简单，但靠近 CPU 优先</li>
-          <li><b>集中式 · 计数器定时查询</b>：可改起点实现均衡</li>
-          <li><b>集中式 · 独立请求</b>：每个部件单独请求/允许线，最快</li>
-          <li><b>分布式</b>：各部件协商；高可靠（无单点）</li>
+      </div>
+      <div>
+        <h4>数据冒险三种</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li><b>RAW</b> Read After Write：后指令读前指令的写（常见）</li>
+          <li><b>WAW</b> Write After Write：写顺序错</li>
+          <li><b>WAR</b> Write After Read：写覆盖未读</li>
         </ul>
+        <h4 class="mt-l">分支预测</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li><b>静态</b>：永远预测不跳转 / 跳转</li>
+          <li><b>1 位动态</b>：根据上次结果预测</li>
+          <li><b>2 位饱和</b>：抗噪能力强（最常用）</li>
+          <li><b>BTB</b> 分支目标缓冲：缓存分支目标</li>
+        </ul>
+        <h4 class="mt-m">进阶</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li><b>超标量</b>：多条流水并行发射</li>
+          <li><b>超流水</b>：段切更细，频率更高</li>
+          <li><b>乱序</b>：动态调度，无依赖即发射</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">RAW 是最常见的冒险</span><span class="slide-number" data-current="23" data-total="28"></span></div>
+  </section>
+
+  <!-- 24. 总线分类 -->
+  <section class="slide" data-title="总线分类">
+    <p class="kicker">13 · 总线</p>
+    <h2 class="h2">几条共享线，把所有部件连起来。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>按功能</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li><b>数据总线</b>：双向，传输数据；位数 = 字长</li>
+          <li><b>地址总线</b>：单向，传输地址；位数决定寻址范围</li>
+          <li><b>控制总线</b>：双向，传命令 / 状态 / 时钟</li>
+        </ul>
+        <h4 class="mt-l">按层次</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li>片内总线（CPU 内部）</li>
+          <li>系统总线（CPU ↔ 主存 ↔ IO）</li>
+          <li>通信总线（机间）</li>
+        </ul>
+        <h4 class="mt-l">按时序</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li><b>同步</b>：统一时钟，简单快但要求一致</li>
+          <li><b>异步</b>：握手信号</li>
+          <li><b>半同步</b>：同步 + 等待信号</li>
+          <li><b>分离</b>：地址 / 数据分两次传，提高利用率</li>
+        </ul>
+      </div>
+      <div>
+        <h4>带宽计算</h4>
+        <p class="mono mt-s" style="font-size:13.5px;background:var(--surface-2);padding:12px;border-radius:8px;line-height:1.95">
+          带宽 = 频率 × 宽度 × 每周期数<br>
+          单位：B/s 或 GT/s × byte<br><br>
+          例：PCIe 4.0 ×16 = 16 GT/s × 2 B × 16 lanes<br>
+          &emsp;&emsp;&emsp; = 64 GB/s
+        </p>
+        <h4 class="mt-l">总线性能指标</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li><b>位宽</b>：并行传输的位数</li>
+          <li><b>频率</b>：时钟速度</li>
+          <li><b>带宽</b>：每秒数据量</li>
+          <li><b>主从</b>：主设备发起，从设备响应</li>
+        </ul>
+        <h4 class="mt-m">典型总线</h4>
+        <p class="dim mt-s" style="font-size:13px">前端总线 FSB（已淘汰）→ QPI/UPI → PCIe；存储总线：DDR；外设：USB / SATA / Thunderbolt。</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">大题：带宽计算</span><span class="slide-number" data-current="24" data-total="28"></span></div>
+  </section>
+
+  <!-- 25. 总线仲裁 -->
+  <section class="slide" data-title="总线仲裁 / 通信">
+    <p class="kicker">13 · 仲裁 + 通信</p>
+    <h2 class="h2">谁先用 + 怎么传。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>4 种仲裁方式</h4>
+        <table class="cmp-table mt-s">
+          <tr><th>方式</th><th>原理</th><th>优 / 缺点</th></tr>
+          <tr><td>链式查询</td><td>请求线广播，允许信号链式传递</td><td>简单；但近 CPU 优先</td></tr>
+          <tr><td>计数器定时</td><td>计数器递增问每个设备</td><td>起点可移动 → 均衡</td></tr>
+          <tr><td>独立请求</td><td>每设备一对请求 / 允许线</td><td>最快；线多</td></tr>
+          <tr><td>分布式</td><td>设备间协商</td><td>高可靠（无单点）</td></tr>
+        </table>
       </div>
       <div>
         <h4>异步通信三种握手</h4>
         <table class="cmp-table mt-s">
-          <tr><th>模式</th><th>请求/应答</th><th>特点</th></tr>
-          <tr><td>不互锁</td><td>各自定时撤销</td><td>最快，但易丢</td></tr>
-          <tr><td>半互锁</td><td>请求方等应答有效后撤请求</td><td>折中</td></tr>
-          <tr><td>全互锁</td><td>双方都等对方撤销</td><td>最可靠最慢</td></tr>
+          <tr><th>模式</th><th>特点</th></tr>
+          <tr><td>不互锁</td><td>各自定时撤销；最快但易丢</td></tr>
+          <tr><td>半互锁</td><td>请求方等应答后撤请求</td></tr>
+          <tr><td>全互锁</td><td>双方都等对方撤销；最可靠最慢</td></tr>
         </table>
-        <h4 class="mt-l">带宽</h4>
-        <p class="mono mt-s" style="background:var(--surface-2);padding:12px;border-radius:8px;font-size:14px">
-          带宽 = 总线频率 × 总线宽度 × 倍率<br>
-          <span class="dim">// PCIe 4.0 ×16 = 16 GT/s × 2 byte × 16 = 64 GB/s</span>
-        </p>
+        <h4 class="mt-l">同步通信</h4>
+        <p class="dim mt-s" style="font-size:13px">主从在统一时钟下，按固定时序传输（如 T1 发地址，T2 发数据）。需要双方速度匹配。</p>
+        <h4 class="mt-m">突发传输</h4>
+        <p class="dim mt-s" style="font-size:13px">连续传送多个数据，只用一次地址 → 大幅提高带宽（DRAM 默认开启 burst）。</p>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">考点：仲裁方式辨析 + 带宽计算</span><span class="slide-number" data-current="11" data-total="14"></span></div>
+    <div class="deck-footer"><span class="mono">独立请求最快；分布式最可靠</span><span class="slide-number" data-current="25" data-total="28"></span></div>
   </section>
 
-  <!-- 12. IO 系统 -->
-  <section class="slide" data-title="IO 系统">
-    <p class="kicker">10 · IO</p>
-    <h2 class="h2">查询 → 中断 → DMA → 通道</h2>
+  <!-- 26. 中断系统 -->
+  <section class="slide" data-title="中断系统">
+    <p class="kicker">14 · 中断</p>
+    <h2 class="h2">完整中断处理流程 + 嵌套。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
-        <h4>四种 IO 方式</h4>
+        <h4>中断分类</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li><b>外中断</b>：外设 / 时钟 / IO 完成（可屏蔽 + 不可屏蔽 NMI）</li>
+          <li><b>内中断</b>：异常 / 故障 / trap（除零、缺页、保护错）</li>
+          <li><b>陷阱</b>：系统调用</li>
+        </ul>
+        <h4 class="mt-l">完整流程</h4>
+        <ol class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>当前指令结束</li>
+          <li>检查 INTR → 有则进入中断周期</li>
+          <li>关中断，硬件保存 PC、PSW</li>
+          <li>识别中断源（向量 / 查询）</li>
+          <li>跳到 ISR 入口</li>
+          <li>软件保存通用寄存器</li>
+          <li>开中断（允许嵌套）</li>
+          <li>处理中断</li>
+          <li>关中断 → 恢复现场</li>
+          <li>开中断 + IRET</li>
+        </ol>
+      </div>
+      <div>
+        <h4>中断屏蔽字</h4>
+        <p class="dim mt-s" style="font-size:13.5px">每个中断源有一组屏蔽位，决定它能屏蔽哪些其它中断源。<b>同级或低级总被屏蔽</b>，自屏要看实现。</p>
+        <pre class="code-block" style="font-size:12.5px">
+<span class="c">// 例: 4 个中断源 A B C D</span>
+<span class="c">// 优先级 A &gt; B &gt; C &gt; D</span>
+
+源    A B C D
+A的屏蔽字: 1 1 1 1   <span class="c">// 全屏蔽自及更低</span>
+B:           0 1 1 1
+C:           0 0 1 1
+D:           0 0 0 1</pre>
+        <h4 class="mt-m">向量中断</h4>
+        <p class="dim mt-s" style="font-size:13px">每个中断源 → 一个向量号 → 中断向量表中的 ISR 入口地址。<br>查询式：CPU 轮询所有源；慢但灵活。</p>
+        <h4 class="mt-m">中断 vs 异常</h4>
+        <p class="dim mt-s" style="font-size:13px">中断：异步（外部事件），随机发生；异常：同步（指令引起），必发于该条指令。</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">中断在指令周期末尾检查</span><span class="slide-number" data-current="26" data-total="28"></span></div>
+  </section>
+
+  <!-- 27. IO 控制 -->
+  <section class="slide" data-title="IO 控制方式">
+    <p class="kicker">15 · IO</p>
+    <h2 class="h2">查询 → 中断 → DMA → 通道。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
         <table class="cmp-table mt-s">
-          <tr><th>方式</th><th>CPU 介入</th><th>每次传送</th></tr>
+          <tr><th>方式</th><th>CPU 介入</th><th>每次单位</th></tr>
           <tr><td>程序查询</td><td>持续轮询</td><td>1 字</td></tr>
-          <tr><td>程序中断</td><td>请求时</td><td>1 字 / 中断</td></tr>
-          <tr><td>DMA</td><td>仅启动和结束</td><td>1 块 / 中断</td></tr>
+          <tr><td>程序中断</td><td>请求时响应</td><td>1 字 / 中断</td></tr>
+          <tr><td><b>DMA</b></td><td>启动 + 结束</td><td>1 块 / 中断</td></tr>
           <tr><td>通道</td><td>仅启动通道程序</td><td>1 组数据 / 中断</td></tr>
         </table>
         <h4 class="mt-l">DMA 三种工作方式</h4>
-        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
-          <li><b>停止 CPU</b>：DMA 占总线全部周期</li>
-          <li><b>周期挪用</b>：DMA 偷一个总线周期</li>
-          <li><b>交替</b>：CPU 与 DMA 错相</li>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li><b>停止 CPU</b>：DMA 长时间占用总线</li>
+          <li><b>周期挪用</b>：DMA 偷一个总线周期（最常用）</li>
+          <li><b>交替访问</b>：CPU 与 DMA 错相</li>
         </ul>
-      </div>
-      <div>
-        <h4>中断处理流程</h4>
-        <ol class="dim mt-s" style="font-size:13.5px;line-height:1.85">
-          <li>当前指令结束，CPU 检查 INTR</li>
-          <li>关中断，保存 PC、PSW</li>
-          <li>识别中断源（向量法 / 查询法）</li>
-          <li>转中断服务程序</li>
-          <li>保存通用寄存器</li>
-          <li>处理中断，可允许嵌套</li>
-          <li>恢复现场，开中断 → 返回</li>
+        <h4 class="mt-m">DMA 处理流程</h4>
+        <ol class="dim mt-s" style="font-size:12.5px;line-height:1.85">
+          <li>CPU 通过 IO 指令初始化 DMA：源 / 目地址 / 长度 / 方向</li>
+          <li>DMA 请求总线</li>
+          <li>CPU 让出总线（或挪用周期）</li>
+          <li>DMA 在内存 ↔ 设备间直接搬数据</li>
+          <li>传完发中断告知 CPU</li>
         </ol>
-        <h4 class="mt-l">多重中断</h4>
-        <p class="dim mt-s" style="font-size:13.5px">在中断服务中开中断 → 允许更高优先级抢占；屏蔽字决定能屏蔽谁。</p>
-      </div>
-    </div>
-    <div class="deck-footer"><span class="mono">中断 vs DMA：粒度不同</span><span class="slide-number" data-current="12" data-total="14"></span></div>
-  </section>
-
-  <!-- 13. 取指/执行串联 -->
-  <section class="slide" data-title="整机串联">
-    <p class="kicker">11 · 整机视角</p>
-    <h2 class="h2">一条 ADD R1, [R2] 指令的一生。</h2>
-    <div class="grid g2 mt-l" style="align-items:start">
-      <div>
-        <h4>取指阶段 IF</h4>
-        <pre class="code-block" style="font-size:12.5px">
-MAR &lt;- (PC)        <span class="c">// 地址送 MAR</span>
-M  -&gt; MDR         <span class="c">// 主存读到 MDR</span>
-IR &lt;- (MDR)
-PC &lt;- (PC) + 1</pre>
-        <h4 class="mt-m">译码阶段 ID</h4>
-        <p class="dim" style="font-size:13.5px">控制器分析 OP 字段产生控制信号；读出寄存器内容到 ALU 输入端。</p>
-        <h4 class="mt-m">执行阶段 EX</h4>
-        <pre class="code-block" style="font-size:12.5px">
-MAR &lt;- (R2)        <span class="c">// 间接寻址</span>
-M  -&gt; MDR
-ALU = (R1) + (MDR)
-R1 &lt;- ALU
-PSW: 更新 ZF, SF…</pre>
       </div>
       <div>
-        <h4>整机一图回顾</h4>
-        <div class="viz mt-s" style="font-size:12.5px">
-        ┌─────────── CPU ─────────────┐
-   PC → MAR → 主存 → MDR → IR → CU
-   ↑                                 │
-   └── 反馈 (PC + 1 / 跳转) ←─────────┘
-                │
-              通用寄存器 ↔ ALU
-                │
-              PSW (Z C V S)
-        │
-   ─── 总线 ───
-        │
-   Cache / 主存 / IO / DMA
-
-完整一拍：取指 → 译码 → 执行 → 访存 → 写回</div>
-        <p class="dim mt-m" style="font-size:13px">大题考"画数据通路、写微操作序列"。把每一拍要做什么，从 PC 一路写到结果回写。</p>
+        <h4>通道</h4>
+        <p class="dim mt-s" style="font-size:13.5px">是一种<b>独立的 IO 处理器</b>，能执行通道程序，CPU 只下达开始命令。常见于大型机。</p>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>字节多路通道：低速设备共享</li>
+          <li>选择通道：高速设备独占</li>
+          <li>数组多路通道：折中</li>
+        </ul>
+        <h4 class="mt-l">IO 端口编址</h4>
+        <table class="cmp-table mt-s">
+          <tr><th>方式</th><th>说明</th></tr>
+          <tr><td>独立编址</td><td>专用 IO 指令 IN/OUT；端口空间独立</td></tr>
+          <tr><td>统一编址（内存映射）</td><td>把 IO 寄存器映射到内存地址空间，用普通 load/store 即可</td></tr>
+        </table>
+        <h4 class="mt-m">设备分类</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>按速度：低 / 中 / 高速</li>
+          <li>按交互：人机 / 机机</li>
+          <li>按字符 / 块：字符设备 / 块设备</li>
+          <li>按共享：独占 / 共享 / 虚拟（SPOOLing）</li>
+        </ul>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">整机串联是最佳复习方式</span><span class="slide-number" data-current="13" data-total="14"></span></div>
+    <div class="deck-footer"><span class="mono">DMA 适合块传输</span><span class="slide-number" data-current="27" data-total="28"></span></div>
   </section>
 
-  <!-- 14. 回顾 -->
-  <section class="slide" data-title="知识地图">
+  <!-- 28. 整机一图 -->
+  <section class="slide" data-title="整机回顾">
     <p class="kicker">// summary</p>
-    <h2 class="h2">从一根线到一台机器，全图回看。</h2>
-    <div class="grid g3 mt-l">
-      <div class="card card-accent">
-        <h4>1. 数据</h4>
-        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
-          <li>原 / 反 / 补 / 移</li>
-          <li>IEEE 754</li>
-          <li>定点加减乘除</li>
-          <li>溢出 / 进位</li>
+    <h2 class="h2">把整个计组串成一张图。</h2>
+    <div class="grid g2 mt-l">
+      <div class="card">
+        <h4>5 大功能部件</h4>
+        <ul class="dim mt-s" style="font-size:14px;line-height:1.95">
+          <li>① 运算器（ALU + 寄存器组 + PSW）</li>
+          <li>② 控制器（PC, IR, MAR, MDR, CU）</li>
+          <li>③ 存储器（Cache - 主存 - 辅存）</li>
+          <li>④ 输入设备</li>
+          <li>⑤ 输出设备</li>
+        </ul>
+        <h4 class="mt-l">3 大思想</h4>
+        <ul class="dim mt-s" style="font-size:14px;line-height:1.95">
+          <li>抽象层次（电路 → 逻辑 → 体系 → 指令）</li>
+          <li>局部性原理（Cache、TLB、虚拟存储一脉相承）</li>
+          <li>并行 / 流水（流水线、超标量、多核）</li>
         </ul>
       </div>
-      <div class="card card-accent">
-        <h4>2. 存储</h4>
+      <div class="card">
+        <h4>一条指令的一生</h4>
+        <div class="viz mt-s" style="font-size:12px">
+1. PC → MAR → 主存
+2. 主存 → MDR → IR
+3. PC ← PC + 4 (取指完成)
+4. IR 译码 → CU 产生微指令
+5. 读寄存器 → ALU 输入端
+6. ALU 运算 → 结果 Z
+7. (load/store) → MEM
+8. 结果回写寄存器
+9. 更新 PSW
+10. 检查中断 → 下一条</div>
+        <h4 class="mt-l">8 章高频考点</h4>
         <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
-          <li>层次结构</li>
-          <li>SRAM / DRAM / ROM</li>
-          <li>Cache（映射 / 替换 / 写）</li>
-          <li>虚拟内存（页表 / TLB）</li>
-        </ul>
-      </div>
-      <div class="card card-accent">
-        <h4>3. CPU</h4>
-        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
-          <li>指令系统</li>
-          <li>数据通路</li>
-          <li>控制器</li>
-          <li>流水线 / 冒险</li>
-        </ul>
-      </div>
-      <div class="card card-accent" style="margin-top:18px">
-        <h4>4. 互连</h4>
-        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
-          <li>总线分类</li>
-          <li>仲裁</li>
-          <li>通信时序</li>
-        </ul>
-      </div>
-      <div class="card card-accent" style="margin-top:18px">
-        <h4>5. IO</h4>
-        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
-          <li>查询 / 中断</li>
-          <li>DMA / 通道</li>
-          <li>中断处理流程</li>
-        </ul>
-      </div>
-      <div class="card card-accent" style="margin-top:18px">
-        <h4>核心思想</h4>
-        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
-          <li>抽象层次</li>
-          <li>局部性原理</li>
-          <li>权衡 (Trade-off)</li>
-          <li>并行性</li>
+          <li>数据：补码、IEEE 754 互转</li>
+          <li>运算：Booth / 加减交替</li>
+          <li>Cache：地址划分 + 命中率</li>
+          <li>指令：寻址方式 + 操作码扩展</li>
+          <li>CPU：微操作 + 流水线时空图</li>
+          <li>总线：带宽计算</li>
+          <li>IO：中断 vs DMA</li>
         </ul>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">理解 > 记忆 → 真题反推</span><span class="slide-number" data-current="14" data-total="14"></span></div>
+    <div class="deck-footer"><span class="mono">理解 > 记忆；多串联</span><span class="slide-number" data-current="28" data-total="28"></span></div>
   </section>
 
 </div>

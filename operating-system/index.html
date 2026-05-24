@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>操作系统 · 408 复习</title>
+<title>操作系统 · 408 完整复习</title>
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/base.css">
 <link rel="stylesheet" href="../assets/themes/catppuccin-mocha.css">
@@ -16,118 +16,244 @@
 
   <!-- 1. Cover -->
   <section class="slide" data-title="Cover">
-    <p class="kicker">408 · OPERATING SYSTEM · 汤小丹 / 王道</p>
+    <p class="kicker">408 · OPERATING SYSTEM · 汤小丹 / 王道 完整版</p>
     <h1 class="h1 huge anim-fade-up" data-anim="fade-up">操作系统</h1>
     <h2 class="h2" style="font-weight:400;color:var(--text-2);margin-top:-8px">从 <span class="gradient-text">"如何管理资源"</span> 这个问题开始。</h2>
-    <p class="lede mt-l">进程是 CPU 的客户，页表是内存的索引，文件是磁盘的故事 —— 一个操作系统，就是这些角色之间的"调度员"。</p>
+    <p class="lede mt-l">28 节课，完整覆盖王道 6 章内容：从概念到进程、调度、同步、内存、虚拟内存、文件、IO，每个考点都有代码 / 算例 / 陷阱。</p>
     <div class="label-strip">
       <span class="pill">~35 分</span>
+      <span class="pill">6 章 28 节</span>
       <span class="pill">大题：调度 / 同步 / 页表</span>
-      <span class="pill">小题：状态转换 / 死锁</span>
+      <span class="pill">小题：状态机 / 算法 / 数据结构</span>
     </div>
-    <div class="deck-footer"><span class="mono">#操作系统 #408</span><span class="slide-number" data-current="1" data-total="14"></span></div>
+    <div class="deck-footer"><span class="mono">#操作系统 #408</span><span class="slide-number" data-current="1" data-total="28"></span></div>
   </section>
 
   <!-- 2. TOC -->
   <section class="slide" data-title="目录">
     <p class="kicker">// agenda</p>
-    <h2 class="h2">13 节课走完一台计算机的 OS 全栈</h2>
-    <div class="grid g2 mt-l" style="gap:32px">
-      <ol class="steps" style="counter-reset:s 0">
-        <li>OS 基本概念 · 内核 / 用户态 / 中断</li>
-        <li>进程与线程 · PCB / TCB</li>
-        <li>进程状态机 · 5 种状态转换</li>
-        <li>处理机调度 · FCFS / SJF / RR / 优先级</li>
-        <li>同步互斥 · 信号量 P / V</li>
-        <li>经典问题 · 生产者-消费者 / 哲学家</li>
-      </ol>
-      <ol class="steps" style="counter-reset:s 6">
-        <li>死锁 · 银行家算法</li>
-        <li>内存管理 · 分页 / 分段 / 段页式</li>
-        <li>虚拟内存 · 缺页 / 置换算法</li>
-        <li>文件系统 · 目录 / 索引节点</li>
-        <li>磁盘调度 · FCFS / SSTF / SCAN</li>
-        <li>IO 系统 · 缓冲 / DMA</li>
-        <li>知识地图回顾</li>
-      </ol>
+    <h2 class="h2">28 张卡片完整路线</h2>
+    <div class="grid g3 mt-l" style="gap:24px;font-size:13px">
+      <div>
+        <h4 style="font-size:15px">Ch1-2 · 进程</h4>
+        <ol class="steps mt-s" style="counter-reset:s 0">
+          <li>OS 概念 / 特征 / 分类</li>
+          <li>用户态核心态 / 系统调用</li>
+          <li>中断 / 异常 / 陷阱</li>
+          <li>进程 / PCB / 组织</li>
+          <li>状态机 + 进程控制</li>
+          <li>线程 / 用户级内核级</li>
+          <li>三层调度 / 切换</li>
+          <li>FCFS / SJF / SRTN</li>
+          <li>RR / 优先级 / MLFQ</li>
+        </ol>
+      </div>
+      <div>
+        <h4 style="font-size:15px">Ch2-3 · 同步内存</h4>
+        <ol class="steps mt-s" style="counter-reset:s 9">
+          <li>同步互斥 / 临界区</li>
+          <li>信号量 PV</li>
+          <li>P-C 经典</li>
+          <li>R-W + 哲学家</li>
+          <li>死锁四条件</li>
+          <li>银行家算例</li>
+          <li>IPC 进程通信</li>
+          <li>内存分配 + 装入</li>
+          <li>分页 + TLB</li>
+        </ol>
+      </div>
+      <div>
+        <h4 style="font-size:15px">Ch4-6 · 虚存文件IO</h4>
+        <ol class="steps mt-s" style="counter-reset:s 18">
+          <li>多级 / 反置页表</li>
+          <li>分段 / 段页式</li>
+          <li>虚拟内存 / 缺页</li>
+          <li>置换算法对比</li>
+          <li>工作集 / 抖动</li>
+          <li>文件 / FCB / inode</li>
+          <li>文件分配方式</li>
+          <li>空闲管理</li>
+          <li>磁盘调度</li>
+          <li>IO 控制方式</li>
+        </ol>
+      </div>
     </div>
-    <div class="deck-footer"><span class="mono">// →/Space 翻页</span><span class="slide-number" data-current="2" data-total="14"></span></div>
+    <div class="deck-footer"><span class="mono">// →/Space 翻页</span><span class="slide-number" data-current="2" data-total="28"></span></div>
   </section>
 
-  <!-- 3. 基本概念 -->
-  <section class="slide" data-title="OS 基本概念">
+  <!-- 3. OS 概念 -->
+  <section class="slide" data-title="OS 概念">
     <p class="kicker">01 · 概念</p>
-    <h2 class="h2">OS = 资源管理器 + 接口提供者。</h2>
+    <h2 class="h2">OS = 资源管理器 + 接口提供者 + 抽象。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
         <h4>四大特征</h4>
         <ul class="dim mt-s" style="font-size:14.5px;line-height:1.9">
-          <li><b>并发</b> · 同一时刻看起来多任务在跑（宏观）</li>
-          <li><b>共享</b> · 资源被多个进程共同使用</li>
-          <li><b>虚拟</b> · 一份变多份：虚拟 CPU、虚拟内存</li>
-          <li><b>异步</b> · 进程推进速度不可预知</li>
+          <li><b>并发</b> · 宏观同时多任务（vs 并行：物理同时）</li>
+          <li><b>共享</b> · 互斥共享 / 同时共享</li>
+          <li><b>虚拟</b> · 时分（虚拟 CPU）/ 空分（虚拟内存）</li>
+          <li><b>异步</b> · 推进速度不可预知</li>
         </ul>
-        <h4 class="mt-l">用户态 vs 核心态</h4>
-        <p class="dim" style="font-size:14px">CPU 有两种执行模式。用户态只能执行普通指令，核心态可以执行特权指令（IO、修改 PSW、改时钟、关中断…）。<br>从用户态到核心态 → <b>必经一次中断 / 异常 / 系统调用</b>。</p>
+        <h4 class="mt-l">OS 发展史</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>手工 → 单道批 → 多道批（提高 CPU 利用率）</li>
+          <li>分时（交互）→ 实时（响应严格）→ 通用</li>
+          <li>网络 / 分布式 / 嵌入式 / 个人机 / 手机</li>
+        </ul>
       </div>
       <div>
-        <h4>OS 体系结构</h4>
+        <h4>四种 OS 体系结构</h4>
         <table class="cmp-table mt-s">
-          <tr><th>结构</th><th>特点</th><th>例</th></tr>
-          <tr><td>单体</td><td>整个 OS 在内核态运行</td><td>早期 Linux</td></tr>
-          <tr><td>分层</td><td>每层只调用下层接口</td><td>THE</td></tr>
-          <tr><td>微内核</td><td>仅内核态：调度+IPC+基础内存；其余进程化</td><td>Mach</td></tr>
-          <tr><td>外核</td><td>把硬件抽象做薄，给应用更大自由度</td><td>Exokernel</td></tr>
-          <tr><td>模块化</td><td>可加载内核模块</td><td>现代 Linux</td></tr>
+          <tr><th>结构</th><th>核心 / 特点</th></tr>
+          <tr><td>单体</td><td>整个 OS 在内核态；速度快，难维护（早期 Linux）</td></tr>
+          <tr><td>分层</td><td>下层为上层服务；调试方便，但调用链长（THE）</td></tr>
+          <tr><td>微内核</td><td>仅调度 / IPC / 基础内存在内核态；其余以服务进程实现（Mach、Minix）</td></tr>
+          <tr><td>外核</td><td>把硬件抽象做薄给应用更大自由度</td></tr>
+          <tr><td>模块化</td><td>可加载内核模块（现代 Linux）</td></tr>
         </table>
-        <h4 class="mt-l">三种中断</h4>
-        <div class="grid g3 mt-s" style="font-size:13.5px">
-          <div class="card card-soft"><b>外中断</b><p class="dim mt-s">外设、时钟</p></div>
-          <div class="card card-soft"><b>异常</b><p class="dim mt-s">缺页、除零、保护错</p></div>
-          <div class="card card-soft"><b>陷入</b><p class="dim mt-s">系统调用，主动进核心态</p></div>
+        <h4 class="mt-l">OS 目标</h4>
+        <ol class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>资源利用率（吞吐率）</li>
+          <li>响应速度 / 公平</li>
+          <li>方便、可靠、可扩展</li>
+          <li>提供良好的用户接口</li>
+        </ol>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">概念是小题主战场</span><span class="slide-number" data-current="3" data-total="28"></span></div>
+  </section>
+
+  <!-- 4. 用户态核心态 / 系统调用 -->
+  <section class="slide" data-title="用户态 / 系统调用">
+    <p class="kicker">02 · 模式</p>
+    <h2 class="h2">CPU 有两种模式，特权指令不让你乱用。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>区别</h4>
+        <table class="cmp-table mt-s">
+          <tr><th></th><th>用户态</th><th>核心态</th></tr>
+          <tr><td>权限</td><td>仅普通指令</td><td>全部指令（含特权）</td></tr>
+          <tr><td>地址空间</td><td>用户空间</td><td>系统空间</td></tr>
+          <tr><td>程序</td><td>应用程序</td><td>OS 内核</td></tr>
+          <tr><td>切换方式</td><td>→ 核心：中断 / 异常 / 系统调用</td><td>← 用户：iret / sysret</td></tr>
+        </table>
+        <h4 class="mt-l">典型特权指令</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li>启动 / 停止 IO</li>
+          <li>开 / 关中断</li>
+          <li>修改 PSW、时钟</li>
+          <li>切换页表 / 设置时钟</li>
+          <li>装入 PSW / DAR</li>
+        </ul>
+      </div>
+      <div>
+        <h4>系统调用 System Call</h4>
+        <p class="dim mt-s" style="font-size:13.5px">用户程序请求 OS 服务的<b>唯一合法入口</b>。</p>
+        <ol class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li>用户程序把参数 + 系统调用号放入寄存器</li>
+          <li>执行<b>陷入指令 trap</b> → 进入核心态</li>
+          <li>跳到对应的系统调用处理程序</li>
+          <li>执行服务（如 read 文件）</li>
+          <li>iret / sysret 返回用户态</li>
+        </ol>
+        <h4 class="mt-l">5 类系统调用</h4>
+        <div class="grid g2 mt-s" style="font-size:12.5px">
+          <div class="card card-soft"><b>设备管理</b><p class="dim mt-s">request / release / read / write</p></div>
+          <div class="card card-soft"><b>文件管理</b><p class="dim mt-s">open / close / create / unlink</p></div>
+          <div class="card card-soft"><b>进程控制</b><p class="dim mt-s">fork / exec / wait / exit</p></div>
+          <div class="card card-soft"><b>进程通信</b><p class="dim mt-s">pipe / msgget / shmget</p></div>
+          <div class="card card-soft"><b>内存管理</b><p class="dim mt-s">mmap / brk / sbrk</p></div>
         </div>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">高频选择题：状态切换</span><span class="slide-number" data-current="3" data-total="14"></span></div>
+    <div class="deck-footer"><span class="mono">trap 指令是用户态主动陷入</span><span class="slide-number" data-current="4" data-total="28"></span></div>
   </section>
 
-  <!-- 4. 进程与线程 -->
-  <section class="slide" data-title="进程与线程">
-    <p class="kicker">02 · 进程 / 线程</p>
-    <h2 class="h2">进程是资源单位，线程是调度单位。</h2>
-    <div class="grid g2 mt-l">
-      <div class="card card-accent">
-        <h4>进程 Process</h4>
-        <p class="dim mt-s" style="font-size:14px">"程序的一次执行"。拥有独立的地址空间、文件描述符、IPC 资源。</p>
-        <h4 class="mt-m">PCB 进程控制块</h4>
-        <ul class="dim" style="font-size:13.5px;line-height:1.85;margin-top:6px">
-          <li>标识符 PID / 状态</li>
-          <li>程序计数器 PC / 寄存器现场</li>
-          <li>调度信息：优先级、队列指针</li>
-          <li>内存映射：页表 / 段表基址</li>
-          <li>打开文件表、IPC</li>
+  <!-- 5. 中断 -->
+  <section class="slide" data-title="中断 / 异常 / 陷阱">
+    <p class="kicker">02 · 控制转移</p>
+    <h2 class="h2">三种"非顺序流"事件，处理方式相通。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>分类</h4>
+        <table class="cmp-table mt-s">
+          <tr><th>类型</th><th>来源</th><th>典型</th></tr>
+          <tr><td>外中断</td><td>外设 / 时钟</td><td>键盘、磁盘 ready、定时器</td></tr>
+          <tr><td>内中断</td><td>CPU 内部</td><td>除零、缺页、保护错</td></tr>
+          <tr><td>陷阱</td><td>主动 trap</td><td>系统调用</td></tr>
+        </table>
+        <p class="dim mt-s" style="font-size:13px">中断 / 异常都涉及"保护现场 → 跳服务程序 → 恢复"。</p>
+        <h4 class="mt-l">中断屏蔽</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li><b>不可屏蔽 NMI</b>：硬件故障、电源失效</li>
+          <li><b>可屏蔽 INTR</b>：可由 PSW.IF 位关闭</li>
+          <li>同优先级 / 低优先级时屏蔽</li>
         </ul>
       </div>
-      <div class="card card-accent">
-        <h4>线程 Thread</h4>
-        <p class="dim mt-s" style="font-size:14px">"进程内部的一条执行流"。共享代码、数据、堆、文件；独立栈、寄存器、PC。</p>
-        <h4 class="mt-m">用户级 vs 内核级</h4>
-        <table class="cmp-table mt-s">
-          <tr><th></th><th>用户级</th><th>内核级</th></tr>
-          <tr><td>切换开销</td><td>小（用户库）</td><td>大（陷核）</td></tr>
-          <tr><td>阻塞影响</td><td>整个进程</td><td>仅该线程</td></tr>
-          <tr><td>多核并行</td><td>❌</td><td>✅</td></tr>
-        </table>
-        <p class="dim mt-s" style="font-size:13px">现代 OS 多用<b>混合模型</b>（M:N 映射）。</p>
+      <div>
+        <h4>中断处理流程</h4>
+        <ol class="steps mt-s" style="counter-reset:s 0">
+          <li>当前指令结束</li>
+          <li>检查 INTR；有 → 入核心态</li>
+          <li>关中断，硬件保护 PC、PSW</li>
+          <li>识别中断源（向量表）</li>
+          <li>由中断服务程序：保存通用寄存器现场</li>
+          <li>开中断（允许嵌套）</li>
+          <li>处理中断</li>
+          <li>关中断 + 恢复现场 + iret</li>
+        </ol>
+        <h4 class="mt-l">多重中断</h4>
+        <p class="dim mt-s" style="font-size:13px">在服务中允许更高优先级中断。每级有<b>中断屏蔽字</b>规定能屏蔽哪些级别。同级总是屏蔽，且需自屏。</p>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">为什么发明线程？切换更便宜</span><span class="slide-number" data-current="4" data-total="14"></span></div>
+    <div class="deck-footer"><span class="mono">中断在指令周期末尾检查</span><span class="slide-number" data-current="5" data-total="28"></span></div>
   </section>
 
-  <!-- 5. 状态机 -->
-  <section class="slide" data-title="进程状态">
-    <p class="kicker">03 · 状态机</p>
-    <h2 class="h2">五个状态，把进程一生讲完。</h2>
+  <!-- 6. 进程 + PCB -->
+  <section class="slide" data-title="进程 + PCB">
+    <p class="kicker">03 · 进程</p>
+    <h2 class="h2">进程是"程序的一次执行"。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>进程的特征</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li><b>动态</b>：执行的活动（程序是静态的指令集合）</li>
+          <li><b>并发</b>：可以同时存在多个进程</li>
+          <li><b>独立</b>：独立地址空间和资源</li>
+          <li><b>异步</b>：推进速度不可预知</li>
+          <li><b>结构</b>：PCB + 数据段 + 程序段</li>
+        </ul>
+        <h4 class="mt-l">PCB 进程控制块</h4>
+        <pre class="code-block" style="font-size:12.5px">
+<span class="c">// 进程在系统中存在的唯一标识</span>
+struct PCB {
+  PID, UID, GID;           <span class="c">// 标识符</span>
+  PSW, PC, GPR[];           <span class="c">// 处理机状态</span>
+  state, priority, queue;   <span class="c">// 调度信息</span>
+  PageTableBase, ASID;      <span class="c">// 内存</span>
+  OpenFileTable;            <span class="c">// 文件</span>
+  IPC channels;             <span class="c">// 通信</span>
+  CPU/IO usage;             <span class="c">// 记账</span>
+};</pre>
+      </div>
+      <div>
+        <h4>进程组织</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li><b>链接方式</b>：同状态的 PCB 串成队列；OS 维护多个就绪队列 / 阻塞队列</li>
+          <li><b>索引方式</b>：每种状态一张索引表，表项指向 PCB</li>
+        </ul>
+        <h4 class="mt-l">5 状态进程模型</h4>
+        <p class="dim mt-s" style="font-size:13.5px">新建（创建中）→ 就绪（等 CPU）→ 运行（在 CPU 上）→ 阻塞（等事件）→ 终止（资源回收中）。<br>+ 挂起状态（被换出内存）：就绪挂起 / 阻塞挂起。</p>
+        <p class="dim mt-s" style="font-size:13px">引入"挂起"是为了腾出内存给其他进程。挂起 ≠ 阻塞：挂起是用户/OS 主动换出。</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">PCB 是进程存在的唯一标识</span><span class="slide-number" data-current="6" data-total="28"></span></div>
+  </section>
+
+  <!-- 7. 进程状态 + 控制 -->
+  <section class="slide" data-title="进程状态 / 控制">
+    <p class="kicker">03 · 状态机 + 原语</p>
+    <h2 class="h2">7 种转换 + 4 种原语。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
         <svg viewBox="0 0 480 320" style="width:100%;height:auto">
@@ -140,416 +266,935 @@
             </style>
             <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7f849c"/></marker>
           </defs>
-          <rect class="box" x="180" y="10" width="120" height="44"/>
-          <text class="lbl" x="240" y="32">新建 NEW</text>
-          <rect class="box" x="20" y="120" width="120" height="44"/>
-          <text class="lbl" x="80" y="142">就绪 READY</text>
-          <rect class="box" x="180" y="120" width="120" height="44"/>
-          <text class="lbl" x="240" y="142">运行 RUNNING</text>
-          <rect class="box" x="340" y="120" width="120" height="44"/>
-          <text class="lbl" x="400" y="142">阻塞 WAIT</text>
-          <rect class="box" x="180" y="230" width="120" height="44"/>
-          <text class="lbl" x="240" y="252">结束 TERM</text>
-
-          <path class="arr" d="M240,54 L80,120"/>
-          <text class="txt" x="120" y="86">acceptance</text>
-          <path class="arr" d="M140,142 L180,142"/>
-          <text class="txt" x="160" y="132">调度</text>
-          <path class="arr" d="M180,150 L140,150" stroke="#cba6f7"/>
-          <text class="txt" x="160" y="170">时间片到</text>
-          <path class="arr" d="M300,142 L340,142"/>
-          <text class="txt" x="320" y="132">IO 请求</text>
-          <path class="arr" d="M400,164 C 400,200 260,200 140,164" />
-          <text class="txt" x="270" y="200">IO 完成</text>
-          <path class="arr" d="M240,164 L240,230"/>
-          <text class="txt" x="260" y="200">exit</text>
+          <rect class="box" x="180" y="10" width="120" height="44"/><text class="lbl" x="240" y="32">新建 NEW</text>
+          <rect class="box" x="20" y="120" width="120" height="44"/><text class="lbl" x="80" y="142">就绪 READY</text>
+          <rect class="box" x="180" y="120" width="120" height="44"/><text class="lbl" x="240" y="142">运行 RUNNING</text>
+          <rect class="box" x="340" y="120" width="120" height="44"/><text class="lbl" x="400" y="142">阻塞 WAIT</text>
+          <rect class="box" x="180" y="230" width="120" height="44"/><text class="lbl" x="240" y="252">终止 TERM</text>
+          <path class="arr" d="M240,54 L80,120"/><text class="txt" x="120" y="86">接纳</text>
+          <path class="arr" d="M140,142 L180,142"/><text class="txt" x="160" y="132">调度</text>
+          <path class="arr" d="M180,150 L140,150" stroke="#cba6f7"/><text class="txt" x="160" y="170">时间片到</text>
+          <path class="arr" d="M300,142 L340,142"/><text class="txt" x="320" y="132">等待 IO</text>
+          <path class="arr" d="M400,164 C 400,200 260,200 140,164"/><text class="txt" x="270" y="200">IO 完成</text>
+          <path class="arr" d="M240,164 L240,230"/><text class="txt" x="260" y="200">exit</text>
         </svg>
       </div>
       <div>
-        <h4>七种关键转换</h4>
+        <h4>四种进程控制原语</h4>
         <table class="cmp-table mt-s">
-          <tr><th>转换</th><th>原因</th></tr>
-          <tr><td>新建 → 就绪</td><td>资源分配完成</td></tr>
-          <tr><td>就绪 → 运行</td><td>调度选中</td></tr>
-          <tr><td>运行 → 就绪</td><td>时间片用完 / 高优先抢占</td></tr>
-          <tr><td>运行 → 阻塞</td><td>IO 请求、等待信号量</td></tr>
-          <tr><td>阻塞 → 就绪</td><td>IO 完成、获得资源（被唤醒）</td></tr>
-          <tr><td>运行 → 终止</td><td>exit、错误终止</td></tr>
-          <tr><td>就绪 → 阻塞</td><td>❌ 不存在（必须先 running）</td></tr>
+          <tr><th>原语</th><th>执行内容</th></tr>
+          <tr><td><b>创建</b></td><td>申请 PCB → 分配资源 → 初始化 → 入就绪队列</td></tr>
+          <tr><td><b>撤销</b></td><td>终止子孙 → 归还资源 → 释放 PCB</td></tr>
+          <tr><td><b>阻塞</b></td><td>保存运行现场 → 状态改阻塞 → 入对应等待队列</td></tr>
+          <tr><td><b>唤醒</b></td><td>从阻塞队列移出 → 状态改就绪 → 入就绪队列</td></tr>
         </table>
-        <p class="dim mt-m" style="font-size:13.5px">📌 <b>"等待 / 阻塞"必须先经过运行</b>，是高频陷阱题。</p>
+        <p class="dim mt-s" style="font-size:13px"><b>原语</b>：用关 / 开中断保证执行不可中断；必在<b>核心态</b>执行。</p>
+        <h4 class="mt-l">易错点</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>就绪 → 阻塞 <b>不存在</b>（必先运行）</li>
+          <li>阻塞 → 运行 <b>不存在</b>（必先就绪）</li>
+          <li>"阻塞"是进程自己执行 P 操作或 IO 请求"主动"造成的</li>
+        </ul>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">易错：就绪 → 阻塞 不存在</span><span class="slide-number" data-current="5" data-total="14"></span></div>
+    <div class="deck-footer"><span class="mono">原语必在核心态</span><span class="slide-number" data-current="7" data-total="28"></span></div>
   </section>
 
-  <!-- 6. 调度 -->
-  <section class="slide" data-title="处理机调度">
-    <p class="kicker">04 · 调度算法</p>
-    <h2 class="h2">在"公平 / 吞吐 / 响应"间做选择。</h2>
-    <table class="cmp-table mt-l">
-      <thead><tr><th>算法</th><th>抢占</th><th>选择规则</th><th>优点</th><th>缺点 / 适用</th></tr></thead>
-      <tbody>
-        <tr><td><b>FCFS</b></td><td>否</td><td>先到先服务</td><td>简单 公平</td><td>护航效应；CPU 短任务等待大</td></tr>
-        <tr><td><b>SJF</b></td><td>可选</td><td>最短作业</td><td>平均等待最小</td><td>需预知 burst；长任务饥饿</td></tr>
-        <tr><td><b>SRTN</b></td><td>是</td><td>剩余时间最短</td><td>响应快</td><td>抢占开销 + 长任务饥饿</td></tr>
-        <tr><td><b>优先级</b></td><td>可选</td><td>优先级高者先</td><td>差异化</td><td>低优先级饥饿 → 老化机制</td></tr>
-        <tr><td><b>时间片轮转</b></td><td>是</td><td>队列轮流，每个 q 单位</td><td>响应公平</td><td>q 太大退化 FCFS；太小切换开销大</td></tr>
-        <tr><td><b>多级反馈队列</b></td><td>是</td><td>多级队列，越往下 q 越大；新进高优</td><td>综合最优</td><td>实现复杂</td></tr>
-      </tbody>
-    </table>
-    <div class="grid g3 mt-l" style="font-size:13px">
-      <div class="card card-soft">
-        <b>关键指标</b>
-        <div class="mono mt-s" style="line-height:1.9">
+  <!-- 8. 线程 -->
+  <section class="slide" data-title="线程">
+    <p class="kicker">03 · 线程</p>
+    <h2 class="h2">把"进程"的两个职责拆开：资源 + 执行。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>线程 vs 进程</h4>
+        <table class="cmp-table mt-s">
+          <tr><th></th><th>进程</th><th>线程</th></tr>
+          <tr><td>地址空间</td><td>独立</td><td>共享所属进程的</td></tr>
+          <tr><td>切换开销</td><td>大</td><td>小</td></tr>
+          <tr><td>通信</td><td>IPC</td><td>共享变量（需同步）</td></tr>
+          <tr><td>调度单位</td><td>—</td><td>是</td></tr>
+          <tr><td>资源单位</td><td>是</td><td>不是</td></tr>
+        </table>
+        <h4 class="mt-l">线程独占的部分</h4>
+        <p class="dim mt-s" style="font-size:13.5px">PC、寄存器组、栈、线程局部存储 TLS。</p>
+        <h4 class="mt-m">线程共享（来自进程）</h4>
+        <p class="dim" style="font-size:13.5px">代码段、堆、全局变量、文件描述符、信号处理器。</p>
+      </div>
+      <div>
+        <h4>三种实现</h4>
+        <table class="cmp-table mt-s">
+          <tr><th></th><th>用户级 ULT</th><th>内核级 KLT</th></tr>
+          <tr><td>切换</td><td>用户库，快</td><td>陷核，慢</td></tr>
+          <tr><td>阻塞</td><td>整进程阻塞</td><td>仅当前线程</td></tr>
+          <tr><td>多核</td><td>❌</td><td>✅</td></tr>
+          <tr><td>调度</td><td>用户控制</td><td>OS 调度</td></tr>
+        </table>
+        <h4 class="mt-l">多线程模型</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li><b>多对一</b>：多 ULT 映射到 1 KLT（不能并行）</li>
+          <li><b>一对一</b>：一 ULT 一 KLT（Windows、Linux 默认）</li>
+          <li><b>多对多</b>：M:N 映射（Solaris 早期）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">现代 OS 多用一对一</span><span class="slide-number" data-current="8" data-total="28"></span></div>
+  </section>
+
+  <!-- 9. 三层调度 -->
+  <section class="slide" data-title="三层调度">
+    <p class="kicker">04 · 调度概念</p>
+    <h2 class="h2">高级 / 中级 / 低级，三层各管一摊。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <table class="cmp-table mt-s">
+          <tr><th>层级</th><th>对象</th><th>动作</th><th>频率</th></tr>
+          <tr><td><b>高级</b>（作业）</td><td>外存 → 内存</td><td>挑选哪个作业进入内存</td><td>低</td></tr>
+          <tr><td><b>中级</b>（交换）</td><td>内存 ↔ 外存</td><td>挂起 / 激活</td><td>中</td></tr>
+          <tr><td><b>低级</b>（进程）</td><td>就绪 → 运行</td><td>从就绪队列选一个上 CPU</td><td>高</td></tr>
+        </table>
+        <h4 class="mt-l">不能切换的时机</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>关中断时</li>
+          <li>处理中断 / 异常 / 系统调用过程中（部分实现可抢占）</li>
+          <li>在内核临界区</li>
+          <li>原子操作执行中</li>
+        </ul>
+      </div>
+      <div>
+        <h4>调度评价指标</h4>
+        <p class="mono mt-s" style="font-size:13.5px;background:var(--surface-2);padding:14px;border-radius:8px;line-height:1.95">
           周转时间 = 完成 - 提交<br>
           带权周转 = 周转 / 服务<br>
-          等待时间 = 周转 - 服务
-        </div>
-      </div>
-      <div class="card card-soft">
-        <b>实时调度</b>
-        <p class="dim mt-s">硬实时（截止前必须完成）；速率单调 RM、最早截止 EDF。</p>
-      </div>
-      <div class="card card-soft">
-        <b>什么不引起调度</b>
-        <p class="dim mt-s">关中断 / 系统调用执行期间 / 临界区。</p>
+          等待时间 = 周转 - 服务<br>
+          响应时间 = 首次响应 - 请求<br>
+          CPU 利用率 = 忙 / 总<br>
+          吞吐率 = 完成数 / 单位时间
+        </p>
+        <h4 class="mt-l">抢占 vs 非抢占</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li><b>非抢占</b>：进程主动让出 CPU（FCFS、SJF 非抢占）</li>
+          <li><b>抢占</b>：更高优先 / 时间片到 → 强行剥夺（SRTN、RR、抢占优先级）</li>
+        </ul>
+        <h4 class="mt-m">饥饿 Starvation</h4>
+        <p class="dim mt-s" style="font-size:13px">低优先级 / 长任务一直不被调度。解决：<b>老化</b> aging — 等待时间越长优先级越高。</p>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">大题：画甘特图算平均周转</span><span class="slide-number" data-current="6" data-total="14"></span></div>
+    <div class="deck-footer"><span class="mono">三层调度的频率与对象</span><span class="slide-number" data-current="9" data-total="28"></span></div>
   </section>
 
-  <!-- 7. 同步互斥 + PV -->
+  <!-- 10. FCFS / SJF / SRTN -->
+  <section class="slide" data-title="FCFS / SJF / SRTN">
+    <p class="kicker">04 · 三个基础算法</p>
+    <h2 class="h2">先来先服务 · 短作业 · 最短剩余时间。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>典型甘特图（4 进程）</h4>
+        <p class="dim mt-s" style="font-size:13px">进程到达：A(0,7) B(2,4) C(4,1) D(5,4)</p>
+        <table class="cmp-table mt-s">
+          <tr><th>FCFS</th><td>A 0-7 | B 7-11 | C 11-12 | D 12-16</td></tr>
+          <tr><th>SJF 非抢占</th><td>A 0-7 | C 7-8 | B 8-12 | D 12-16</td></tr>
+          <tr><th>SRTN</th><td>A 0-2 | B 2-4 | C 4-5 | B 5-7 | D 7-11 | A 11-16</td></tr>
+        </table>
+        <p class="dim mt-s" style="font-size:13px">SJF 在选 B 时 C 还没到；SRTN 一旦更短的来，立即抢占。</p>
+      </div>
+      <div>
+        <h4>三大特点对比</h4>
+        <table class="cmp-table mt-s">
+          <tr><th></th><th>FCFS</th><th>SJF</th><th>SRTN</th></tr>
+          <tr><td>抢占</td><td>否</td><td>否</td><td>是</td></tr>
+          <tr><td>平均等待</td><td>大</td><td>小</td><td>最小</td></tr>
+          <tr><td>护航效应</td><td>有</td><td>无</td><td>无</td></tr>
+          <tr><td>饥饿</td><td>无</td><td>长任务</td><td>长任务</td></tr>
+          <tr><td>实现</td><td>简单</td><td>需 burst 预测</td><td>需 burst + 抢占</td></tr>
+        </table>
+        <p class="dim mt-m" style="font-size:13px">SJF 在 burst 已知或可预测（指数平均 τ_{n+1} = α·t_n + (1-α)τ_n）。<br>SRTN 在新进程到达时再判断一次。</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">大题：画甘特图算平均周转</span><span class="slide-number" data-current="10" data-total="28"></span></div>
+  </section>
+
+  <!-- 11. RR / 优先级 / MLFQ -->
+  <section class="slide" data-title="RR / 优先级 / MLFQ">
+    <p class="kicker">04 · 交互式算法</p>
+    <h2 class="h2">时间片轮转 · 优先级 · 多级反馈队列。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>时间片轮转 RR</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li>就绪队列 FIFO，每进程 q 单位 CPU</li>
+          <li>q 太大 → 退化 FCFS；q 太小 → 切换开销大</li>
+          <li>典型 q = 10~100 ms</li>
+          <li>响应快、公平，但平均周转不一定最小</li>
+        </ul>
+        <h4 class="mt-l">优先级调度</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li><b>静态优先级</b>：进程创建时定，简单但低优先饥饿</li>
+          <li><b>动态优先级</b>：随运行/等待时间调整（老化）</li>
+          <li><b>抢占式</b>：每当更高优先到达 / 唤醒立即抢占</li>
+          <li><b>非抢占式</b>：当前完成或主动让</li>
+        </ul>
+      </div>
+      <div>
+        <h4>多级反馈队列 MLFQ</h4>
+        <ol class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li>设 k 个就绪队列，优先级由高到低，时间片由短到长</li>
+          <li>新进程进队列 1（最高优先）</li>
+          <li>该队空才调度下一队列</li>
+          <li>用完时间片仍未结束 → 降到下一级</li>
+          <li>队列 k（最低）通常用 RR</li>
+        </ol>
+        <div class="viz mt-s" style="font-size:12px">
+Q1 [优先级高, q=10ms ]  → 用完降级
+Q2 [优先级中, q=20ms ]
+Q3 [优先级低, q=40ms ]
+Q4 [优先级最低, RR    ]
+
+✅ 短任务快出来 (在 Q1)
+✅ 长任务也不会饿 (下落到 Q4)
+✅ 综合最优</div>
+        <p class="dim mt-s" style="font-size:13px">Unix/Linux 早期调度器使用类似 MLFQ。</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">MLFQ 是 408 的"综合最优"答案</span><span class="slide-number" data-current="11" data-total="28"></span></div>
+  </section>
+
+  <!-- 12. 同步互斥 -->
   <section class="slide" data-title="同步互斥">
     <p class="kicker">05 · 同步</p>
-    <h2 class="h2">三种实现：信号量 · 管程 · 硬件原语。</h2>
+    <h2 class="h2">为什么需要同步？为了正确性。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
-        <h4>临界区四原则</h4>
-        <ul class="dim mt-s" style="font-size:14px;line-height:1.85">
-          <li><b>空闲让进</b>：空闲时允许任一申请者进入</li>
-          <li><b>忙则等待</b>：已有进程在内时，其他必须等</li>
-          <li><b>有限等待</b>：不能无限等待（防饥饿）</li>
-          <li><b>让权等待</b>：等待时让出 CPU（避免忙等）</li>
-        </ul>
-        <h4 class="mt-l">信号量 PV</h4>
-        <pre class="code-block" style="font-size:13px">
-<span class="k">P</span>(S):  S--;
-       <span class="k">if</span> (S &lt; 0) block(self);
-
-<span class="k">V</span>(S):  S++;
-       <span class="k">if</span> (S &lt;= 0) wakeup(one);</pre>
-      </div>
-      <div>
-        <h4>互斥 vs 同步</h4>
+        <h4>同步 vs 互斥</h4>
         <table class="cmp-table mt-s">
           <tr><th></th><th>互斥</th><th>同步</th></tr>
-          <tr><td>含义</td><td>同一资源只能一个用</td><td>多进程按特定顺序协作</td></tr>
-          <tr><td>初值</td><td>1</td><td>通常 0</td></tr>
-          <tr><td>P/V 谁做</td><td>同一进程</td><td>不同进程</td></tr>
+          <tr><td>含义</td><td>共享资源不能同时被多个进程访问</td><td>多进程按特定顺序协作</td></tr>
+          <tr><td>类比</td><td>厕所一人一格</td><td>接力赛跑</td></tr>
+          <tr><td>信号量初值</td><td>1（互斥锁）</td><td>0（事件计数）</td></tr>
         </table>
-        <h4 class="mt-l">三种实现对比</h4>
-        <div class="grid g3 mt-s" style="font-size:13px">
-          <div class="card card-soft"><b>信号量</b><p class="dim mt-s">通用、易错</p></div>
-          <div class="card card-soft"><b>管程</b><p class="dim mt-s">编译器封装，条件变量 wait/signal</p></div>
-          <div class="card card-soft"><b>硬件 TS/Swap</b><p class="dim mt-s">原子读改写，自旋锁基石</p></div>
-        </div>
+        <h4 class="mt-l">临界区四原则</h4>
+        <ol class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li><b>空闲让进</b>：空闲时任一申请可进</li>
+          <li><b>忙则等待</b>：已有进程在内，其他等</li>
+          <li><b>有限等待</b>：不无限等（防饥饿）</li>
+          <li><b>让权等待</b>：等待时让 CPU（防忙等）</li>
+        </ol>
+      </div>
+      <div>
+        <h4>三种互斥实现</h4>
+        <table class="cmp-table mt-s">
+          <tr><th>方法</th><th>说明</th></tr>
+          <tr><td><b>软件</b></td><td>Peterson 算法 / Dekker，纯算法实现，不需特殊指令</td></tr>
+          <tr><td><b>硬件</b></td><td>关中断（单核）/ TestAndSet / Swap 原子指令</td></tr>
+          <tr><td><b>信号量</b></td><td>OS 提供的高层抽象，PV 操作</td></tr>
+          <tr><td><b>管程</b></td><td>编译器封装互斥与同步，条件变量 wait/signal</td></tr>
+        </table>
+        <h4 class="mt-l">TestAndSet (硬件原语)</h4>
+        <pre class="code-block" style="font-size:12.5px">
+<span class="k">bool</span> <span class="f">TS</span>(<span class="k">bool</span> *lock) {
+  <span class="k">bool</span> old = *lock;
+  *lock = <span class="k">true</span>;
+  <span class="k">return</span> old;       <span class="c">// 原子读改写</span>
+}
+
+<span class="c">// 自旋锁</span>
+<span class="k">while</span>(TS(&amp;lock)) ;
+进入临界区; ...
+lock = <span class="k">false</span>;</pre>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">考点：用 PV 写代码</span><span class="slide-number" data-current="7" data-total="14"></span></div>
+    <div class="deck-footer"><span class="mono">让权等待 = 不忙等</span><span class="slide-number" data-current="12" data-total="28"></span></div>
   </section>
 
-  <!-- 8. 经典问题 -->
-  <section class="slide" data-title="经典同步问题">
-    <p class="kicker">06 · 三个经典</p>
-    <h2 class="h2">生产者-消费者 · 读者-写者 · 哲学家。</h2>
-    <div class="grid g3 mt-l">
-      <div class="qcard">
-        <div class="qlabel">P-C</div>
-        <h4>生产者-消费者</h4>
-<pre class="code-block" style="font-size:12px;max-height:280px">
-mutex=1, empty=N, full=0;
-<span class="k">producer</span>:
-  P(empty); P(mutex);
-  put();
-  V(mutex); V(full);
+  <!-- 13. 信号量 PV -->
+  <section class="slide" data-title="信号量 PV">
+    <p class="kicker">05 · 信号量</p>
+    <h2 class="h2">Dijkstra 的两个魔法函数。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>整型信号量 vs 记录型</h4>
+        <pre class="code-block" style="font-size:12.5px">
+<span class="c">// 整型: 忙等</span>
+<span class="k">P</span>(S): <span class="k">while</span>(S &lt;= 0) ;  <span class="c">// 自旋</span>
+       S--;
+<span class="k">V</span>(S): S++;
 
-<span class="k">consumer</span>:
-  P(full); P(mutex);
-  get();
-  V(mutex); V(empty);</pre>
-        <p class="dim mt-s" style="font-size:12px">⚠️ 先资源后互斥；顺序反则死锁。</p>
+<span class="c">// 记录型: 让权 (考试用)</span>
+<span class="k">typedef</span> { <span class="k">int</span> value; queue L; } sem;
+
+<span class="k">P</span>(sem &amp;S):
+  S.value--;
+  <span class="k">if</span>(S.value &lt; 0) block(S.L, self);
+
+<span class="k">V</span>(sem &amp;S):
+  S.value++;
+  <span class="k">if</span>(S.value &lt;= 0) wakeup(S.L);</pre>
       </div>
-      <div class="qcard">
-        <div class="qlabel">R-W</div>
-        <h4>读者-写者</h4>
-<pre class="code-block" style="font-size:12px;max-height:280px">
-mutex=1, w=1, rc=0;
-<span class="k">reader</span>:
+      <div>
+        <h4>信号量含义</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li>S.value &gt; 0：还有 S.value 个资源可用</li>
+          <li>S.value = 0：无空闲资源，下一次 P 操作会阻塞</li>
+          <li>S.value &lt; 0：|S.value| 个进程在等</li>
+        </ul>
+        <h4 class="mt-l">P / V 的正确使用</h4>
+        <p class="dim mt-s" style="font-size:13.5px">"P 资源 → P 互斥 → 临界区 → V 互斥 → V 资源"。<br>顺序错（先 P 互斥再 P 资源）易死锁。</p>
+        <h4 class="mt-m">原子性</h4>
+        <p class="dim mt-s" style="font-size:13px">PV 由 OS 实现，内部用关中断 / 硬件原语保证原子；用户层只看到不可分割的操作。</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">PV 必须成对；少写就死锁</span><span class="slide-number" data-current="13" data-total="28"></span></div>
+  </section>
+
+  <!-- 14. 生产者消费者 -->
+  <section class="slide" data-title="生产者-消费者">
+    <p class="kicker">06 · 经典问题</p>
+    <h2 class="h2">一缓冲区 · N 生产者 · M 消费者。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>问题约束</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li>生产者不能往满缓冲区放</li>
+          <li>消费者不能从空缓冲区取</li>
+          <li>缓冲区共享 → 互斥访问</li>
+          <li>共需三个信号量：mutex / empty / full</li>
+        </ul>
+        <h4 class="mt-l">信号量定义</h4>
+        <p class="mono mt-s" style="font-size:13.5px;background:var(--surface-2);padding:10px;border-radius:8px">
+          mutex = 1 &nbsp;<span class="dim">// 缓冲互斥</span><br>
+          empty = N &nbsp;<span class="dim">// 空槽位数</span><br>
+          full  = 0 &nbsp;<span class="dim">// 已填槽数</span>
+        </p>
+      </div>
+      <div>
+        <pre class="code-block">
+<span class="k">producer</span>():
+  <span class="k">while</span>(<span class="k">true</span>) {
+    produce(item);
+    P(empty);          <span class="c">// 等空槽</span>
+    P(mutex);          <span class="c">// 互斥</span>
+    put(item);
+    V(mutex);
+    V(full);           <span class="c">// 多了一份产品</span>
+  }
+
+<span class="k">consumer</span>():
+  <span class="k">while</span>(<span class="k">true</span>) {
+    P(full);
+    P(mutex);
+    item = get();
+    V(mutex);
+    V(empty);
+    consume(item);
+  }</pre>
+        <p class="dim mt-s" style="font-size:13px">⚠️ 互换 P 顺序：<br>P(mutex); P(empty); 若 empty=0 → 持锁阻塞 → 消费者拿不到 mutex → <b>死锁</b>。</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">"先资源后互斥"是铁律</span><span class="slide-number" data-current="14" data-total="28"></span></div>
+  </section>
+
+  <!-- 15. R-W + 哲学家 -->
+  <section class="slide" data-title="R-W + 哲学家">
+    <p class="kicker">06 · 经典问题 (续)</p>
+    <h2 class="h2">读者-写者 + 哲学家进餐。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>读优先 R-W</h4>
+        <pre class="code-block" style="font-size:12.5px">
+sem mutex=1, w=1; <span class="k">int</span> rc=0;
+
+<span class="k">reader</span>():
   P(mutex); rc++;
-  <span class="k">if</span>(rc==1) P(w);
+  <span class="k">if</span>(rc==1) P(w);     <span class="c">// 第一个读阻塞写</span>
   V(mutex);
-  read();
+  read(); ...
   P(mutex); rc--;
-  <span class="k">if</span>(rc==0) V(w);
+  <span class="k">if</span>(rc==0) V(w);     <span class="c">// 最后一个读放写</span>
   V(mutex);
 
-<span class="k">writer</span>:
+<span class="k">writer</span>():
   P(w); write(); V(w);</pre>
-        <p class="dim mt-s" style="font-size:12px">读优先；写优先需加 mutex2 阻塞后续读。</p>
+        <p class="dim mt-s" style="font-size:13px">读者优先：只要有读，写就一直等 → <b>写饥饿</b>。<br>写优先需另加 mutex2 阻塞后续读。</p>
       </div>
-      <div class="qcard">
-        <div class="qlabel">DP</div>
-        <h4>哲学家进餐</h4>
-        <ul class="dim mt-s" style="font-size:12.5px;line-height:1.7">
-          <li>5 哲学家 5 筷子，左+右才能吃</li>
-          <li>死锁：全员同时拿左筷</li>
-          <li>解决之一：最多允许 4 人同时拿（信号量 room=4）</li>
-          <li>奇数先左偶数先右</li>
-          <li>原子拿起两只</li>
+      <div>
+        <h4>哲学家进餐 5 解</h4>
+        <ol class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li><b>限制并发</b>：room 信号量 = 4，最多 4 人同时拿筷</li>
+          <li><b>原子拿两筷</b>：检查时同时持有 mutex，两支都空才拿</li>
+          <li><b>奇偶</b>：奇数先左，偶数先右 → 必有一人拿不到任何 → 不死锁</li>
+          <li><b>资源分级</b>：给筷子编号，必从小到大拿</li>
+          <li><b>仲裁</b>：用一信号量当门卫</li>
+        </ol>
+        <p class="dim mt-s" style="font-size:13px"><b>本质</b>：哲学家是死锁的"循环等待"原型。任意打破 4 条件之一都能解决。</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">读优先 vs 写优先 vs 公平</span><span class="slide-number" data-current="15" data-total="28"></span></div>
+  </section>
+
+  <!-- 16. 死锁四条件 -->
+  <section class="slide" data-title="死锁四条件">
+    <p class="kicker">07 · 死锁</p>
+    <h2 class="h2">必要条件 + 三种应对策略。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>4 个必要条件（同时满足 = 死锁）</h4>
+        <ol class="dim mt-s" style="font-size:14px;line-height:1.95">
+          <li><b>互斥</b>：资源不可共享</li>
+          <li><b>占有并请求</b>：已占有的同时请求新的</li>
+          <li><b>不可剥夺</b>：资源只能自愿释放</li>
+          <li><b>循环等待</b>：进程 → 资源 → 进程 形成环</li>
+        </ol>
+        <h4 class="mt-l">三种应对策略</h4>
+        <table class="cmp-table mt-s">
+          <tr><th></th><th>核心</th><th>代价</th></tr>
+          <tr><td><b>预防</b></td><td>破坏 4 条件之一</td><td>资源利用率降低</td></tr>
+          <tr><td><b>避免</b></td><td>运行时安全性检查</td><td>需预先声明最大需求</td></tr>
+          <tr><td><b>检测+解除</b></td><td>不限制，定期检测</td><td>检测开销 + 回滚损失</td></tr>
+        </table>
+      </div>
+      <div>
+        <h4>预防 · 4 条件分别破坏</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li><b>破互斥</b>：让所有资源可共享（一般做不到）</li>
+          <li><b>破占有并请求</b>：进程开始前一次性申请所有资源</li>
+          <li><b>破不可剥夺</b>：申请新资源失败时主动释放已有资源</li>
+          <li><b>破循环等待</b>：资源编号，必须按号递增申请</li>
+        </ul>
+        <h4 class="mt-l">检测算法（资源分配图化简）</h4>
+        <p class="dim mt-s" style="font-size:13.5px">把进程节点的"未被阻塞"的边都消除：所有边都能消则无死锁。残留环 = 死锁进程。</p>
+        <h4 class="mt-m">解除</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>剥夺资源：抢一个进程的资源给另一个</li>
+          <li>撤销进程：按代价从低到高</li>
+          <li>回滚：让进程退到之前的某个安全点</li>
         </ul>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">大题模板：P 资源 → P 互斥 → 操作 → V 互斥 → V 资源</span><span class="slide-number" data-current="8" data-total="14"></span></div>
+    <div class="deck-footer"><span class="mono">破环最常用：资源排序</span><span class="slide-number" data-current="16" data-total="28"></span></div>
   </section>
 
-  <!-- 9. 死锁 -->
-  <section class="slide" data-title="死锁">
-    <p class="kicker">07 · 死锁</p>
-    <h2 class="h2">两个进程拿着对方需要的资源，互不松手。</h2>
+  <!-- 17. 银行家算法 -->
+  <section class="slide" data-title="银行家算法">
+    <p class="kicker">07 · 死锁避免</p>
+    <h2 class="h2">分配前先模拟，找得到安全序列才同意。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
-        <h4>四个必要条件（全满足 = 必死锁）</h4>
-        <ol class="dim mt-s" style="font-size:14.5px;line-height:1.9">
-          <li><b>互斥</b> · 资源不可共享</li>
-          <li><b>占有并请求</b> · 已占有的同时请求新的</li>
-          <li><b>不可剥夺</b> · 资源只能自愿释放</li>
-          <li><b>循环等待</b> · 进程 → 资源 → 进程 形成环</li>
-        </ol>
-        <h4 class="mt-l">四种应对</h4>
-        <div class="grid g2 mt-s" style="font-size:13.5px">
-          <div class="card card-soft"><b>预防</b><p class="dim mt-s">破坏四个条件之一</p></div>
-          <div class="card card-soft"><b>避免</b><p class="dim mt-s">运行时检查（银行家）</p></div>
-          <div class="card card-soft"><b>检测</b><p class="dim mt-s">资源分配图算法</p></div>
-          <div class="card card-soft"><b>解除</b><p class="dim mt-s">撤销 / 剥夺 / 回滚</p></div>
-        </div>
-      </div>
-      <div>
-        <h4>银行家算法</h4>
-        <p class="dim mt-s" style="font-size:13.5px">系统在分配资源前，模拟分配并检查能否找到一个<b>安全序列</b>：使所有进程都能依次拿到剩余所需资源完成。</p>
-        <h4 class="mt-m">数据结构</h4>
-<pre class="code-block" style="font-size:13px">
+        <h4>数据结构</h4>
+        <pre class="code-block" style="font-size:12.5px">
 Available[m]      <span class="c">// 各类资源现有数</span>
-Max[n][m]         <span class="c">// 最大需求</span>
+Max[n][m]         <span class="c">// 进程最大需求</span>
 Allocation[n][m]  <span class="c">// 已分配</span>
 Need = Max - Allocation
-Request[i]        <span class="c">// 当前请求</span>
+Request[i]        <span class="c">// 进程 i 当前请求</span>
 
-<span class="c">// 安全性算法</span>
-Work = Available; Finish[i]=false
-找 i : Finish[i]=false && Need[i] &lt;= Work
-   Work += Allocation[i]
-   Finish[i] = true
-若全部 Finish[i]=true → 安全</pre>
-        <p class="dim mt-s" style="font-size:13px">考点：给一组数据，判断分配是否安全。</p>
+<span class="c">// 1. 请求合法性</span>
+<span class="k">if</span>(Request &gt; Need || Request &gt; Available)
+  reject 或 阻塞;
+
+<span class="c">// 2. 试探分配</span>
+Available -= Request;
+Allocation += Request;
+Need -= Request;
+
+<span class="c">// 3. 安全性检查</span>
+若安全 → 真分配
+否则  → 回退试探</pre>
+      </div>
+      <div>
+        <h4>安全性算法</h4>
+        <pre class="code-block" style="font-size:12.5px">
+Work = Available;
+Finish[i] = <span class="k">false</span>;
+
+<span class="k">repeat</span>:
+  找 i : Finish[i]=<span class="k">false</span> &amp;&amp;
+         Need[i] &lt;= Work
+  <span class="k">if</span>(找到):
+    Work += Allocation[i]
+    Finish[i] = <span class="k">true</span>
+    continue
+  <span class="k">break</span>;
+
+<span class="k">if</span>(<span class="k">forall</span> Finish[i]=<span class="k">true</span>)
+  → 安全 (Work 序列即安全序列)
+<span class="k">else</span>
+  → 不安全</pre>
+        <h4 class="mt-m">实战例</h4>
+        <p class="dim mt-s" style="font-size:13px">5 进程 3 类资源，Total=(10,5,7)，Allocation/Need 给定 → 找 Need[i] ≤ Available 的进程逐步释放，直到所有进程 Finish。常见题：给一个新 Request，判断是否安全。</p>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">高频大题：银行家算法</span><span class="slide-number" data-current="9" data-total="14"></span></div>
+    <div class="deck-footer"><span class="mono">不安全 ≠ 死锁；但是有死锁风险</span><span class="slide-number" data-current="17" data-total="28"></span></div>
   </section>
 
-  <!-- 10. 内存管理 -->
-  <section class="slide" data-title="内存管理">
-    <p class="kicker">08 · 内存</p>
-    <h2 class="h2">从连续分配到分页分段。</h2>
+  <!-- 18. IPC -->
+  <section class="slide" data-title="进程通信 IPC">
+    <p class="kicker">08 · IPC</p>
+    <h2 class="h2">进程之间怎么"说话"。</h2>
+    <div class="grid g3 mt-l">
+      <div class="card card-accent">
+        <h4>共享内存</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>多个进程映射同一段物理内存</li>
+          <li><b>最快</b>，零拷贝</li>
+          <li>但需要 PV / mutex 同步</li>
+          <li>shmget / shmat / shmdt (Linux)</li>
+        </ul>
+      </div>
+      <div class="card card-accent">
+        <h4>消息传递</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>直接通信：send(P, msg) / receive(Q, msg)</li>
+          <li>间接通信：mailbox 邮箱</li>
+          <li>阻塞 / 非阻塞两版</li>
+          <li>OS 负责拷贝，慢但安全</li>
+        </ul>
+      </div>
+      <div class="card card-accent">
+        <h4>管道</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>半双工的"特殊文件"</li>
+          <li>匿名管道：只能父子 / 兄弟</li>
+          <li>命名管道 FIFO：任意进程</li>
+          <li>满时写阻塞，空时读阻塞</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid g3 mt-l">
+      <div class="card card-soft">
+        <b>信号 Signal</b>
+        <p class="dim mt-s" style="font-size:12.5px">异步通知（SIGINT、SIGTERM）；处理函数注册 / 默认动作 / 忽略。</p>
+      </div>
+      <div class="card card-soft">
+        <b>套接字 Socket</b>
+        <p class="dim mt-s" style="font-size:12.5px">网络 IPC，支持本机和跨机；TCP / UDP / Unix Domain。</p>
+      </div>
+      <div class="card card-soft">
+        <b>信号量集 + 共享队列</b>
+        <p class="dim mt-s" style="font-size:12.5px">System V 三件套：sem / msg / shm。</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">最快 = 共享内存，但要同步</span><span class="slide-number" data-current="18" data-total="28"></span></div>
+  </section>
+
+  <!-- 19. 内存分配 + 装入 -->
+  <section class="slide" data-title="内存分配">
+    <p class="kicker">09 · 内存基础</p>
+    <h2 class="h2">从连续分配到动态分区。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
-        <h4>连续分配（已淘汰）</h4>
+        <h4>程序装入方式</h4>
+        <table class="cmp-table mt-s">
+          <tr><th>方式</th><th>说明</th></tr>
+          <tr><td>绝对装入</td><td>编译时确定物理地址；适合单道</td></tr>
+          <tr><td>静态重定位</td><td>装入时修改地址；运行中不能再移</td></tr>
+          <tr><td>动态重定位</td><td>运行时通过<b>重定位寄存器</b> + 偏移；可在内存中移动（现代 OS）</td></tr>
+        </table>
+        <h4 class="mt-l">链接方式</h4>
         <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
-          <li>单一连续 → 多分区固定 → 多分区动态</li>
-          <li>动态分配：首次适应（按地址）/ 最佳适应 / 最坏适应 / 邻近适应</li>
-          <li>问题：<b>外部碎片</b>，需要紧凑</li>
-        </ul>
-        <h4 class="mt-l">分页 Paging</h4>
-        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
-          <li>逻辑地址 = (页号 P, 页内偏移 d)</li>
-          <li>物理地址 = 页表[P] × 页大小 + d</li>
-          <li>仅有<b>内部碎片</b>（最后一页未填满）</li>
-          <li>地址映射 2 次访存 → 加 <b>TLB</b> 几乎一次</li>
-          <li>多级页表 / 反置页表：大地址空间下省内存</li>
+          <li><b>静态链接</b>：装入前合并目标模块</li>
+          <li><b>装入时动态</b>：装入时按需链接</li>
+          <li><b>运行时动态</b>：用到时才链（如 .dll / .so）</li>
         </ul>
       </div>
       <div>
-        <h4>分段 Segmentation</h4>
-        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
-          <li>逻辑地址 = (段号 S, 段内偏移 W)</li>
-          <li>段表项：基址 + 段长（要做越界检查）</li>
-          <li>段长可变，符合用户视角；可共享</li>
-          <li>缺点：外部碎片回归</li>
-        </ul>
-        <h4 class="mt-l">段页式</h4>
-        <p class="dim mt-s" style="font-size:13.5px;line-height:1.85">先分段、段内再分页；逻辑地址 (S, P, d)；三次访存 (段表 → 页表 → 真实)，仍配 TLB。</p>
-
-        <table class="cmp-table mt-l">
-          <tr><th></th><th>分页</th><th>分段</th></tr>
-          <tr><td>大小</td><td>固定</td><td>可变</td></tr>
-          <tr><td>视角</td><td>物理</td><td>逻辑</td></tr>
-          <tr><td>碎片</td><td>内部</td><td>外部</td></tr>
-          <tr><td>共享</td><td>难</td><td>容易（按段）</td></tr>
+        <h4>连续分配 4 种 (已淘汰但要会)</h4>
+        <table class="cmp-table mt-s">
+          <tr><th>方法</th><th>规则</th><th>问题</th></tr>
+          <tr><td>单一连续</td><td>整个用户区给一个程序</td><td>低利用率</td></tr>
+          <tr><td>固定分区</td><td>分若干固定大小区</td><td>内部碎片</td></tr>
+          <tr><td>动态分区</td><td>按需切割</td><td>外部碎片</td></tr>
         </table>
+        <h4 class="mt-l">动态分区分配算法</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li><b>首次适应 FF</b>：按地址升序找第一块合适 → 简单、低地址碎片</li>
+          <li><b>最佳适应 BF</b>：找最小够用 → 易产生大量小碎片</li>
+          <li><b>最坏适应 WF</b>：找最大块切 → 大块快用尽</li>
+          <li><b>邻近适应 NF</b>：从上次结束处开始找</li>
+        </ul>
+        <p class="dim mt-s" style="font-size:13px">"碎片紧凑"compaction 可以整理外部碎片 → 但需要动态重定位支持。</p>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">考点：地址计算、TLB 命中率</span><span class="slide-number" data-current="10" data-total="14"></span></div>
+    <div class="deck-footer"><span class="mono">首次适应通常最好</span><span class="slide-number" data-current="19" data-total="28"></span></div>
   </section>
 
-  <!-- 11. 虚拟内存 -->
+  <!-- 20. 分页 + TLB -->
+  <section class="slide" data-title="分页 + TLB">
+    <p class="kicker">09 · 分页</p>
+    <h2 class="h2">把内存切成块，把程序切成页，用页表映射。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>地址变换</h4>
+        <div class="viz mt-s" style="font-size:12.5px">
+逻辑地址 = 页号 P | 页内偏移 d
+
+  P × 4B + 页表起址 → 页表项 → 物理页框号 F
+
+物理地址 = F × 页大小 + d
+       或 = F | d  (位拼接)
+
+页大小通常 = 2^k → 偏移用低 k 位
+页表项 PTE: 物理块号 + 标志位 (V/D/A/U)</div>
+        <h4 class="mt-m">访存次数</h4>
+        <p class="dim" style="font-size:13.5px">基本分页：<b>2 次访存</b>（取页表项 + 取数据）。<br>有 TLB 时：命中只需 1 次（TLB 内含目标页表项）。</p>
+      </div>
+      <div>
+        <h4>TLB 快表</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li>位于 MMU，相联存储器</li>
+          <li>缓存近期使用的页表项（数十到数百条）</li>
+          <li>命中率通常 &gt; 90%</li>
+          <li>EAT（有效访问时间）= h(t_tlb + t_mem) + (1-h)(t_tlb + 2t_mem)</li>
+        </ul>
+        <h4 class="mt-l">页内碎片</h4>
+        <p class="dim mt-s" style="font-size:13.5px">每个进程最后一页可能不满 → <b>内部碎片</b>，平均损失半页。页越大碎片越多，但页表越小。</p>
+        <p class="dim mt-s" style="font-size:13px">典型页大小：4 KB、8 KB（Linux x86 默认 4 KB）。</p>
+        <h4 class="mt-m">页表项标志位</h4>
+        <p class="dim mt-s" style="font-size:13px">V 有效位 / D 修改位（dirty）/ A 访问位 / U 用户权限 / R/W 读写位 / G 全局位。</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">EAT 公式必考</span><span class="slide-number" data-current="20" data-total="28"></span></div>
+  </section>
+
+  <!-- 21. 多级 + 反置 -->
+  <section class="slide" data-title="多级 / 反置页表">
+    <p class="kicker">09 · 大地址空间</p>
+    <h2 class="h2">32 位 / 64 位下页表怎么"瘦身"。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>问题</h4>
+        <p class="dim mt-s" style="font-size:13.5px">32 位虚拟地址，4 KB 页：页表项数 = 2³²/2¹² = 2²⁰ = 1M 项。每项 4 字节 → <b>4 MB 页表 / 进程</b>。100 个进程就要 400MB。</p>
+        <h4 class="mt-l">二级页表</h4>
+        <div class="viz mt-s" style="font-size:12px">
+逻辑地址 = 一级页号 | 二级页号 | 页内偏移
+           10 位      10 位       12 位
+
+         一级页表 (页目录, 4KB)
+            |
+            ↓
+         二级页表 (按需创建)
+            |
+            ↓
+         物理页框 + 偏移
+
+未访问的二级页表不创建 → 实际省内存</div>
+      </div>
+      <div>
+        <h4>反置页表 IPT</h4>
+        <p class="dim mt-s" style="font-size:13.5px">每个<b>物理页框</b>一项，全 OS 共一张表（不再按进程）。</p>
+        <p class="mono mt-s" style="font-size:13px;background:var(--surface-2);padding:10px;border-radius:8px">
+          表项 = &lt;PID, 页号 P, 控制位&gt;<br>
+          地址变换：(PID, P) → hash → 表项 i → 物理帧 i
+        </p>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>表大小：与物理内存正比，与虚拟空间无关</li>
+          <li>查找慢 → 配 TLB 弥补</li>
+          <li>共享页较难表达</li>
+          <li>Power、UltraSPARC 用</li>
+        </ul>
+        <h4 class="mt-l">64 位 → 4 级或 5 级</h4>
+        <p class="dim mt-s" style="font-size:13px">x86_64：48 位地址，4 KB 页 → 4 级页表（9+9+9+9+12 位）。Intel 5 级页表支持 56/57 位虚拟地址。</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">多级 / 反置 是省内存的两条路</span><span class="slide-number" data-current="21" data-total="28"></span></div>
+  </section>
+
+  <!-- 22. 分段 / 段页 -->
+  <section class="slide" data-title="分段 / 段页式">
+    <p class="kicker">09 · 段页</p>
+    <h2 class="h2">把"逻辑分段"和"物理分页"叠起来。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>分段</h4>
+        <div class="viz mt-s" style="font-size:12.5px">
+逻辑地址 = 段号 S | 段内偏移 W
+
+段表项: 基址 + 段长
+判越界: W ≥ 段长 → 异常
+物理地址: 基址 + W
+
+✅ 段可独立编译、动态扩展、共享
+✅ 符合用户视角 (代码段/数据段/堆栈段)
+❌ 外部碎片 (段大小不一)</div>
+        <h4 class="mt-m">分页 vs 分段</h4>
+        <table class="cmp-table mt-s">
+          <tr><th></th><th>分页</th><th>分段</th></tr>
+          <tr><td>大小</td><td>固定</td><td>可变</td></tr>
+          <tr><td>地址</td><td>一维</td><td>二维</td></tr>
+          <tr><td>视角</td><td>物理</td><td>逻辑</td></tr>
+          <tr><td>碎片</td><td>内部</td><td>外部</td></tr>
+        </table>
+      </div>
+      <div>
+        <h4>段页式</h4>
+        <div class="viz mt-s" style="font-size:12px">
+逻辑地址 = 段号 S | 段内页号 P | 页内偏移 d
+
+  S → 段表项 (页表起址, 段长)
+  P → 页表项 (物理块号 F)
+  物理 = F | d
+
+三次访存 (段表 → 页表 → 数据)
+配 TLB 后 ≈ 一次访存</div>
+        <p class="dim mt-s" style="font-size:13.5px">既保留分段的逻辑独立 / 共享 / 保护，又用分页解决碎片。<br>每段单独分页，段内的页表起址在段表中。</p>
+        <h4 class="mt-l">保护与共享</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li><b>分段共享</b>：在段表中指向同一段（共享代码段）</li>
+          <li><b>分页共享</b>：两个进程的页表项指向同一物理帧（写时拷贝）</li>
+          <li>分页保护：页表项的 R/W、U/S 位</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">现代 OS = 段页式（x86）</span><span class="slide-number" data-current="22" data-total="28"></span></div>
+  </section>
+
+  <!-- 23. 虚拟内存 + 缺页 -->
   <section class="slide" data-title="虚拟内存">
-    <p class="kicker">09 · 虚拟内存</p>
+    <p class="kicker">10 · 虚拟内存</p>
     <h2 class="h2">让程序"假装"内存比实际大。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
-        <h4>原理</h4>
-        <p class="dim mt-s" style="font-size:14px">局部性原理 → 只调入"当前真用到"的页；缺页时再从磁盘换入。<br>页表项扩充：状态位 / 访问位 / 修改位 / 保护位。</p>
-        <h4 class="mt-l">缺页中断过程</h4>
-        <ol class="dim mt-s" style="font-size:13.5px;line-height:1.85">
-          <li>CPU 发现页表项 P=0</li>
-          <li>产生缺页中断 → 进入核心态</li>
-          <li>选择物理块（无空闲就走置换算法）</li>
-          <li>若被换出页修改过，先写回</li>
-          <li>从磁盘读入目标页</li>
-          <li>更新页表 → 重启被中断指令</li>
-        </ol>
+        <h4>基础</h4>
+        <p class="dim mt-s" style="font-size:13.5px">利用程序的<b>局部性原理</b>：只调入当前真用到的页；缺页时再从磁盘换入。</p>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>时间局部性：刚访问的近期还会用</li>
+          <li>空间局部性：附近地址会被一起用</li>
+          <li>虚拟地址空间可以远大于物理内存</li>
+        </ul>
+        <h4 class="mt-l">页表项扩展</h4>
+        <p class="mono mt-s" style="font-size:13px;background:var(--surface-2);padding:10px;border-radius:8px">
+          物理块号 | V 有效 | D 修改 | A 访问 | U/S 权限
+        </p>
+        <p class="dim mt-s" style="font-size:13px">V=0 表示该页不在内存中。</p>
       </div>
       <div>
-        <h4>四种置换算法</h4>
+        <h4>缺页中断处理 8 步</h4>
+        <ol class="steps mt-s" style="font-size:13px;counter-reset:s 0">
+          <li>CPU 取页表项发现 V=0</li>
+          <li>触发缺页中断 → 进入核心态</li>
+          <li>OS 找空闲物理块（无则调置换算法）</li>
+          <li>若被换出页的 D=1 → 先写回磁盘</li>
+          <li>把目标页从磁盘读入物理块</li>
+          <li>更新页表：V=1，填入物理块号</li>
+          <li>更新 TLB</li>
+          <li>重启被中断的指令</li>
+        </ol>
+        <h4 class="mt-l">驻留集 + 分配策略</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>固定 / 可变驻留集</li>
+          <li>局部置换：只在本进程范围内换</li>
+          <li>全局置换：可以挑别的进程的页</li>
+          <li>固定+局部 / 可变+全局 / 可变+局部</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">缺页是异常，不是普通中断</span><span class="slide-number" data-current="23" data-total="28"></span></div>
+  </section>
+
+  <!-- 24. 置换算法 -->
+  <section class="slide" data-title="置换算法">
+    <p class="kicker">10 · 置换</p>
+    <h2 class="h2">四种算法对比 + Belady 异常。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
         <table class="cmp-table mt-s">
           <tr><th>算法</th><th>规则</th><th>问题</th></tr>
-          <tr><td><b>OPT</b></td><td>淘汰将来最久不用</td><td>理论最优；无法实现</td></tr>
-          <tr><td><b>FIFO</b></td><td>先进先出</td><td>Belady 异常（块多反而缺页多）</td></tr>
-          <tr><td><b>LRU</b></td><td>最近最久未使用</td><td>实现开销大（栈/计数器）</td></tr>
-          <tr><td><b>Clock</b></td><td>循环扫，用访问位</td><td>近似 LRU，最常用</td></tr>
+          <tr><td><b>OPT</b></td><td>淘汰未来最久不用</td><td>无法实现（无未来信息）</td></tr>
+          <tr><td><b>FIFO</b></td><td>淘汰最早进入的页</td><td>Belady 异常</td></tr>
+          <tr><td><b>LRU</b></td><td>淘汰最近最久未用</td><td>实现开销大</td></tr>
+          <tr><td><b>Clock</b> (简单)</td><td>循环扫，用访问位 A=0 替换</td><td>近似 LRU</td></tr>
+          <tr><td><b>Clock</b> 改进</td><td>(A,D) → (0,0) &lt; (0,1) &lt; (1,0) &lt; (1,1)</td><td>考虑修改位减少写回</td></tr>
         </table>
-        <h4 class="mt-l">抖动 Thrashing</h4>
-        <p class="dim mt-s" style="font-size:13.5px">分配的物理块过少 → 缺页率剧增 → CPU 大量时间在换页。<br>解决：<b>工作集模型</b> — 给每进程足够多块容纳常用页面。</p>
+        <h4 class="mt-l">Belady 异常</h4>
+        <p class="dim mt-s" style="font-size:13.5px">FIFO 算法下，物理块数<b>增加</b>反而<b>缺页率上升</b>的反常现象。LRU、OPT 不会出现。</p>
+      </div>
+      <div>
+        <h4>LRU 模拟例</h4>
+        <p class="mono mt-s" style="font-size:13px">页面引用串：7,0,1,2,0,3,0,4,2,3</p>
+        <p class="mono mt-s" style="font-size:12px">3 个物理块：</p>
+        <div class="viz" style="font-size:12px">
+访  缓存       缺页?
+7   7         √
+0   7 0       √
+1   7 0 1     √
+2   0 1 2     √ (7 最久没用)
+0   1 2 0     ×
+3   2 0 3     √ (1 最久没用)
+0   2 0 3     ×
+4   0 3 4     √ (2 最久没用)
+2   3 4 2     √
+3   4 2 3     ×
+
+共 7 次缺页</div>
+        <h4 class="mt-l">Clock 算法描述</h4>
+        <p class="dim mt-s" style="font-size:13px">页框组成环形链表，扫描指针顺序前进；访问位 A：1→清零并跳过；0→替换并新页 A=1。</p>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">大题：模拟 FIFO/LRU 缺页次数</span><span class="slide-number" data-current="11" data-total="14"></span></div>
+    <div class="deck-footer"><span class="mono">大题：模拟 LRU 缺页次数</span><span class="slide-number" data-current="24" data-total="28"></span></div>
   </section>
 
-  <!-- 12. 文件系统 -->
-  <section class="slide" data-title="文件系统">
-    <p class="kicker">10 · 文件</p>
-    <h2 class="h2">文件 = 数据 + 元信息（FCB / inode）。</h2>
+  <!-- 25. 工作集 / 抖动 -->
+  <section class="slide" data-title="工作集 / 抖动">
+    <p class="kicker">10 · 内存调优</p>
+    <h2 class="h2">分配的物理块要恰到好处。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
-        <h4>目录结构</h4>
-        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
-          <li>单级 / 两级 / 树形 / 图（含硬链接、软链接）</li>
-          <li>硬链接：多目录项指向同一 inode；删除时引用计数减 1</li>
-          <li>软链接：内容是另一路径字符串</li>
+        <h4>抖动 Thrashing</h4>
+        <p class="dim mt-s" style="font-size:13.5px">物理块过少 → 缺页频繁 → CPU 大量时间在换页而非计算 → 系统吞吐反而下降。</p>
+        <p class="dim mt-s" style="font-size:13.5px">原因：进程数太多、驻留集太小。</p>
+        <h4 class="mt-l">两种解决思路</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li><b>工作集模型</b> Working Set：W(t,Δ) = 时刻 t 之前 Δ 时间窗口内访问过的页集合。给每个进程的驻留集 ≥ W。</li>
+          <li><b>缺页频率</b> PFF：监控缺页率，过高 → 加分配；过低 → 减分配</li>
         </ul>
-        <h4 class="mt-l">文件分配</h4>
+      </div>
+      <div>
+        <h4>程序结构与缺页</h4>
+        <p class="dim mt-s" style="font-size:13.5px">同样的逻辑，按行 vs 按列访问 NxM 数组缺页次数可相差 N 倍（行优先存储时按行访问最佳）。</p>
+        <pre class="code-block" style="font-size:12px">
+<span class="c">// 假设页大小 4KB, int 4B, 1页=1024个int</span>
+<span class="c">// 二维数组 1024×1024 行优先</span>
+
+<span class="c">// 好: 按行访问</span>
+<span class="k">for</span>(i=0; i&lt;1024; i++)
+  <span class="k">for</span>(j=0; j&lt;1024; j++)
+    a[i][j] = 0;    <span class="c">// 缺页 1024 次</span>
+
+<span class="c">// 差: 按列访问</span>
+<span class="k">for</span>(j=0; j&lt;1024; j++)
+  <span class="k">for</span>(i=0; i&lt;1024; i++)
+    a[i][j] = 0;    <span class="c">// 缺页 1024×1024 次!</span></pre>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">工作集 ≈ 局部性原理的量化</span><span class="slide-number" data-current="25" data-total="28"></span></div>
+  </section>
+
+  <!-- 26. 文件 / FCB / inode -->
+  <section class="slide" data-title="文件 / FCB / inode">
+    <p class="kicker">11 · 文件</p>
+    <h2 class="h2">文件 = 数据 + 元信息。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>文件控制块 FCB</h4>
+        <p class="dim mt-s" style="font-size:13.5px">每个文件对应一个 FCB（也叫 inode），存元信息。</p>
+        <p class="mono mt-s" style="font-size:13px;background:var(--surface-2);padding:10px;border-radius:8px">
+          inode 内容：<br>
+          类型 / 大小 / 时间戳<br>
+          权限 (r/w/x × user/group/other)<br>
+          链接计数<br>
+          数据块指针（12 直接 + 1/2/3 级间接）
+        </p>
+        <h4 class="mt-l">三种目录结构</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li><b>单级</b>：一张表，名字必须全局唯一</li>
+          <li><b>两级</b>：每用户一目录</li>
+          <li><b>树形</b>：路径唯一标识；分相对路径 / 绝对路径</li>
+          <li><b>图形</b>：允许硬链接（共享 inode）</li>
+        </ul>
+      </div>
+      <div>
+        <h4>软链接 vs 硬链接</h4>
+        <table class="cmp-table mt-s">
+          <tr><th></th><th>硬链接</th><th>软链接</th></tr>
+          <tr><td>本质</td><td>新目录项指向同一 inode</td><td>新文件，内容为路径字符串</td></tr>
+          <tr><td>跨分区</td><td>❌</td><td>✅</td></tr>
+          <tr><td>目录</td><td>❌</td><td>✅</td></tr>
+          <tr><td>源删除</td><td>另一份还能用</td><td>失效（悬空）</td></tr>
+          <tr><td>引用计数</td><td>+1</td><td>不变</td></tr>
+        </table>
+        <h4 class="mt-l">文件保护</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>访问控制表 ACL</li>
+          <li>访问权限：r / w / x / append</li>
+          <li>Unix 权限：rwxrwxrwx（owner/group/other）</li>
+          <li>口令 / 加密</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">硬链接增加 inode 引用计数</span><span class="slide-number" data-current="26" data-total="28"></span></div>
+  </section>
+
+  <!-- 27. 文件分配 + 空闲管理 -->
+  <section class="slide" data-title="分配 + 空闲管理">
+    <p class="kicker">11 · 物理结构</p>
+    <h2 class="h2">文件数据怎么放进磁盘。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>三种文件分配</h4>
         <table class="cmp-table mt-s">
           <tr><th>方式</th><th>优点</th><th>缺点</th></tr>
-          <tr><td>连续</td><td>顺序读快，random O(1)</td><td>外部碎片，扩展难</td></tr>
-          <tr><td>链接</td><td>无碎片，扩展易</td><td>random 慢，需读多扇区</td></tr>
-          <tr><td>索引</td><td>random 快，可扩展</td><td>额外索引块开销</td></tr>
-          <tr><td>多级索引</td><td>支持超大文件（Unix）</td><td>实现复杂</td></tr>
+          <tr><td>连续</td><td>顺序快，random O(1)</td><td>外部碎片，难扩展</td></tr>
+          <tr><td>链接</td><td>无碎片，扩展容易</td><td>random 慢，1 块坏全坏</td></tr>
+          <tr><td>索引</td><td>random 快，扩展灵活</td><td>额外索引块</td></tr>
+          <tr><td>多级索引</td><td>支持超大文件</td><td>访问深度大</td></tr>
         </table>
+        <h4 class="mt-l">Unix 混合索引</h4>
+        <div class="viz mt-s" style="font-size:11.5px">
+inode (假设块 1KB, 指针 4B → 一块容 256 指针)
+├── 直接索引 ×12   →  12 KB
+├── 一级间接 ×1   →  256 KB
+├── 二级间接 ×1   →  64 MB
+└── 三级间接 ×1   →  16 GB
+
+文件最大 ≈ 12 + 256 + 256² + 256³ 块</div>
       </div>
       <div>
-        <h4>Unix 多级索引节点 inode</h4>
-        <div class="viz mt-s">
-inode
-├── 12 直接索引     → 12 块
-├── 1 一级间接索引   → n 块（n=块/4）
-├── 1 二级间接索引   → n² 块
-└── 1 三级间接索引   → n³ 块
-
-文件最大 ≈ 12 + n + n² + n³ 块</div>
-        <h4 class="mt-l">空闲管理</h4>
+        <h4>空闲管理</h4>
         <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
-          <li>位示图 Bitmap：1 bit / 块，省空间，定位快</li>
-          <li>空闲表：连续区段，适合连续分配</li>
-          <li>空闲链 / 分组链：链表 / 多级链表</li>
+          <li><b>空闲表</b>：连续区段，类似分区</li>
+          <li><b>空闲链</b>：所有空闲块串成链</li>
+          <li><b>位示图</b>：1 bit/块；1=分配，0=空闲<br>n 块磁盘需 n bit = ⌈n/8⌉ 字节</li>
+          <li><b>成组链接</b>：每 100 块为一组，组首块存指向下一组的指针</li>
         </ul>
+        <h4 class="mt-l">位示图计算</h4>
+        <p class="mono mt-s" style="font-size:13px;background:var(--surface-2);padding:10px;border-radius:8px">
+          字号 i, 位号 j, 每字 32 bit<br>
+          块号 b = 32·i + j<br>
+          反过来 i = b / 32, j = b % 32
+        </p>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">考点：算文件最大尺寸</span><span class="slide-number" data-current="12" data-total="14"></span></div>
+    <div class="deck-footer"><span class="mono">大题：算文件最大尺寸 + 位示图换算</span><span class="slide-number" data-current="27" data-total="28"></span></div>
   </section>
 
-  <!-- 13. 磁盘调度 + IO -->
-  <section class="slide" data-title="IO / 磁盘">
-    <p class="kicker">11 · 磁盘 & IO</p>
-    <h2 class="h2">让磁头少动一点，吞吐就大一点。</h2>
+  <!-- 28. 磁盘 + IO -->
+  <section class="slide" data-title="磁盘 + IO 控制">
+    <p class="kicker">12 · IO</p>
+    <h2 class="h2">磁盘调度 + 4 种 IO 方式 + SPOOLing。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
-        <h4>访问时间</h4>
-        <p class="mono mt-s" style="font-size:14px;background:var(--surface-2);padding:12px;border-radius:8px">
-          T = 寻道时间 + 旋转延迟 + 传输时间<br>
-          <span class="dim">// 寻道占主导，优化目标是它</span>
+        <h4>磁盘访问时间</h4>
+        <p class="mono mt-s" style="font-size:13.5px;background:var(--surface-2);padding:10px;border-radius:8px">
+          T = T_寻道 + T_旋转 + T_传输<br>
+          <span class="dim">// 寻道占主导，调度优化的就是这一项</span>
         </p>
-        <h4 class="mt-m">磁盘调度</h4>
+        <h4 class="mt-m">5 种调度算法</h4>
         <table class="cmp-table mt-s">
-          <tr><th>算法</th><th>规则</th><th>特点</th></tr>
-          <tr><td><b>FCFS</b></td><td>到达顺序</td><td>公平，可能磁头来回跳</td></tr>
-          <tr><td><b>SSTF</b></td><td>最短寻道优先</td><td>吞吐高，可能远端饥饿</td></tr>
-          <tr><td><b>SCAN</b></td><td>电梯：先扫完一端再回头</td><td>无饥饿</td></tr>
-          <tr><td><b>C-SCAN</b></td><td>扫到一端直接跳回另一端</td><td>各点平均等待更均匀</td></tr>
-          <tr><td><b>LOOK / C-LOOK</b></td><td>不到底，到最后请求就回头</td><td>更省时间</td></tr>
+          <tr><th>算法</th><th>规则</th></tr>
+          <tr><td><b>FCFS</b></td><td>到达顺序，公平</td></tr>
+          <tr><td><b>SSTF</b></td><td>最短寻道优先，可能远端饥饿</td></tr>
+          <tr><td><b>SCAN</b>（电梯）</td><td>一个方向扫到底再回头</td></tr>
+          <tr><td><b>C-SCAN</b></td><td>扫到尽头直接跳回起点</td></tr>
+          <tr><td><b>LOOK</b> / <b>C-LOOK</b></td><td>不到尽头，到最远请求就回头</td></tr>
         </table>
       </div>
       <div>
-        <h4>IO 控制方式</h4>
+        <h4>4 种 IO 控制方式</h4>
         <table class="cmp-table mt-s">
-          <tr><th>方式</th><th>CPU 参与度</th><th>说明</th></tr>
-          <tr><td>查询</td><td>极高</td><td>CPU 持续轮询设备</td></tr>
-          <tr><td>中断</td><td>中等</td><td>设备就绪时通知，但每字节都要 CPU 搬</td></tr>
-          <tr><td>DMA</td><td>低</td><td>设备 ↔ 内存直接传，结束时一次中断</td></tr>
-          <tr><td>通道</td><td>最低</td><td>独立的 IO 处理器执行通道程序</td></tr>
+          <tr><th>方式</th><th>CPU 介入度</th><th>每次单位</th></tr>
+          <tr><td>查询</td><td>持续轮询</td><td>1 字</td></tr>
+          <tr><td>中断</td><td>就绪通知</td><td>1 字 / 中断</td></tr>
+          <tr><td><b>DMA</b></td><td>启动 + 结束</td><td>1 块 / 中断</td></tr>
+          <tr><td>通道</td><td>仅启动通道程序</td><td>1 组数据 / 中断</td></tr>
         </table>
-        <h4 class="mt-l">SPOOLing</h4>
-        <p class="dim mt-s" style="font-size:13.5px">独占设备（打印机）虚拟为共享：内存输入井 / 输出井，用户提交后立即返回，由打印进程后台处理。</p>
-        <h4 class="mt-m">缓冲管理</h4>
-        <p class="dim" style="font-size:13.5px">单缓冲 / 双缓冲 / 循环缓冲 / 缓冲池；解决 CPU 与 IO 速度不匹配。</p>
-      </div>
-    </div>
-    <div class="deck-footer"><span class="mono">大题：磁盘调度比较</span><span class="slide-number" data-current="13" data-total="14"></span></div>
-  </section>
-
-  <!-- 14. 回顾 -->
-  <section class="slide" data-title="知识地图">
-    <p class="kicker">// summary</p>
-    <h2 class="h2">把整个 OS 串成一张大图。</h2>
-    <div class="grid g2 mt-l">
-      <div class="card">
-        <h4>调度的三种粒度</h4>
-        <ul class="dim mt-s" style="font-size:14px;line-height:1.95">
-          <li><b>作业调度（高级）</b> · 从外存到内存，决定哪个作业进入系统</li>
-          <li><b>中级调度</b> · 内存 ↔ 外存的对换（挂起 / 激活）</li>
-          <li><b>进程调度（低级）</b> · 内存中就绪的进程争 CPU</li>
-        </ul>
-        <h4 class="mt-l">三大并发问题</h4>
-        <ul class="dim mt-s" style="font-size:14px;line-height:1.9">
-          <li>互斥：临界区 → 信号量 mutex=1</li>
-          <li>同步：通信先后 → 信号量 0</li>
-          <li>死锁：四个条件全满足 → 银行家避免</li>
+        <h4 class="mt-l">缓冲 + SPOOLing</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>单缓冲：完成 IO 时 CPU 才能继续</li>
+          <li>双缓冲：CPU 与 IO 可并行</li>
+          <li>循环缓冲：多个缓冲区轮换</li>
+          <li><b>SPOOLing</b>：用磁盘虚拟独占设备（打印机），输入井 / 输出井，提交即返回</li>
         </ul>
       </div>
-      <div class="card">
-        <h4>内存到磁盘的"金字塔"</h4>
-        <div class="viz mt-s" style="font-size:12.5px">
-寄存器     ns      数十字节
-Cache       ns      数十 MB
-TLB         ns      数百项
-主存        100ns   GB
-SSD         μs      TB
-HDD         ms      TB
-磁带         s+      PB
-        </div>
-        <p class="dim mt-m" style="font-size:13.5px">局部性 + 多级缓存 = 现代 OS 性能的灵魂。理解 Cache、TLB、虚拟内存其实都是同一个思想的不同层次。</p>
-      </div>
     </div>
-    <div class="deck-footer"><span class="mono">坚持 = 胜利的另一个名字</span><span class="slide-number" data-current="14" data-total="14"></span></div>
+    <div class="deck-footer"><span class="mono">大题：磁盘调度时间计算</span><span class="slide-number" data-current="28" data-total="28"></span></div>
   </section>
 
 </div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>考研数学一 · 复习</title>
+<title>考研数学一 · 完整复习</title>
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/base.css">
 <link rel="stylesheet" href="../assets/themes/minimal-white.css">
@@ -11,10 +11,7 @@
 <link rel="stylesheet" href="style.css">
 <script>
   window.MathJax = {
-    tex: {
-      inlineMath: [['$', '$'], ['\\(', '\\)']],
-      displayMath: [['$$', '$$'], ['\\[', '\\]']]
-    },
+    tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
     svg: { fontCache: 'global' }
   };
 </script>
@@ -26,601 +23,1333 @@
 
   <!-- 1. Cover -->
   <section class="slide" data-title="Cover">
-    <p class="kicker">数学一 · 高数 56% + 线代 22% + 概统 22%</p>
+    <p class="kicker">考研数一 · 高数 56% + 线代 22% + 概统 22%</p>
     <h1 class="h1 huge anim-fade-up" data-anim="fade-up">数学一</h1>
     <h2 class="h2" style="font-weight:400;color:var(--text-2);margin-top:-8px">微积分 · 线性代数 · 概率论与数理统计。</h2>
-    <p class="lede mt-l">"工科基石"。这里把考研数一的每一个核心知识点拆成一页一页的小卡片，方便你像刷词卡一样反复浏览。所有公式用 MathJax 渲染。</p>
+    <p class="lede mt-l">36 节卡片，覆盖数一全部考点。所有公式 MathJax 渲染；从概念、定理、技巧、典型例题到陷阱，每章都给到底。</p>
     <div class="label-strip">
-      <span class="pill sub-badge sb-calc">高等数学</span>
-      <span class="pill sub-badge sb-la">线性代数</span>
-      <span class="pill sub-badge sb-prob">概率统计</span>
-      <span class="pill">满分 150 / 时长 180 min</span>
+      <span class="pill sub-badge sb-calc">高等数学 22节</span>
+      <span class="pill sub-badge sb-la">线性代数 7节</span>
+      <span class="pill sub-badge sb-prob">概率统计 7节</span>
+      <span class="pill">150 分 · 180 min</span>
     </div>
-    <div class="deck-footer"><span class="mono">#数一 #考研</span><span class="slide-number" data-current="1" data-total="18"></span></div>
+    <div class="deck-footer"><span class="mono">#数一 #考研</span><span class="slide-number" data-current="1" data-total="36"></span></div>
   </section>
 
   <!-- 2. TOC -->
   <section class="slide" data-title="目录">
     <p class="kicker">// agenda</p>
-    <h2 class="h2">17 节课覆盖数一全部考点</h2>
-    <div class="grid g3 mt-l" style="gap:24px">
+    <h2 class="h2">36 张卡片完整路线</h2>
+    <div class="grid g3 mt-l" style="gap:24px;font-size:12.5px">
       <div>
-        <h4><span class="sub-badge sb-calc">高数</span></h4>
+        <h4 style="font-size:15px"><span class="sub-badge sb-calc">高数</span></h4>
         <ol class="steps mt-s" style="counter-reset:s 0">
-          <li>极限与连续</li>
-          <li>导数 / 中值定理</li>
-          <li>不定积分 + 定积分</li>
-          <li>多元函数微分</li>
+          <li>函数 / 极限定义</li>
+          <li>极限计算 + 重要极限</li>
+          <li>等价无穷小</li>
+          <li>连续 / 间断</li>
+          <li>导数与微分</li>
+          <li>复合 / 隐函数 / 参数</li>
+          <li>中值定理 + 泰勒</li>
+          <li>导数应用</li>
+          <li>不定积分</li>
+          <li>定积分</li>
+          <li>多元微分</li>
+          <li>多元极值 / 拉格朗日</li>
           <li>重积分</li>
-          <li>曲线 / 曲面积分</li>
-          <li>无穷级数</li>
-          <li>微分方程</li>
+          <li>曲线积分</li>
+          <li>曲面积分 + 三大公式</li>
+          <li>数项级数</li>
+          <li>幂级数</li>
+          <li>傅里叶级数</li>
+          <li>一阶微分方程</li>
+          <li>高阶微分方程</li>
         </ol>
       </div>
       <div>
-        <h4><span class="sub-badge sb-la">线代</span></h4>
-        <ol class="steps mt-s" style="counter-reset:s 8">
+        <h4 style="font-size:15px"><span class="sub-badge sb-la">线代</span></h4>
+        <ol class="steps mt-s" style="counter-reset:s 20">
           <li>行列式</li>
-          <li>矩阵运算</li>
-          <li>向量组 / 线性方程组</li>
+          <li>矩阵基本运算</li>
+          <li>求逆 / 初等变换</li>
+          <li>向量组相关性</li>
+          <li>线性方程组</li>
           <li>特征值 / 对角化</li>
           <li>二次型</li>
         </ol>
       </div>
       <div>
-        <h4><span class="sub-badge sb-prob">概统</span></h4>
-        <ol class="steps mt-s" style="counter-reset:s 13">
+        <h4 style="font-size:15px"><span class="sub-badge sb-prob">概统</span></h4>
+        <ol class="steps mt-s" style="counter-reset:s 27">
           <li>概率基础</li>
-          <li>随机变量分布</li>
-          <li>数字特征 / 大数定律</li>
-          <li>抽样分布 / 估计 / 检验</li>
+          <li>一维随机变量</li>
+          <li>多维随机变量</li>
+          <li>数字特征</li>
+          <li>大数律 + 中心极限</li>
+          <li>抽样分布</li>
+          <li>参数估计</li>
+          <li>假设检验</li>
+          <li>整体回顾</li>
         </ol>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">// →/Space 翻页</span><span class="slide-number" data-current="2" data-total="18"></span></div>
+    <div class="deck-footer"><span class="mono">// →/Space 翻页</span><span class="slide-number" data-current="2" data-total="36"></span></div>
   </section>
 
-  <!-- 3. 极限 -->
-  <section class="slide" data-title="极限与连续">
+  <!-- 3. 函数 + 极限定义 -->
+  <section class="slide" data-title="函数 / 极限定义">
     <p class="kicker">01 · 高数</p>
-    <h2 class="h2">极限：一切微积分的起点。</h2>
+    <h2 class="h2">从 ε-N、ε-δ 出发。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <div class="fbox key" data-tag="极限严格定义">
+          <p><b>数列：</b>$\forall \varepsilon > 0, \exists N$，当 $n > N$ 时，$|x_n - a| < \varepsilon$，记 $\lim_{n\to\infty} x_n = a$.</p>
+          <p><b>函数 $x\to x_0$：</b>$\forall \varepsilon, \exists \delta$，当 $0 < |x-x_0| < \delta$ 时，$|f(x)-A| < \varepsilon$.</p>
+          <p><b>函数 $x\to\infty$：</b>$\forall \varepsilon, \exists X$，当 $|x| > X$ 时，$|f(x)-A| < \varepsilon$.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="极限性质">
+          <ul style="font-size:14px;line-height:1.85">
+            <li><b>唯一性</b>：极限若存在则唯一</li>
+            <li><b>局部有界性</b>：极限存在 → 在 $x_0$ 某邻域有界</li>
+            <li><b>保号性</b>：极限 $>0$ → $x_0$ 附近 $f(x)>0$</li>
+            <li><b>夹逼准则</b>：$g \le f \le h$ 且 $\lim g = \lim h = A \Rightarrow \lim f = A$</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="fbox" data-tag="函数概念">
+          <p>定义域 / 值域 / 单调 / 奇偶 / 周期 / 反函数</p>
+          <p><b>初等函数</b>：幂、指、对、三角、反三角、常数</p>
+          <p>合成、四则、求逆运算得到的依然是初等函数。</p>
+        </div>
+        <div class="fbox mt-m" data-tag="单侧极限 vs 双侧">
+          <p>$\lim_{x\to x_0^-} f$ 和 $\lim_{x\to x_0^+} f$ 都存在且相等 → $\lim_{x\to x_0} f$ 存在.</p>
+          <p>判断不存在常用此法（如 $\sin(1/x)$ 在 $x\to 0$ 没极限）.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="单调有界准则">
+          <p>单调有界数列必收敛.</p>
+          <p>常用于证明递推数列极限存在 + 解方程求值.</p>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">极限定义 = 后续所有定理的根</span><span class="slide-number" data-current="3" data-total="36"></span></div>
+  </section>
+
+  <!-- 4. 重要极限 -->
+  <section class="slide" data-title="重要极限">
+    <p class="kicker">02 · 极限计算</p>
+    <h2 class="h2">两个重要极限 + 常用变形。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
         <div class="fbox key" data-tag="两个重要极限">
-          $$\lim_{x\to 0}\dfrac{\sin x}{x}=1\qquad \lim_{x\to \infty}\left(1+\dfrac{1}{x}\right)^x=e$$
+          $$\lim_{x\to 0}\frac{\sin x}{x}=1$$
+          $$\lim_{x\to \infty}\left(1+\frac{1}{x}\right)^x = e \quad \text{或} \quad \lim_{x\to 0}(1+x)^{1/x} = e$$
         </div>
-        <div class="fbox mt-m" data-tag="等价无穷小 (x→0)">
-          $$\sin x \sim x,\quad \tan x \sim x,\quad \arcsin x\sim x$$
-          $$1-\cos x \sim \tfrac{1}{2}x^2,\quad \ln(1+x)\sim x$$
-          $$e^x - 1 \sim x,\quad (1+x)^a-1 \sim a\,x$$
+        <div class="fbox mt-m" data-tag="变形">
+          $$\lim_{x\to 0}\frac{\tan x}{x}=1,\quad \lim_{x\to 0}\frac{\arcsin x}{x}=1$$
+          $$\lim_{x\to 0}\frac{1-\cos x}{x^2}=\tfrac{1}{2}$$
+          $$\lim_{x\to 0}\frac{\ln(1+x)}{x}=1,\quad \lim_{x\to 0}\frac{e^x-1}{x}=1$$
+          $$\lim_{x\to 0}\frac{(1+x)^a-1}{x}=a$$
         </div>
-        <p class="dim mt-m" style="font-size:13.5px">⚠️ 等价无穷小只能在 <b>乘除</b> 中替换；加减时要看是否为高阶。</p>
       </div>
       <div>
-        <div class="fbox" data-tag="连续与间断">
-          <p>$f(x)$ 在 $x_0$ 连续 $\Leftrightarrow \displaystyle\lim_{x\to x_0}f(x)=f(x_0)$.</p>
-          <p>间断类型：</p>
-          <ul style="font-size:15.5px;line-height:1.85">
-            <li>第一类·可去 / 跳跃（左右极限均存在）</li>
-            <li>第二类·无穷 / 振荡</li>
+        <div class="ex-card" data-tag="经典例题">
+          <div class="lbl">Example 1</div>
+          <div class="q">$\displaystyle\lim_{x\to 0}\frac{\tan x - \sin x}{x^3}$</div>
+          <div class="s">$= \displaystyle\lim_{x\to 0}\frac{\sin x(1-\cos x)/\cos x}{x^3} = 1\cdot \tfrac{1}{2} \cdot 1 = \tfrac{1}{2}$</div>
+        </div>
+        <div class="ex-card mt-m">
+          <div class="lbl">Example 2 · 0·∞</div>
+          <div class="q">$\lim_{x\to 0^+} x\ln x$</div>
+          <div class="s">化为 $\frac{\ln x}{1/x}$ ($\infty/\infty$)，用 L'Hospital：$\frac{1/x}{-1/x^2} = -x \to 0$.</div>
+        </div>
+        <div class="ex-card mt-m">
+          <div class="lbl">Example 3 · 1^∞</div>
+          <div class="q">$\lim_{x\to 0}(1+\sin x)^{1/x}$</div>
+          <div class="s">写成 $\exp\left[\frac{\ln(1+\sin x)}{x}\right]$ → $\exp(1) = e$.</div>
+        </div>
+        <div class="fbox mt-m" data-tag="洛必达条件">
+          <p>形如 $\tfrac{0}{0}$ 或 $\tfrac{\infty}{\infty}$，分子分母可导，且 $\lim\tfrac{f'}{g'}$ 存在或 $\infty$ → 可用.</p>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">7 种未定式：0/0, ∞/∞, 0·∞, ∞-∞, 0^0, 1^∞, ∞^0</span><span class="slide-number" data-current="4" data-total="36"></span></div>
+  </section>
+
+  <!-- 5. 等价无穷小 -->
+  <section class="slide" data-title="等价无穷小">
+    <p class="kicker">02 · 等价替换</p>
+    <h2 class="h2">$x\to 0$ 时的"替身演员"。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <div class="fbox key" data-tag="必背等价 (x→0)">
+          $$\sin x \sim x \qquad \tan x \sim x$$
+          $$\arcsin x \sim x \qquad \arctan x \sim x$$
+          $$1-\cos x \sim \tfrac{1}{2}x^2$$
+          $$\ln(1+x)\sim x \qquad e^x - 1 \sim x$$
+          $$(1+x)^a-1 \sim a x \qquad a^x-1 \sim x\ln a$$
+          $$x - \sin x \sim \tfrac{1}{6}x^3$$
+          $$\tan x - x \sim \tfrac{1}{3}x^3$$
+          $$x - \ln(1+x) \sim \tfrac{1}{2}x^2$$
+        </div>
+      </div>
+      <div>
+        <div class="fbox" data-tag="使用规则">
+          <p>✅ 只能在<b>乘除</b>中替换：</p>
+          $$\lim \frac{\sin 2x}{\tan 3x} = \lim \frac{2x}{3x} = \frac{2}{3}$$
+          <p>❌ 在加减中不能直接替换（除非高阶相同）：</p>
+          $$\lim_{x\to 0}\frac{\sin x - x}{x^3} \ne 0$$
+          <p>实际 $\sin x = x - \frac{x^3}{6} + o(x^3)$，分子 $\sim -\frac{x^3}{6}$，极限 = $-\frac{1}{6}$.</p>
+        </div>
+        <div class="ex-card mt-m">
+          <div class="lbl">Example</div>
+          <div class="q">$\lim_{x\to 0}\dfrac{(1+x)^{1/3}-1}{\ln(1+2x)}$</div>
+          <div class="s">$(1+x)^{1/3}-1 \sim \frac{1}{3}x$，$\ln(1+2x) \sim 2x$ → 极限 $= \frac{1/3}{2} = \tfrac{1}{6}$.</div>
+        </div>
+        <div class="fbox mt-m" data-tag="泰勒展开是终极武器">
+          <p>当替换不够时，用泰勒展到合适阶数解决加减中等价替换问题。<br>例：$\sin x - x = -\frac{x^3}{6}+o(x^3)$.</p>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">背熟 10 个等价</span><span class="slide-number" data-current="5" data-total="36"></span></div>
+  </section>
+
+  <!-- 6. 连续 / 间断 -->
+  <section class="slide" data-title="连续 / 间断">
+    <p class="kicker">02 · 连续性</p>
+    <h2 class="h2">间断点的分类与判断。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <div class="fbox" data-tag="连续定义">
+          <p>$f$ 在 $x_0$ 连续 $\Leftrightarrow$</p>
+          $$\lim_{x\to x_0} f(x) = f(x_0)$$
+          <p>三个条件：$f(x_0)$ 有定义、$\lim$ 存在、两者相等.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="间断点分类">
+          <p><b>第一类</b>（左右极限均存在）：</p>
+          <ul style="font-size:14px;line-height:1.85">
+            <li>可去间断：左 = 右，但 ≠ $f(x_0)$，或 $f(x_0)$ 无定义</li>
+            <li>跳跃间断：左 ≠ 右</li>
+          </ul>
+          <p><b>第二类</b>（至少一侧极限不存在）：</p>
+          <ul style="font-size:14px;line-height:1.85">
+            <li>无穷间断：$\lim = \infty$</li>
+            <li>振荡间断：如 $\sin(1/x)$ 在 0</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="fbox key" data-tag="闭区间连续性质">
+          <p>$f \in C[a,b]$ 时：</p>
+          <ul style="font-size:14px;line-height:1.85">
+            <li><b>有界性</b>：必有界</li>
+            <li><b>最值</b>：取到最大值、最小值</li>
+            <li><b>介值</b>：取遍 $[m, M]$ 之间所有值</li>
+            <li><b>零点定理</b>：$f(a)f(b) < 0 \Rightarrow \exists \xi, f(\xi)=0$</li>
+          </ul>
+        </div>
+        <div class="ex-card mt-m">
+          <div class="lbl">应用</div>
+          <div class="q">证明 $x^3 - 3x + 1 = 0$ 在 $(0,1)$ 内有根.</div>
+          <div class="s">$f(x) = x^3 - 3x + 1$，$f(0)=1>0$，$f(1)=-1<0$，连续 → 由零点定理存在 $\xi \in (0,1)$ 使 $f(\xi)=0$.</div>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">介值定理 = 证存在性常用</span><span class="slide-number" data-current="6" data-total="36"></span></div>
+  </section>
+
+  <!-- 7. 导数与微分 -->
+  <section class="slide" data-title="导数与微分">
+    <p class="kicker">03 · 导数</p>
+    <h2 class="h2">局部线性化的工具。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <div class="fbox" data-tag="导数定义">
+          $$f'(x_0) = \lim_{\Delta x \to 0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}$$
+          $$\text{或} \quad f'(x_0) = \lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}$$
+          <p>可导 ⇒ 连续；反之不真（如 $|x|$ 在 0）.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="基本公式">
+          $$(x^a)' = a x^{a-1}$$
+          $$(\sin x)' = \cos x \quad (\cos x)' = -\sin x$$
+          $$(\tan x)' = \sec^2 x \quad (\cot x)' = -\csc^2 x$$
+          $$(e^x)' = e^x \quad (a^x)' = a^x \ln a$$
+          $$(\ln x)' = \tfrac{1}{x} \quad (\log_a x)' = \tfrac{1}{x\ln a}$$
+          $$(\arcsin x)' = \tfrac{1}{\sqrt{1-x^2}}$$
+          $$(\arctan x)' = \tfrac{1}{1+x^2}$$
+        </div>
+      </div>
+      <div>
+        <div class="fbox" data-tag="求导法则">
+          $$(u\pm v)' = u'\pm v'$$
+          $$(uv)' = u'v + uv'$$
+          $$\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}$$
+          $$[f(g(x))]' = f'(g(x))\cdot g'(x) \quad \text{(链式)}$$
+        </div>
+        <div class="fbox mt-m" data-tag="微分与导数">
+          $$dy = f'(x)\,dx$$
+          <p>几何上：导数是切线斜率；微分是切线上对应自变量增量的纵坐标增量.</p>
+          <p>$\Delta y \approx dy$ 当 $\Delta x \to 0$.</p>
+          <p>近似计算：$f(x_0 + \Delta x) \approx f(x_0) + f'(x_0)\Delta x$.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="单侧导数">
+          $$f_-'(x_0), \quad f_+'(x_0)$$
+          <p>两侧均存在且相等 → 可导（包括等于 0）；不等 → 不可导，如绝对值函数.</p>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">连续 ≠ 可导（绝对值反例）</span><span class="slide-number" data-current="7" data-total="36"></span></div>
+  </section>
+
+  <!-- 8. 复合 / 隐函数 / 参数 -->
+  <section class="slide" data-title="复合 / 隐 / 参 / 高阶">
+    <p class="kicker">03 · 各类求导</p>
+    <h2 class="h2">链式 · 隐函数 · 参数方程 · 高阶。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <div class="fbox" data-tag="复合函数 · 链式">
+          $$y = f(u), u = g(x) \Rightarrow y' = f'(u)\cdot g'(x)$$
+          <p>多层复合一层层乘：$y = f(g(h(x)))$，<br>$y' = f'(g(h(x)))\cdot g'(h(x))\cdot h'(x)$.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="隐函数 F(x,y)=0">
+          <p>方法 1：两边对 $x$ 求导，把 $y$ 当 $x$ 的函数，提取 $y'$.</p>
+          <p>方法 2：</p>
+          $$\frac{dy}{dx} = -\frac{F_x}{F_y}$$
+          <p>例：$x^2 + y^2 = 1 \Rightarrow 2x + 2yy' = 0 \Rightarrow y' = -x/y$.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="参数方程">
+          $$x = \varphi(t), y = \psi(t) \Rightarrow \frac{dy}{dx} = \frac{\psi'(t)}{\varphi'(t)}$$
+          $$\frac{d^2y}{dx^2} = \frac{d}{dx}\left(\frac{dy}{dx}\right) = \frac{[\psi'/\varphi']'_t}{\varphi'(t)}$$
+        </div>
+      </div>
+      <div>
+        <div class="fbox" data-tag="高阶导数">
+          $$y^{(n)} = (y^{(n-1)})'$$
+          <p>常用：</p>
+          $$(\sin x)^{(n)} = \sin\left(x + \tfrac{n\pi}{2}\right)$$
+          $$(\cos x)^{(n)} = \cos\left(x + \tfrac{n\pi}{2}\right)$$
+          $$(e^{ax})^{(n)} = a^n e^{ax}$$
+          $$\left(\tfrac{1}{x+a}\right)^{(n)} = \tfrac{(-1)^n n!}{(x+a)^{n+1}}$$
+        </div>
+        <div class="fbox key mt-m" data-tag="莱布尼茨公式">
+          $$(uv)^{(n)} = \sum_{k=0}^{n} \binom{n}{k}u^{(k)}v^{(n-k)}$$
+          <p>与二项式定理同形.</p>
+        </div>
+        <div class="ex-card mt-m">
+          <div class="lbl">Example</div>
+          <div class="q">求 $(x^2 e^x)^{(10)}$.</div>
+          <div class="s">$u = x^2, v = e^x$；$u^{(0,1,2)} = x^2, 2x, 2$，更高阶为 0。<br>$= \binom{10}{0}x^2 e^x + \binom{10}{1}(2x)e^x + \binom{10}{2}(2)e^x$<br>$= e^x(x^2 + 20x + 90)$.</div>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">隐函数求导是高频考点</span><span class="slide-number" data-current="8" data-total="36"></span></div>
+  </section>
+
+  <!-- 9. 中值定理 + 泰勒 -->
+  <section class="slide" data-title="中值定理 + 泰勒">
+    <p class="kicker">04 · 微分中值</p>
+    <h2 class="h2">Rolle · Lagrange · Cauchy · Taylor。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <div class="fbox key" data-tag="三个中值定理">
+          <p><b>Rolle</b>：$f\in C[a,b]$，可导，$f(a)=f(b)$ $\Rightarrow \exists \xi \in (a,b), f'(\xi)=0$.</p>
+          <p><b>Lagrange</b>：$f\in C[a,b]$，可导 $\Rightarrow \exists \xi \in (a,b)$ 使</p>
+          $$f'(\xi) = \frac{f(b)-f(a)}{b-a}$$
+          <p><b>Cauchy</b>：$\exists \xi$ 使</p>
+          $$\frac{f(b)-f(a)}{g(b)-g(a)} = \frac{f'(\xi)}{g'(\xi)}$$
+        </div>
+        <div class="fbox mt-m" data-tag="证明套路">
+          <p>① 见 $f'(\xi) = 0$ → 想 Rolle，构造合适的辅助函数.</p>
+          <p>② 见 $f'(\xi) \cdot \text{something} = $ 别的导 → 想 Cauchy.</p>
+          <p>③ $f(b) - f(a) = f'(\xi)(b - a)$ → 直接 Lagrange.</p>
+        </div>
+      </div>
+      <div>
+        <div class="fbox key" data-tag="Taylor 公式">
+          $$f(x) = \sum_{k=0}^{n} \frac{f^{(k)}(x_0)}{k!}(x-x_0)^k + R_n(x)$$
+          <p>Peano 余项：$R_n = o((x-x_0)^n)$<br>Lagrange 余项：$R_n = \frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}$</p>
+        </div>
+        <div class="fbox mt-m" data-tag="必背 Maclaurin 展开">
+          $$e^x = 1 + x + \tfrac{x^2}{2!} + \tfrac{x^3}{3!} + \cdots$$
+          $$\sin x = x - \tfrac{x^3}{3!} + \tfrac{x^5}{5!} - \cdots$$
+          $$\cos x = 1 - \tfrac{x^2}{2!} + \tfrac{x^4}{4!} - \cdots$$
+          $$\ln(1+x) = x - \tfrac{x^2}{2} + \tfrac{x^3}{3} - \cdots$$
+          $$\tfrac{1}{1-x} = 1 + x + x^2 + \cdots$$
+          $$(1+x)^a = 1 + ax + \tfrac{a(a-1)}{2}x^2 + \cdots$$
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">大题：构造辅助函数证明</span><span class="slide-number" data-current="9" data-total="36"></span></div>
+  </section>
+
+  <!-- 10. 导数应用 -->
+  <section class="slide" data-title="导数应用">
+    <p class="kicker">04 · 导数的应用</p>
+    <h2 class="h2">单调 · 极值 · 凹凸 · 渐近线。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <div class="fbox" data-tag="单调与极值">
+          <p>$f'(x) > 0$ 在 $I$ → $f$ 在 $I$ 单调递增；$<0$ → 递减.</p>
+          <p>必要：$f'(x_0) = 0$ 或不存在 → $x_0$ 是<b>驻点 / 不可导点</b>，是极值点的<b>候选</b>.</p>
+          <p>充分（一阶）：$f'$ 在 $x_0$ 两侧变号 → 极值（+→− 极大；−→+ 极小）.</p>
+          <p>充分（二阶）：$f'(x_0) = 0$，$f''(x_0) > 0$ → 极小；$< 0$ → 极大.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="最值步骤">
+          <p>在 $[a,b]$ 上：</p>
+          <ol style="font-size:14px;line-height:1.85">
+            <li>求所有内部驻点 / 不可导点</li>
+            <li>计算这些点和端点的函数值</li>
+            <li>最大 / 最小者即 max / min</li>
+          </ol>
+        </div>
+      </div>
+      <div>
+        <div class="fbox" data-tag="凹凸性 + 拐点">
+          <p>$f''(x) > 0$ → 凹（曲线在切线上方，杯形 cup）.</p>
+          <p>$f''(x) < 0$ → 凸（drop 形）.</p>
+          <p>$f''(x_0) = 0$ 且两侧变号 → 拐点 $(x_0, f(x_0))$.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="渐近线">
+          <p><b>水平</b>：$\lim_{x\to\infty} f(x) = b$ → $y = b$.</p>
+          <p><b>垂直</b>：$\lim_{x\to a} f(x) = \infty$ → $x = a$.</p>
+          <p><b>斜</b>：$\lim_{x\to\infty}\frac{f(x)}{x} = k$ ($k\ne 0$) 且 $\lim_{x\to\infty}[f(x) - kx] = b$ → $y = kx + b$.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="曲率">
+          $$K = \frac{|y''|}{(1+y'^2)^{3/2}}$$
+          <p>曲率半径 $R = 1/K$.</p>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">大题：单调 + 极值 + 凹凸</span><span class="slide-number" data-current="10" data-total="36"></span></div>
+  </section>
+
+  <!-- 11. 不定积分 -->
+  <section class="slide" data-title="不定积分">
+    <p class="kicker">05 · 积分</p>
+    <h2 class="h2">三大方法 + 三角代换 + 有理化。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <div class="fbox" data-tag="基本公式">
+          $$\int x^a\,dx = \frac{x^{a+1}}{a+1}+C \;(a\ne-1)$$
+          $$\int \tfrac{1}{x}\,dx = \ln|x|+C$$
+          $$\int e^x\,dx = e^x+C$$
+          $$\int \sin x\,dx = -\cos x+C$$
+          $$\int \sec^2 x\,dx = \tan x+C$$
+          $$\int \tfrac{1}{1+x^2}\,dx = \arctan x+C$$
+          $$\int \tfrac{1}{\sqrt{1-x^2}}\,dx = \arcsin x+C$$
+          $$\int \tfrac{1}{\sqrt{x^2\pm a^2}}\,dx = \ln|x+\sqrt{x^2\pm a^2}|+C$$
+        </div>
+      </div>
+      <div>
+        <div class="fbox key" data-tag="三大方法">
+          <p><b>第一换元（凑微分）</b>：识别 $\int f(g(x))g'(x)\,dx$ 形式.</p>
+          <p>常用凑：$dx = d(x+a) = d(2x)/2$，$x\,dx = d(x^2)/2$，$\frac{dx}{x} = d\ln x$.</p>
+          <p><b>第二换元（三角代换）</b>：</p>
+          $$\sqrt{a^2-x^2}\to x = a\sin t$$
+          $$\sqrt{a^2+x^2}\to x = a\tan t$$
+          $$\sqrt{x^2-a^2}\to x = a\sec t$$
+          <p><b>分部积分</b>：$\int u\,dv = uv - \int v\,du$.</p>
+          <p>口诀 <b>反对幂指三</b>：选 $u$ 时优先反三角，再对数、幂、指、三角.</p>
+        </div>
+        <div class="ex-card mt-m">
+          <div class="lbl">Example · 分部 + 凑</div>
+          <div class="q">$\int x \ln x\,dx$</div>
+          <div class="s">取 $u=\ln x, dv = x dx$，$du = \frac{1}{x}dx, v = \frac{x^2}{2}$.<br>$= \tfrac{x^2}{2}\ln x - \int \tfrac{x}{2}\,dx = \tfrac{x^2}{2}\ln x - \tfrac{x^2}{4} + C$.</div>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">三角代换 + 反对幂指三</span><span class="slide-number" data-current="11" data-total="36"></span></div>
+  </section>
+
+  <!-- 12. 定积分 -->
+  <section class="slide" data-title="定积分">
+    <p class="kicker">05 · 定积分</p>
+    <h2 class="h2">性质 + 反常 + 几何应用。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <div class="fbox" data-tag="基本性质">
+          $$\int_a^b f\,dx + \int_b^c f\,dx = \int_a^c f\,dx$$
+          $$\int_a^b f\,dx = -\int_b^a f\,dx$$
+          <p>对称区间 $[-a,a]$：</p>
+          <ul style="font-size:14px;line-height:1.85">
+            <li>$f$ 偶 → $2\int_0^a f\,dx$</li>
+            <li>$f$ 奇 → $0$</li>
+          </ul>
+          <p>积分中值：存在 $\xi$ 使 $\int_a^b f\,dx = f(\xi)(b-a)$.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="变上限积分">
+          $$\Phi(x) = \int_a^x f(t)\,dt \Rightarrow \Phi'(x) = f(x)$$
+          <p>Newton-Leibniz：$\int_a^b f\,dx = F(b)-F(a)$，$F$ 为原函数.</p>
+        </div>
+      </div>
+      <div>
+        <div class="fbox" data-tag="反常积分">
+          <p>无穷限：$\int_a^{+\infty} f$；用 $\lim$ 求.</p>
+          <p>关键收敛性：</p>
+          $$\int_a^{+\infty} \tfrac{1}{x^p}\,dx \text{ 收敛} \Leftrightarrow p > 1$$
+          $$\int_0^1 \tfrac{1}{x^p}\,dx \text{ 收敛} \Leftrightarrow p < 1$$
+        </div>
+        <div class="fbox key mt-m" data-tag="几何应用">
+          <p>面积：$A = \int_a^b |f - g|\,dx$.</p>
+          <p>旋转体体积（绕 $x$ 轴）：$V_x = \pi\int_a^b f^2\,dx$.</p>
+          <p>绕 $y$ 轴（柱壳法）：$V_y = 2\pi\int_a^b xf\,dx$ (当 $a \ge 0$).</p>
+          <p>弧长：$L = \int_a^b \sqrt{1+f'^2}\,dx$.</p>
+          <p>侧面积：$S = 2\pi\int_a^b f\sqrt{1+f'^2}\,dx$.</p>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">p-积分敛散性必记</span><span class="slide-number" data-current="12" data-total="36"></span></div>
+  </section>
+
+  <!-- 13. 多元微分 -->
+  <section class="slide" data-title="多元微分">
+    <p class="kicker">06 · 多元</p>
+    <h2 class="h2">偏导 · 全微分 · 链式 · 隐函数。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <div class="fbox" data-tag="偏导 / 全微分">
+          $$f_x = \frac{\partial f}{\partial x}, \quad f_y = \frac{\partial f}{\partial y}$$
+          $$df = f_x dx + f_y dy$$
+          <p>关系链：偏导连续 ⇒ 可微 ⇒ 连续 + 偏导存在.<br>反向不真！</p>
+        </div>
+        <div class="fbox mt-m" data-tag="高阶偏导">
+          $$\frac{\partial^2 f}{\partial x\partial y} = \frac{\partial^2 f}{\partial y \partial x}$$
+          <p>（混合偏导连续时成立）.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="链式法则">
+          <p>若 $z = f(u,v)$，$u = u(x,y)$，$v = v(x,y)$：</p>
+          $$\frac{\partial z}{\partial x} = f_u u_x + f_v v_x$$
+          $$\frac{\partial z}{\partial y} = f_u u_y + f_v v_y$$
+        </div>
+      </div>
+      <div>
+        <div class="fbox" data-tag="隐函数定理">
+          <p>$F(x,y) = 0$，$F_y \ne 0$：</p>
+          $$\frac{dy}{dx} = -\frac{F_x}{F_y}$$
+          <p>$F(x,y,z) = 0$，$F_z \ne 0$：</p>
+          $$\frac{\partial z}{\partial x} = -\frac{F_x}{F_z}, \quad \frac{\partial z}{\partial y} = -\frac{F_y}{F_z}$$
+        </div>
+        <div class="fbox key mt-m" data-tag="方向导数 + 梯度">
+          $$\text{grad} f = \nabla f = (f_x, f_y, f_z)$$
+          $$\frac{\partial f}{\partial \mathbf{l}} = \nabla f \cdot \mathbf{e}_\mathbf{l} = |\nabla f|\cos\theta$$
+          <p>$\theta = 0$ 时方向导数最大 = $|\nabla f|$，方向 = 梯度方向.</p>
+        </div>
+        <div class="ex-card mt-m">
+          <div class="lbl">Example</div>
+          <div class="q">$z = x^2 + y^3$，求 $(1,2)$ 处方向 $(3,4)$ 的方向导数.</div>
+          <div class="s">$\nabla z = (2x, 3y^2) = (2, 12)$.<br>$\mathbf{e} = (3,4)/5$，方向导 = $(2 \cdot 3 + 12 \cdot 4)/5 = 54/5$.</div>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">连续 / 偏导 / 可微：互不蕴含</span><span class="slide-number" data-current="13" data-total="36"></span></div>
+  </section>
+
+  <!-- 14. 极值 + 拉格朗日 -->
+  <section class="slide" data-title="多元极值">
+    <p class="kicker">06 · 极值</p>
+    <h2 class="h2">无约束 · 条件极值 · 最值。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <div class="fbox key" data-tag="无约束极值（2 元）">
+          <p>必要：$f_x = f_y = 0$ → 驻点.</p>
+          <p>二阶判别（在驻点）：</p>
+          $$A = f_{xx}, B = f_{xy}, C = f_{yy}$$
+          <p>$AC - B^2 > 0$ → 极值：$A > 0$ 极小，$A < 0$ 极大；</p>
+          <p>$AC - B^2 < 0$ → 鞍点（非极值）；</p>
+          <p>$AC - B^2 = 0$ → 失效，需进一步判断（如取特殊值看符号变化）.</p>
+        </div>
+      </div>
+      <div>
+        <div class="fbox key" data-tag="条件极值 · Lagrange 乘数法">
+          <p>在约束 $g(x,y) = 0$ 下求 $f(x,y)$ 极值：</p>
+          $$L(x,y,\lambda) = f(x,y) + \lambda g(x,y)$$
+          $$L_x = 0, L_y = 0, L_\lambda = g = 0$$
+          <p>解出驻点，再比较函数值取最值.</p>
+          <p>多约束：$L = f + \sum \lambda_i g_i$.</p>
+        </div>
+        <div class="ex-card mt-m">
+          <div class="lbl">Example</div>
+          <div class="q">求 $x^2 + y^2 = 1$ 上 $f = xy$ 的最值.</div>
+          <div class="s">$L = xy + \lambda(x^2+y^2-1)$.<br>$L_x = y + 2\lambda x = 0$<br>$L_y = x + 2\lambda y = 0$<br>$x^2+y^2 = 1$.<br>解得 $x = \pm y = \pm\frac{\sqrt 2}{2}$ → $xy = \pm\frac{1}{2}$.</div>
+        </div>
+        <div class="fbox mt-m" data-tag="闭区域最值">
+          <p>① 求内部驻点（$f_x=f_y=0$）+ 边界条件极值（Lagrange）+ 角点；② 比较函数值.</p>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">大题：必考拉格朗日</span><span class="slide-number" data-current="14" data-total="36"></span></div>
+  </section>
+
+  <!-- 15. 重积分 -->
+  <section class="slide" data-title="重积分">
+    <p class="kicker">07 · 重积分</p>
+    <h2 class="h2">二重 · 三重 · 坐标变换。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <div class="fbox" data-tag="二重积分">
+          $$\iint_D f(x,y)\,d\sigma = \int_a^b dx \int_{y_1(x)}^{y_2(x)} f(x,y)\,dy$$
+          <p>极坐标：$x = r\cos\theta, y = r\sin\theta$，</p>
+          $$d\sigma = r\,dr\,d\theta$$
+          <p>适用：被积函数含 $x^2+y^2$ 或区域是圆形.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="三重积分">
+          <p>柱坐标：$x = r\cos\theta, y = r\sin\theta, z = z$，$dV = r\,dr\,d\theta\,dz$.</p>
+          <p>球坐标：$x = \rho\sin\varphi\cos\theta, y = \rho\sin\varphi\sin\theta, z = \rho\cos\varphi$，</p>
+          $$dV = \rho^2 \sin\varphi\,d\rho\,d\varphi\,d\theta$$
+        </div>
+      </div>
+      <div>
+        <div class="fbox key" data-tag="对称性 ★★">
+          <p><b>关于 x 轴对称</b>（$y \to -y$）：</p>
+          <ul style="font-size:14px;line-height:1.85">
+            <li>$f$ 是 $y$ 的奇函数 → 积分 = 0</li>
+            <li>$f$ 是 $y$ 的偶函数 → 2 × 半区域积分</li>
+          </ul>
+          <p><b>轮换对称</b>：D 关于 $y = x$ 对称 → $\iint f(x,y) = \iint f(y,x)$.</p>
+        </div>
+        <div class="ex-card mt-m">
+          <div class="lbl">Example</div>
+          <div class="q">$\iint_D \sqrt{x^2+y^2}\,d\sigma$，$D$ 为 $x^2+y^2 \le 1$ 在第一象限.</div>
+          <div class="s">用极坐标：$= \int_0^{\pi/2}d\theta \int_0^1 r\cdot r\,dr = \tfrac{\pi}{2} \cdot \tfrac{1}{3} = \tfrac{\pi}{6}$.</div>
+        </div>
+        <div class="fbox mt-m" data-tag="积分次序">
+          <p>选积分次序的口诀：<b>内层简洁，外层完整</b>。先画图判区域、再决定 $dxdy$ 或 $dydx$.</p>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">大题：极/柱/球坐标切换</span><span class="slide-number" data-current="15" data-total="36"></span></div>
+  </section>
+
+  <!-- 16. 曲线积分 -->
+  <section class="slide" data-title="曲线积分">
+    <p class="kicker">08 · 曲线积分</p>
+    <h2 class="h2">第一型 · 第二型 · Green 公式。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <div class="fbox" data-tag="第一型 · 对弧长">
+          $$\int_L f(x,y)\,ds$$
+          <p>参数方程 $x = x(t), y = y(t), t\in[\alpha,\beta]$：</p>
+          $$ds = \sqrt{x'^2+y'^2}\,dt$$
+          $$\int_L = \int_\alpha^\beta f(x(t),y(t))\sqrt{x'^2+y'^2}\,dt$$
+          <p>与方向<b>无关</b>；可利用对称性.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="第二型 · 对坐标">
+          $$\int_L P\,dx + Q\,dy$$
+          $$= \int_\alpha^\beta [Px'(t) + Qy'(t)]\,dt$$
+          <p>与方向<b>有关</b>；反向积分变号.</p>
+        </div>
+      </div>
+      <div>
+        <div class="fbox key" data-tag="Green 公式 ★">
+          <p>$L$ 为分段光滑封闭曲线，正向（左手在内）：</p>
+          $$\oint_L P\,dx + Q\,dy = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)d\sigma$$
+          <p>将曲线积分化为二重积分.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="积分与路径无关">
+          <p>在单连通域内，下列等价：</p>
+          <ul style="font-size:14px;line-height:1.85">
+            <li>积分 $\int_L P\,dx+Q\,dy$ 与路径无关</li>
+            <li>$\dfrac{\partial P}{\partial y} = \dfrac{\partial Q}{\partial x}$ 处处成立</li>
+            <li>存在 $u$ 使 $du = P\,dx + Q\,dy$</li>
+            <li>$\oint = 0$ 对任意封闭曲线</li>
           </ul>
         </div>
         <div class="ex-card mt-m">
           <div class="lbl">Example</div>
-          <div class="q">求 $\displaystyle\lim_{x\to 0}\dfrac{\sin 3x - 3x\cos x}{x^3}$.</div>
-          <div class="s">用 Taylor：$\sin 3x = 3x - \tfrac{(3x)^3}{6}+o(x^3)$，$\cos x = 1 - \tfrac{x^2}{2}+o(x^2)$，所以 $3x\cos x = 3x - \tfrac{3x^3}{2}+o(x^3)$。<br>分子 $= -\tfrac{9}{2}x^3 + \tfrac{3}{2}x^3 + o(x^3) = -3x^3 + o(x^3)$。结果 $= -3$.</div>
+          <div class="q">$\oint_L (x+y)\,dx + (x-y)\,dy$，$L$ 为单位圆.</div>
+          <div class="s">$P = x+y, Q = x-y$.<br>$Q_x - P_y = 1 - 1 = 0$.<br>$\oint = \iint_D 0\,d\sigma = 0$.</div>
         </div>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">高频：选择题 + 大题第一问</span><span class="slide-number" data-current="3" data-total="18"></span></div>
+    <div class="deck-footer"><span class="mono">Green 公式连接 1D 与 2D 积分</span><span class="slide-number" data-current="16" data-total="36"></span></div>
   </section>
 
-  <!-- 4. 导数 + 中值定理 -->
-  <section class="slide" data-title="导数 + 中值定理">
-    <p class="kicker">02 · 高数</p>
-    <h2 class="h2">导数 = 局部线性化；中值定理 = 整体平均化。</h2>
+  <!-- 17. 曲面积分 + 三大公式 -->
+  <section class="slide" data-title="曲面积分 + 公式">
+    <p class="kicker">08 · 数一独有</p>
+    <h2 class="h2">三大公式：Green / Gauss / Stokes。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
-        <div class="fbox" data-tag="基本求导公式">
-          $$(x^a)' = a x^{a-1}\qquad (\sin x)' = \cos x$$
-          $$(\cos x)' = -\sin x \qquad (e^x)' = e^x$$
-          $$(\ln x)' = \tfrac{1}{x}\qquad (a^x)' = a^x \ln a$$
-          $$(\arctan x)' = \tfrac{1}{1+x^2}\qquad (\arcsin x)' = \tfrac{1}{\sqrt{1-x^2}}$$
+        <div class="fbox" data-tag="第一型曲面积分">
+          $$\iint_\Sigma f(x,y,z)\,dS$$
+          <p>$\Sigma: z = z(x,y), (x,y)\in D$：</p>
+          $$dS = \sqrt{1+z_x^2+z_y^2}\,dxdy$$
+          <p>与曲面方向无关，可利用对称性.</p>
         </div>
-        <div class="fbox mt-m" data-tag="求导法则">
-          $$(uv)' = u'v + uv'$$
-          $$\left(\tfrac{u}{v}\right)' = \tfrac{u'v - uv'}{v^2}$$
-          $$[\,f(g(x))\,]' = f'(g(x))\cdot g'(x)\quad\text{(链式)}$$
+        <div class="fbox mt-m" data-tag="第二型曲面积分">
+          $$\iint_\Sigma P\,dydz + Q\,dzdx + R\,dxdy$$
+          <p>方向 = 取定的法向（外侧 / 上侧）.</p>
+          <p>常用：化为投影积分。设 $\Sigma: z = z(x,y)$，上侧为正：</p>
+          $$\iint_\Sigma R\,dxdy = \iint_{D_{xy}} R(x,y,z(x,y))\,dxdy$$
         </div>
       </div>
       <div>
-        <div class="fbox key" data-tag="三个中值定理">
-          <p><b>Rolle</b>：$f \in C[a,b]$，可导，$f(a)=f(b)$ $\Rightarrow \exists \xi \in (a,b), f'(\xi)=0$.</p>
-          <p><b>Lagrange</b>：$f'(\xi)=\dfrac{f(b)-f(a)}{b-a}$.</p>
-          <p><b>Cauchy</b>：$\dfrac{f(b)-f(a)}{g(b)-g(a)} = \dfrac{f'(\xi)}{g'(\xi)}$.</p>
+        <div class="fbox key" data-tag="Gauss 公式（散度定理）">
+          $$\oiint_\Sigma P\,dydz + Q\,dzdx + R\,dxdy$$
+          $$= \iiint_\Omega \left(P_x + Q_y + R_z\right) dV$$
+          <p>把闭曲面外侧积分化为三重积分.</p>
         </div>
-        <div class="fbox mt-m" data-tag="Taylor 公式">
-          $$f(x) = \sum_{k=0}^{n}\tfrac{f^{(k)}(x_0)}{k!}(x-x_0)^k + R_n$$
-          <p>常用麦克劳林展开：</p>
-          $$e^x = 1+x+\tfrac{x^2}{2!}+\tfrac{x^3}{3!}+\cdots$$
-          $$\sin x = x - \tfrac{x^3}{3!}+\tfrac{x^5}{5!}-\cdots$$
-          $$\cos x = 1 - \tfrac{x^2}{2!}+\tfrac{x^4}{4!}-\cdots$$
+        <div class="fbox key mt-m" data-tag="Stokes 公式（旋度定理）">
+          $$\oint_L P\,dx + Q\,dy + R\,dz$$
+          $$= \iint_\Sigma \begin{vmatrix} dydz & dzdx & dxdy \\ \partial_x & \partial_y & \partial_z \\ P & Q & R\end{vmatrix}$$
+          <p>把空间封闭曲线积分化为以它为边界的曲面积分.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="向量场术语">
+          <p>散度 $\text{div}\,\mathbf{F} = P_x+Q_y+R_z$（流出强度）.</p>
+          <p>旋度 $\text{rot}\,\mathbf{F} = \nabla \times \mathbf{F}$（环流强度）.</p>
         </div>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">大题：构造辅助函数证明</span><span class="slide-number" data-current="4" data-total="18"></span></div>
+    <div class="deck-footer"><span class="mono">Green/Gauss/Stokes 三联</span><span class="slide-number" data-current="17" data-total="36"></span></div>
   </section>
 
-  <!-- 5. 不定+定积分 -->
-  <section class="slide" data-title="积分">
-    <p class="kicker">03 · 高数</p>
-    <h2 class="h2">不定积分 + 定积分的核心技巧。</h2>
+  <!-- 18. 数项级数 -->
+  <section class="slide" data-title="数项级数">
+    <p class="kicker">09 · 级数</p>
+    <h2 class="h2">正项 · 任意项 · 收敛判别。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
-        <div class="fbox" data-tag="基本积分公式">
-          $$\int x^a\,dx = \tfrac{x^{a+1}}{a+1}+C \quad (a\ne -1)$$
-          $$\int \tfrac{1}{x}\,dx = \ln|x|+C$$
-          $$\int e^x\,dx = e^x+C$$
-          $$\int \sin x\,dx = -\cos x+C$$
-          $$\int \tfrac{1}{1+x^2}\,dx = \arctan x+C$$
-          $$\int \tfrac{1}{\sqrt{1-x^2}}\,dx = \arcsin x+C$$
+        <div class="fbox" data-tag="必要条件">
+          <p>级数 $\sum a_n$ 收敛 → $a_n \to 0$.</p>
+          <p>反之不真（如 $\sum \frac{1}{n}$ 发散但 $\frac{1}{n}\to 0$）.</p>
         </div>
-        <div class="fbox mt-m" data-tag="三大方法">
-          <p><b>换元法（凑微分）</b>：识别 $\int f(g(x))\,g'(x)\,dx$.</p>
-          <p><b>第二换元</b>：常见三角代换<br>
-            $\sqrt{a^2-x^2}$ → $x=a\sin t$<br>
-            $\sqrt{a^2+x^2}$ → $x=a\tan t$<br>
-            $\sqrt{x^2-a^2}$ → $x=a\sec t$.</p>
-          <p><b>分部积分</b>：$\int u\,dv = uv - \int v\,du$（口诀：反对幂指三）。</p>
+        <div class="fbox key mt-m" data-tag="正项级数判别">
+          <p><b>比较</b>：$0 \le a_n \le b_n$，$\sum b_n$ 收敛 → $\sum a_n$ 收敛.</p>
+          <p><b>极限比较</b>：$\lim \frac{a_n}{b_n} = l$，$0 < l < \infty$ → 同敛散.</p>
+          <p><b>比值</b>：$\lim \frac{a_{n+1}}{a_n} = \rho$，$\rho < 1$ 收敛，$\rho > 1$ 发散，$=1$ 失效.</p>
+          <p><b>根值</b>：$\lim \sqrt[n]{a_n} = \rho$，同上.</p>
+          <p><b>积分判别</b>：$f$ 在 $[1,\infty)$ 正连续递减，$\sum f(n)$ 与 $\int_1^{\infty}f$ 同敛散.</p>
         </div>
       </div>
       <div>
-        <div class="fbox" data-tag="定积分性质">
-          <p>$\int_a^b f(x)\,dx = -\int_b^a f(x)\,dx$.</p>
-          <p>对称区间：$f$ 偶 → $2\int_0^a$；$f$ 奇 → $0$.</p>
-          <p>积分中值：$\int_a^b f(x)dx = f(\xi)(b-a)$.</p>
-          <p>变上限：$\Phi(x)=\int_a^x f(t)dt\Rightarrow \Phi'(x)=f(x)$.</p>
+        <div class="fbox" data-tag="必背基准级数">
+          $$\text{p-级数: } \sum \tfrac{1}{n^p} \text{ 收敛} \Leftrightarrow p > 1$$
+          $$\text{几何: } \sum r^n \text{ 收敛} \Leftrightarrow |r| < 1$$
+          <p>$\sum \frac{1}{n\ln^p n}$ 收敛 $\Leftrightarrow p > 1$.</p>
         </div>
-        <div class="fbox mt-m" data-tag="反常积分">
-          $$\int_a^{+\infty} \tfrac{1}{x^p}dx \;\; p>1\text{ 收敛}$$
-          $$\int_0^1 \tfrac{1}{x^p}dx \;\; p<1\text{ 收敛}$$
-          <p>判敛常用：比较 / 极限比较 / 绝对收敛。</p>
+        <div class="fbox key mt-m" data-tag="交错级数 · Leibniz">
+          <p>$\sum (-1)^{n-1} a_n$，$a_n > 0$ 单调递减且 $a_n \to 0$ → 收敛.</p>
         </div>
-        <div class="fbox mt-m" data-tag="几何应用">
-          <p>面积：$A = \int_a^b |f(x)-g(x)|dx$.</p>
-          <p>旋转体体积 (绕 x)：$V = \pi\int_a^b f(x)^2 dx$.</p>
-          <p>弧长：$L=\int_a^b \sqrt{1+f'(x)^2}\,dx$.</p>
+        <div class="fbox mt-m" data-tag="绝对 / 条件">
+          <p>$\sum |a_n|$ 收敛 → $\sum a_n$ 必收敛（称<b>绝对收敛</b>）.</p>
+          <p>$\sum a_n$ 收敛但 $\sum |a_n|$ 发散 → <b>条件收敛</b>.</p>
+          <p>例：$\sum \frac{(-1)^{n-1}}{n}$ 条件收敛.</p>
         </div>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">必背：6 个基本公式 + 三角代换</span><span class="slide-number" data-current="5" data-total="18"></span></div>
+    <div class="deck-footer"><span class="mono">先看必要条件，再判别</span><span class="slide-number" data-current="18" data-total="36"></span></div>
   </section>
 
-  <!-- 6. 多元函数微分 -->
-  <section class="slide" data-title="多元函数微分">
-    <p class="kicker">04 · 高数</p>
-    <h2 class="h2">从一元到 $(x,y)$：偏导、梯度、极值。</h2>
+  <!-- 19. 幂级数 -->
+  <section class="slide" data-title="幂级数">
+    <p class="kicker">09 · 幂级数</p>
+    <h2 class="h2">收敛半径 + 常用展开 + 求和。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
-        <div class="fbox" data-tag="偏导 / 全微分">
-          <p>偏导：$f_x = \dfrac{\partial f}{\partial x}$，$f_y = \dfrac{\partial f}{\partial y}$.</p>
-          <p>全微分：$df = f_x\,dx + f_y\,dy$（连续可微才有）.</p>
-          <p>连续 ⊇ 可微 ⊇ 偏导存在；偏导连续 ⇒ 可微.</p>
+        <div class="fbox key" data-tag="收敛半径">
+          $$R = \frac{1}{\limsup \sqrt[n]{|a_n|}} \quad \text{或} \quad R = \lim \left|\frac{a_n}{a_{n+1}}\right|$$
+          <p>收敛域：$|x - x_0| < R$ 内必收敛，$> R$ 必发散，$= R$ 单独判断.</p>
+          <p>逐项求导 / 积分在 $(-R, R)$ 内成立，半径不变.</p>
         </div>
-        <div class="fbox mt-m" data-tag="复合 / 隐函数">
-          <p>链式：若 $z = f(u,v)$，$u=u(x)$, $v=v(x)$，则 $\dfrac{dz}{dx} = f_u u' + f_v v'$.</p>
-          <p>隐函数 $F(x,y)=0$：$\dfrac{dy}{dx} = -\dfrac{F_x}{F_y}$.</p>
-          <p>$F(x,y,z)=0$：$\dfrac{\partial z}{\partial x} = -\dfrac{F_x}{F_z}$.</p>
-        </div>
-      </div>
-      <div>
-        <div class="fbox key" data-tag="极值判定">
-          <p>必要条件：$f_x=f_y=0$（驻点）.</p>
-          <p>二阶判别：$A=f_{xx}, B=f_{xy}, C=f_{yy}$.</p>
-          <p>$AC-B^2>0$ → 极值：$A>0$ 极小，$A<0$ 极大；</p>
-          <p>$AC-B^2<0$ → 非极值（鞍点）；</p>
-          <p>$AC-B^2=0$ → 失效，需进一步判断.</p>
-        </div>
-        <div class="fbox mt-m" data-tag="条件极值 · Lagrange">
-          <p>求 $f(x,y)$ 在 $g(x,y)=0$ 下极值：</p>
-          $$L = f + \lambda g$$
-          $$L_x = L_y = L_\lambda = 0$$
-          <p>解出驻点，再比较函数值找最值.</p>
-        </div>
-        <div class="fbox mt-m" data-tag="方向导数 + 梯度">
-          $$\nabla f = (f_x, f_y, f_z)$$
-          $$\frac{\partial f}{\partial \mathbf{l}} = \nabla f \cdot \mathbf{e}_\mathbf{l}$$
-          <p>梯度方向是函数增加最快的方向，模长即最大方向导数.</p>
-        </div>
-      </div>
-    </div>
-    <div class="deck-footer"><span class="mono">大题：求极值 + 拉格朗日</span><span class="slide-number" data-current="6" data-total="18"></span></div>
-  </section>
-
-  <!-- 7. 重积分 -->
-  <section class="slide" data-title="重积分">
-    <p class="kicker">05 · 高数</p>
-    <h2 class="h2">二重 · 三重 · 坐标变换 · 对称性。</h2>
-    <div class="grid g2 mt-l" style="align-items:start">
-      <div>
-        <div class="fbox" data-tag="二重积分">
-          $$\iint_D f(x,y)\,d\sigma = \int_a^b dx\int_{y_1(x)}^{y_2(x)} f(x,y)\,dy$$
-          <p>极坐标：$x = r\cos\theta, y = r\sin\theta$，$d\sigma = r\,dr\,d\theta$.</p>
-        </div>
-        <div class="fbox mt-m" data-tag="三重积分">
-          <p>柱坐标：$x=r\cos\theta, y=r\sin\theta, z=z$，$dV = r\,dr\,d\theta\,dz$.</p>
-          <p>球坐标：$x=\rho\sin\varphi\cos\theta, y=\rho\sin\varphi\sin\theta, z=\rho\cos\varphi$，$dV = \rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$.</p>
+        <div class="fbox mt-m" data-tag="必背展开">
+          $$\frac{1}{1-x} = \sum_{n=0}^{\infty} x^n, |x|<1$$
+          $$\frac{1}{1+x} = \sum_{n=0}^{\infty} (-1)^n x^n$$
+          $$\ln(1+x) = \sum_{n=1}^{\infty} \frac{(-1)^{n-1}x^n}{n}, -1<x\le 1$$
+          $$e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!}$$
+          $$\sin x = \sum_{n=0}^{\infty} \frac{(-1)^n x^{2n+1}}{(2n+1)!}$$
+          $$\cos x = \sum_{n=0}^{\infty} \frac{(-1)^n x^{2n}}{(2n)!}$$
         </div>
       </div>
       <div>
-        <div class="fbox key" data-tag="对称性 ★">
-          <p>关于 x 轴对称 + 被积奇 y → 0；偶 y → 2 倍.</p>
-          <p>形心对称利用：$\iint_D x\,d\sigma = \bar{x}\cdot A$.</p>
-          <p>轮换对称：若 D 关于 $y=x$ 对称，则 $\iint f(x,y)d\sigma = \iint f(y,x)d\sigma$.</p>
+        <div class="ex-card" data-tag="求和函数">
+          <div class="lbl">Example</div>
+          <div class="q">求 $\displaystyle\sum_{n=1}^{\infty} n x^{n-1}$.</div>
+          <div class="s">注意 $\sum x^n = \frac{1}{1-x}$，对两边求导：<br>$\sum n x^{n-1} = \frac{1}{(1-x)^2}$，$|x|<1$.</div>
         </div>
         <div class="ex-card mt-m">
-          <div class="lbl">Trick</div>
-          <div class="q">计算 $\iint_{x^2+y^2\le 1} (x^2+y^2)\,d\sigma$.</div>
-          <div class="s">用极坐标：$= \int_0^{2\pi}d\theta \int_0^1 r^2\cdot r\,dr = 2\pi\cdot\tfrac{1}{4} = \tfrac{\pi}{2}$.</div>
+          <div class="lbl">Example · 积分法</div>
+          <div class="q">求 $\displaystyle\sum_{n=1}^{\infty} \frac{x^n}{n}$.</div>
+          <div class="s">先 $\sum x^{n-1} = \frac{1}{1-x}$，再积分：<br>$\sum \frac{x^n}{n} = -\ln(1-x), x\in[-1,1)$.</div>
         </div>
-        <p class="dim mt-m" style="font-size:13.5px">📌 选积分顺序的口诀：<b>"内层简洁，外层完整"</b>。先用图判区域、再决定 $dx\,dy$ 还是 $dy\,dx$。</p>
-      </div>
-    </div>
-    <div class="deck-footer"><span class="mono">大题：极/柱/球坐标切换</span><span class="slide-number" data-current="7" data-total="18"></span></div>
-  </section>
-
-  <!-- 8. 曲线 / 曲面积分 -->
-  <section class="slide" data-title="曲线 / 曲面积分">
-    <p class="kicker">06 · 高数（数一独有）</p>
-    <h2 class="h2">把积分从域上推广到曲线 / 曲面。</h2>
-    <div class="grid g2 mt-l" style="align-items:start">
-      <div>
-        <div class="fbox" data-tag="第一型 · 对弧长">
-          $$\int_L f(x,y)\,ds = \int_\alpha^\beta f\bigl(x(t),y(t)\bigr)\sqrt{x'^2+y'^2}\,dt$$
-          <p>对称：$L$ 关于 x 轴对称，被积奇 y → 0.</p>
-        </div>
-        <div class="fbox mt-m" data-tag="第二型 · 对坐标">
-          $$\int_L P\,dx + Q\,dy = \int_\alpha^\beta (Px'+Qy')\,dt$$
-          <p>方向有关；与路径无关 $\Leftrightarrow$ $\dfrac{\partial P}{\partial y} = \dfrac{\partial Q}{\partial x}$（单连通域）.</p>
-        </div>
-        <div class="fbox key mt-m" data-tag="Green 公式 ★">
-          $$\oint_L P\,dx + Q\,dy = \iint_D \Bigl(\tfrac{\partial Q}{\partial x} - \tfrac{\partial P}{\partial y}\Bigr)d\sigma$$
-        </div>
-      </div>
-      <div>
-        <div class="fbox" data-tag="曲面积分">
-          <p>第一型：$\iint_\Sigma f\,dS$（面元）.</p>
-          <p>第二型：$\iint_\Sigma P\,dydz + Q\,dzdx + R\,dxdy$（投影 + 方向）.</p>
-        </div>
-        <div class="fbox key mt-m" data-tag="Gauss 公式">
-          $$\oiint_\Sigma P\,dydz + Q\,dzdx + R\,dxdy$$
-          $$= \iiint_\Omega \Bigl(\tfrac{\partial P}{\partial x}+\tfrac{\partial Q}{\partial y}+\tfrac{\partial R}{\partial z}\Bigr) dV$$
-        </div>
-        <div class="fbox key mt-m" data-tag="Stokes 公式">
-          <p>把空间曲线积分化为曲面积分，链接旋度。常用于"无散有旋"场.</p>
+        <div class="fbox mt-m" data-tag="数值级数求和">
+          <p>把级数看成幂级数在某点取值。例：</p>
+          $$\sum_{n=0}^{\infty} \frac{1}{n!} = e^1 = e$$
+          $$\sum_{n=0}^{\infty} \frac{(-1)^n}{2n+1} = \arctan 1 = \tfrac{\pi}{4}$$
         </div>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">三大公式：Green / Gauss / Stokes</span><span class="slide-number" data-current="8" data-total="18"></span></div>
+    <div class="deck-footer"><span class="mono">求和：求导 / 积分技巧</span><span class="slide-number" data-current="19" data-total="36"></span></div>
   </section>
 
-  <!-- 9. 级数 -->
-  <section class="slide" data-title="无穷级数">
-    <p class="kicker">07 · 高数</p>
-    <h2 class="h2">数项级数 · 幂级数 · 傅里叶级数。</h2>
+  <!-- 20. 傅里叶 -->
+  <section class="slide" data-title="傅里叶级数">
+    <p class="kicker">09 · Fourier</p>
+    <h2 class="h2">周期函数的"频谱分解"。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
-        <div class="fbox" data-tag="数项级数判敛">
-          <p>正项：比较 / 比值 / 根值 / 积分判别。</p>
-          <p>常用：$p$-级数 $\sum 1/n^p$ 收敛 $\Leftrightarrow p>1$；几何 $\sum r^n$ 收敛 $\Leftrightarrow |r|<1$.</p>
-          <p>交错（莱布尼茨）：单调减且趋 0 → 条件收敛.</p>
-          <p>绝对收敛 ⇒ 收敛；反之不真.</p>
+        <div class="fbox" data-tag="周期 2π 的展开">
+          $$f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty}(a_n\cos nx + b_n\sin nx)$$
+          $$a_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos nx\,dx$$
+          $$b_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin nx\,dx$$
+          <p>$a_0 = \frac{1}{\pi}\int_{-\pi}^{\pi} f$.</p>
         </div>
-        <div class="fbox mt-m" data-tag="幂级数">
-          $$\sum_{n=0}^{\infty} a_n (x-x_0)^n$$
-          <p>收敛半径：$R = \displaystyle\lim_{n\to\infty}\left|\tfrac{a_n}{a_{n+1}}\right|$.</p>
-          <p>逐项求导 / 积分在 $(-R,R)$ 内成立，半径不变.</p>
+        <div class="fbox mt-m" data-tag="奇偶函数">
+          <p>$f$ 是奇函数 → 只有 $b_n$ 项（正弦级数）.</p>
+          <p>$f$ 是偶函数 → 只有 $a_n$ 项（余弦级数）.</p>
         </div>
       </div>
       <div>
-        <div class="fbox key" data-tag="常用展开">
-          $$\dfrac{1}{1-x} = \sum_{n=0}^\infty x^n,\;|x|<1$$
-          $$e^x = \sum_{n=0}^\infty \tfrac{x^n}{n!}$$
-          $$\sin x = \sum_{n=0}^\infty \tfrac{(-1)^n x^{2n+1}}{(2n+1)!}$$
-          $$\ln(1+x) = \sum_{n=1}^\infty \tfrac{(-1)^{n-1}x^n}{n}$$
-          $$(1+x)^a = 1 + a x + \tfrac{a(a-1)}{2!}x^2+\cdots$$
+        <div class="fbox key" data-tag="Dirichlet 收敛定理">
+          <p>$f$ 在 $[-\pi,\pi]$ 上满足：</p>
+          <ul style="font-size:13.5px;line-height:1.85">
+            <li>有限个第一类间断点</li>
+            <li>有限个极值点</li>
+          </ul>
+          <p>则傅里叶级数在 $x$ 处收敛于：</p>
+          <ul style="font-size:13.5px;line-height:1.85">
+            <li>$f(x)$，若 $x$ 是连续点</li>
+            <li>$\frac{f(x^-)+f(x^+)}{2}$，若 $x$ 是间断点</li>
+          </ul>
         </div>
-        <div class="fbox mt-m" data-tag="Fourier 级数">
-          <p>周期 $2\pi$ 函数：$f(x) = \dfrac{a_0}{2} + \sum (a_n \cos nx + b_n \sin nx)$，</p>
-          $$a_n = \tfrac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos nx\,dx$$
-          $$b_n = \tfrac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin nx\,dx$$
-          <p>奇函数只剩正弦，偶函数只剩余弦.</p>
+        <div class="fbox mt-m" data-tag="周期 2L 的展开">
+          $$f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty}\left(a_n\cos\frac{n\pi x}{L} + b_n\sin\frac{n\pi x}{L}\right)$$
+          $$a_n = \frac{1}{L}\int_{-L}^{L} f(x)\cos\frac{n\pi x}{L}\,dx$$
+          $$b_n = \frac{1}{L}\int_{-L}^{L} f(x)\sin\frac{n\pi x}{L}\,dx$$
         </div>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">大题：求和函数 / 展开</span><span class="slide-number" data-current="9" data-total="18"></span></div>
+    <div class="deck-footer"><span class="mono">间断点收敛到两侧均值</span><span class="slide-number" data-current="20" data-total="36"></span></div>
   </section>
 
-  <!-- 10. 微分方程 -->
-  <section class="slide" data-title="微分方程">
-    <p class="kicker">08 · 高数</p>
-    <h2 class="h2">一阶 · 高阶 · 解结构。</h2>
+  <!-- 21. 一阶微分方程 -->
+  <section class="slide" data-title="一阶微分方程">
+    <p class="kicker">10 · 微分方程</p>
+    <h2 class="h2">5 种常见类型。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
-        <div class="fbox" data-tag="一阶常见类型">
-          <p><b>可分离变量</b>：$\frac{dy}{dx} = f(x)g(y)$ → 两边积分.</p>
-          <p><b>齐次方程</b>：$\frac{dy}{dx} = \varphi(y/x)$，令 $u = y/x$.</p>
-          <p><b>一阶线性</b>：$y' + p(x)y = q(x)$，</p>
-          $$y = e^{-\int p\,dx}\Bigl(C + \int q\,e^{\int p\,dx}\,dx\Bigr)$$
-          <p><b>伯努利</b>：$y' + py = q y^n$，令 $z = y^{1-n}$ 化线性.</p>
+        <div class="fbox" data-tag="可分离变量">
+          $$\frac{dy}{dx} = f(x)g(y) \Rightarrow \int \frac{dy}{g(y)} = \int f(x)dx$$
+          <p>最基本类型，分离后两边积分.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="齐次方程">
+          $$\frac{dy}{dx} = \varphi(y/x)$$
+          <p>令 $u = y/x$，$y = ux$，$y' = u + xu'$ → 化为可分离.</p>
+        </div>
+        <div class="fbox key mt-m" data-tag="一阶线性 ★">
+          $$y' + p(x)y = q(x)$$
+          $$\boxed{y = e^{-\int p\,dx}\left[\int q\, e^{\int p\,dx}\,dx + C\right]}$$
+          <p>记忆：通解 = 齐次通解 + 非齐次特解.</p>
         </div>
       </div>
+      <div>
+        <div class="fbox" data-tag="Bernoulli">
+          $$y' + p(x)y = q(x)y^n, n\ne 0,1$$
+          <p>令 $z = y^{1-n}$ → 化为一阶线性.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="全微分方程">
+          <p>$P(x,y)dx + Q(x,y)dy = 0$，若 $\frac{\partial P}{\partial y} = \frac{\partial Q}{\partial x}$ → 存在 $u$ 使 $du = Pdx + Qdy$.</p>
+          <p>求出 $u(x,y) = C$ 即解.</p>
+        </div>
+        <div class="ex-card mt-m">
+          <div class="lbl">Example</div>
+          <div class="q">解 $y' - \frac{2y}{x+1} = (x+1)^2$.</div>
+          <div class="s">$p = -2/(x+1), q = (x+1)^2$.<br>$\int p\,dx = -2\ln(x+1)$，$e^{\int p\,dx} = (x+1)^{-2}$.<br>$y = (x+1)^2\left[\int (x+1)^2(x+1)^{-2}dx + C\right]$<br>$= (x+1)^2(x + C)$.</div>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">背一阶线性公式</span><span class="slide-number" data-current="21" data-total="36"></span></div>
+  </section>
+
+  <!-- 22. 高阶微分方程 -->
+  <section class="slide" data-title="高阶微分方程">
+    <p class="kicker">10 · 高阶</p>
+    <h2 class="h2">二阶常系数 + 非齐次特解。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
       <div>
         <div class="fbox key" data-tag="二阶常系数齐次">
           $$y'' + py' + qy = 0$$
-          <p>特征方程 $r^2 + pr + q = 0$：</p>
-          <ul style="font-size:15px;line-height:1.9">
-            <li>两实根 $r_1\ne r_2$：$y = C_1 e^{r_1 x} + C_2 e^{r_2 x}$</li>
-            <li>重根 $r$：$y = (C_1 + C_2 x)e^{rx}$</li>
-            <li>复根 $\alpha\pm \beta i$：$y = e^{\alpha x}(C_1\cos\beta x + C_2\sin\beta x)$</li>
-          </ul>
+          <p>特征方程：$r^2 + pr + q = 0$，解出 $r_1, r_2$.</p>
+          <table class="cmp-table mt-s">
+            <tr><th>情况</th><th>通解</th></tr>
+            <tr><td>$r_1 \ne r_2$ 实数</td><td>$y = C_1 e^{r_1 x} + C_2 e^{r_2 x}$</td></tr>
+            <tr><td>$r_1 = r_2 = r$</td><td>$y = (C_1 + C_2 x)e^{rx}$</td></tr>
+            <tr><td>$\alpha \pm \beta i$ 复根</td><td>$y = e^{\alpha x}(C_1\cos\beta x + C_2\sin\beta x)$</td></tr>
+          </table>
         </div>
-        <div class="fbox mt-m" data-tag="非齐次特解">
-          <p>右端 $P_n(x)e^{\lambda x}$ → 设 $y^* = x^k Q_n(x) e^{\lambda x}$，$k$ = $\lambda$ 作为特征根的重数（0/1/2）。</p>
-          <p>右端 $e^{\alpha x}(P\cos\beta x + Q\sin\beta x)$ → 设类似乘 $x^k$ 形式。</p>
+      </div>
+      <div>
+        <div class="fbox key" data-tag="非齐次特解 · 待定系数">
+          <p>右端形如 $P_m(x) e^{\lambda x}$，设特解：</p>
+          $$y^* = x^k Q_m(x) e^{\lambda x}$$
+          <p>$k$ = $\lambda$ 是特征根的重数（0/1/2）.</p>
+          <p>右端形如 $e^{\alpha x}[P_l\cos\beta x + Q_l\sin\beta x]$，设：</p>
+          $$y^* = x^k e^{\alpha x}[R_m\cos\beta x + S_m\sin\beta x]$$
+          <p>$m = \max(l)$；$k$ = $\alpha + \beta i$ 是特征根的重数.</p>
+        </div>
+        <div class="ex-card mt-m">
+          <div class="lbl">Example</div>
+          <div class="q">$y'' - 3y' + 2y = e^x$.</div>
+          <div class="s">齐次：$r^2-3r+2=0$，$r=1,2$.<br>$\lambda = 1$ 是 1 重根，$k=1$.<br>设 $y^* = Axe^x$，代入解得 $A=-1$.<br>通解 $y = C_1 e^x + C_2 e^{2x} - xe^x$.</div>
         </div>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">大题：物理 / 几何意义建模</span><span class="slide-number" data-current="10" data-total="18"></span></div>
+    <div class="deck-footer"><span class="mono">通解 = 齐通解 + 一特解</span><span class="slide-number" data-current="22" data-total="36"></span></div>
   </section>
 
-  <!-- 11. 行列式 -->
+  <!-- 23. 行列式 -->
   <section class="slide" data-title="行列式">
-    <p class="kicker">09 · 线代</p>
-    <h2 class="h2">行列式：n 阶方阵的"标量代表"。</h2>
+    <p class="kicker">11 · 线代</p>
+    <h2 class="h2">7 条性质 + Vandermonde + Cramer。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
-        <div class="fbox" data-tag="定义与性质">
-          <p>行列互换（转置）值不变.</p>
-          <p>两行相同 ⇒ 行列式 = 0.</p>
-          <p>某行乘 $k$ → 行列式乘 $k$.</p>
-          <p>某行加上另一行的 $k$ 倍 → 不变.</p>
-          <p>$|AB| = |A|\cdot |B|$，$|A^T| = |A|$，$|kA| = k^n|A|$.</p>
-          <p>$|A^{-1}| = 1/|A|$；$|A^*| = |A|^{n-1}$.</p>
+        <div class="fbox" data-tag="性质">
+          <ul style="font-size:14px;line-height:1.85">
+            <li>$|A^T| = |A|$（转置不变）</li>
+            <li>互换两行（列）→ 变号</li>
+            <li>两行（列）相同 → $|A| = 0$</li>
+            <li>某行（列）乘 $k$ → $|A|$ 乘 $k$</li>
+            <li>某行加上另一行 $k$ 倍 → 不变</li>
+            <li>$|AB| = |A||B|$</li>
+            <li>$|kA| = k^n |A|$（$n$ 阶方阵）</li>
+            <li>$|A^{-1}| = 1/|A|$</li>
+            <li>$|A^*| = |A|^{n-1}$（伴随）</li>
+          </ul>
         </div>
-        <div class="fbox mt-m" data-tag="常用结论">
-          $$\begin{vmatrix}\lambda_1 & * & *\\ 0 & \lambda_2 & *\\ 0 & 0 & \lambda_3\end{vmatrix} = \lambda_1\lambda_2\lambda_3$$
-          <p>三角行列式 = 主对角线元素之积；分块矩阵：上三角块 → 对应块行列式之积.</p>
+        <div class="fbox key mt-m" data-tag="Vandermonde">
+          $$V_n = \prod_{1\le i<j\le n}(x_j - x_i)$$
+          <p>例：$V_3 = (x_2-x_1)(x_3-x_1)(x_3-x_2)$.</p>
         </div>
       </div>
       <div>
-        <div class="fbox key" data-tag="Vandermonde">
-          $$V_n = \begin{vmatrix} 1 & 1 & \cdots & 1\\ x_1 & x_2 & \cdots & x_n\\ \vdots & & & \vdots\\ x_1^{n-1} & x_2^{n-1} & \cdots & x_n^{n-1}\end{vmatrix} = \prod_{i<j}(x_j - x_i)$$
+        <div class="fbox" data-tag="按行/列展开">
+          $$|A| = \sum_{j=1}^n a_{ij}A_{ij}$$
+          <p>$A_{ij} = (-1)^{i+j}M_{ij}$ 是代数余子式.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="三角行列式">
+          <p>主对角线之积；分块上 / 下三角同理.</p>
+          $$\begin{vmatrix}A & B \\ 0 & C\end{vmatrix} = |A|\cdot |C|$$
         </div>
         <div class="fbox key mt-m" data-tag="Cramer 法则">
-          <p>若 $|A|\ne 0$，$Ax = b$ 有唯一解：</p>
-          $$x_i = \dfrac{|A_i|}{|A|}$$
-          <p>$A_i$ 是把 $A$ 第 $i$ 列换为 $b$ 所得矩阵的行列式。注意：变量超过 3 个时手算很慢，一般作为理论工具.</p>
+          <p>$Ax = b$，$|A| \ne 0$：</p>
+          $$x_i = \frac{|A_i|}{|A|}$$
+          <p>$A_i$ 是把 $A$ 第 $i$ 列换为 $b$.</p>
+          <p>变量超过 3 个时手算很慢，主要作为理论工具.</p>
         </div>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">高频小题：求 |A| / 利用性质化简</span><span class="slide-number" data-current="11" data-total="18"></span></div>
+    <div class="deck-footer"><span class="mono">公式 |A*| = |A|^(n-1)</span><span class="slide-number" data-current="23" data-total="36"></span></div>
   </section>
 
-  <!-- 12. 矩阵 -->
+  <!-- 24. 矩阵运算 -->
   <section class="slide" data-title="矩阵运算">
-    <p class="kicker">10 · 线代</p>
-    <h2 class="h2">从加减乘到逆、转置、初等变换。</h2>
+    <p class="kicker">12 · 矩阵</p>
+    <h2 class="h2">加减乘 · 转置 · 逆 · 秩。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
         <div class="fbox" data-tag="基本运算">
-          <p>$AB \ne BA$（一般），但 $A(B+C)=AB+AC$、$(AB)C=A(BC)$.</p>
-          <p>$(AB)^T = B^T A^T$，$(AB)^{-1} = B^{-1}A^{-1}$.</p>
-          <p>$A^{-1} = \dfrac{1}{|A|} A^*$，$A^*$ 为伴随矩阵.</p>
-          <p>$AA^* = A^*A = |A|\,I$.</p>
+          <p>$(AB)C = A(BC)$ 结合律.</p>
+          <p>$A(B+C) = AB + AC$ 分配律.</p>
+          <p>$AB \ne BA$ 一般不交换.</p>
+          <p>$(AB)^T = B^T A^T$.</p>
+          <p>$(AB)^{-1} = B^{-1}A^{-1}$.</p>
+          <p>$(A^T)^{-1} = (A^{-1})^T$.</p>
         </div>
-        <div class="fbox mt-m" data-tag="秩 r(A)">
-          <p>非零子式的最高阶 = 行最简后非零行数.</p>
-          <p>$r(A+B) \le r(A) + r(B)$.</p>
-          <p>$r(AB) \le \min\{r(A), r(B)\}$.</p>
-          <p>$A$ 可逆 $\Leftrightarrow r(A)=n \Leftrightarrow |A|\ne 0$.</p>
-        </div>
-      </div>
-      <div>
-        <div class="fbox key" data-tag="初等变换 ★">
-          <p>三种行变换：</p>
-          <ol style="font-size:15px;line-height:1.9">
-            <li>交换两行</li>
-            <li>某行乘 $k\ne 0$</li>
-            <li>某行加上另一行的 $k$ 倍</li>
-          </ol>
-          <p>对应"初等矩阵" $E$，左乘 = 行变换，右乘 = 列变换.</p>
-          <p>$A\sim B$（等价）$\Leftrightarrow$ 存在 $P, Q$ 可逆使 $PAQ = B$.</p>
-        </div>
-        <div class="fbox mt-m" data-tag="求逆三法">
-          <p>① 伴随：$A^{-1} = \frac{1}{|A|}A^*$（≤ 3 阶常用）.</p>
-          <p>② 初等行变换：$[A \,|\, I] \xrightarrow{\text{行变}} [I \,|\, A^{-1}]$.</p>
-          <p>③ 分块矩阵公式（对角分块）.</p>
-        </div>
-      </div>
-    </div>
-    <div class="deck-footer"><span class="mono">考点：$A^n$ / $A^*$ / 初等矩阵</span><span class="slide-number" data-current="12" data-total="18"></span></div>
-  </section>
-
-  <!-- 13. 向量组 + 方程组 -->
-  <section class="slide" data-title="向量组 / 线性方程组">
-    <p class="kicker">11 · 线代</p>
-    <h2 class="h2">线性相关 / 无关 · 解的结构。</h2>
-    <div class="grid g2 mt-l" style="align-items:start">
-      <div>
-        <div class="fbox" data-tag="线性相关性">
-          <p>$\alpha_1,\ldots,\alpha_m$ 线性相关 $\Leftrightarrow$ 存在不全为零的 $k_i$ 使 $\sum k_i \alpha_i = 0$.</p>
-          <p>等价：$r(\alpha_1,\ldots,\alpha_m) < m$.</p>
-          <p>$m > n$（个数 > 维数）⇒ 必相关.</p>
-          <p>含零向量 ⇒ 相关.</p>
-        </div>
-        <div class="fbox mt-m" data-tag="极大无关组">
-          <p>向量组的秩 = 极大无关组所含向量个数.</p>
-          <p>"行秩 = 列秩 = 矩阵秩".</p>
-        </div>
-      </div>
-      <div>
-        <div class="fbox key" data-tag="$Ax=b$ 解的结构">
-          <p>$r(A) = r(A|b) = n$ ⇒ 唯一解.</p>
-          <p>$r(A) = r(A|b) < n$ ⇒ 无穷多解，自由变量数 = $n - r$.</p>
-          <p>$r(A) < r(A|b)$ ⇒ 无解.</p>
-        </div>
-        <div class="fbox key mt-m" data-tag="齐次 $Ax=0$">
-          <p>恒有零解；当且仅当 $r(A) < n$ 时有非零解.</p>
-          <p>解空间维数 = $n - r(A)$，称为基础解系.</p>
-        </div>
-        <div class="fbox mt-m" data-tag="非齐次通解">
-          $$x = \xi^* + k_1 \eta_1 + \cdots + k_{n-r}\eta_{n-r}$$
-          <p>$\xi^*$ 为某个特解，$\eta_i$ 为齐次基础解系.</p>
-        </div>
-      </div>
-    </div>
-    <div class="deck-footer"><span class="mono">大题：求基础解系 + 通解</span><span class="slide-number" data-current="13" data-total="18"></span></div>
-  </section>
-
-  <!-- 14. 特征值 -->
-  <section class="slide" data-title="特征值 / 对角化">
-    <p class="kicker">12 · 线代</p>
-    <h2 class="h2">从 $Ax = \lambda x$ 出发。</h2>
-    <div class="grid g2 mt-l" style="align-items:start">
-      <div>
-        <div class="fbox" data-tag="定义与算法">
-          <p>$|A - \lambda I| = 0$ 解出特征值 $\lambda_i$.</p>
-          <p>对每个 $\lambda$：$(A - \lambda I)x = 0$ 求特征向量.</p>
-          <p>性质：$\sum \lambda_i = \text{tr}(A)$，$\prod \lambda_i = |A|$.</p>
-          <p>$f(A)$ 的特征值 = $f(\lambda)$；$A^{-1}$ 的特征值 = $1/\lambda$.</p>
-        </div>
-        <div class="fbox key mt-m" data-tag="可对角化条件">
-          <p>$A$ 可对角化 $\Leftrightarrow$ $n$ 阶矩阵有 $n$ 个线性无关特征向量.</p>
-          <p>充分：$A$ 有 $n$ 个互异特征值.</p>
-          <p>另一充分必要：每个 $\lambda_i$ 的 <b>几何重数 = 代数重数</b>.</p>
-        </div>
-      </div>
-      <div>
-        <div class="fbox key" data-tag="实对称矩阵 ★">
-          <p>必可对角化.</p>
-          <p>不同特征值的特征向量必相互正交.</p>
-          <p>存在正交矩阵 $Q$ 使 $Q^T A Q = \Lambda$.</p>
-        </div>
-        <div class="fbox mt-m" data-tag="相似与合同">
-          <p>$A \sim B$（相似）：$P^{-1}AP = B$，特征值相同，秩相同.</p>
-          <p>$A \simeq B$（合同）：$C^T A C = B$，惯性指数相同（正/负/零特征值个数）.</p>
-        </div>
-        <div class="ex-card mt-m">
-          <div class="lbl">Trick</div>
-          <div class="q">$A$ 的特征值 $\lambda$，求 $A^k$、$A^{-1}$、$A + cI$ 的特征值.</div>
-          <div class="s">分别是 $\lambda^k$、$\frac{1}{\lambda}$、$\lambda+c$，特征向量不变.</div>
-        </div>
-      </div>
-    </div>
-    <div class="deck-footer"><span class="mono">大题：对角化 + 算 $A^n$</span><span class="slide-number" data-current="14" data-total="18"></span></div>
-  </section>
-
-  <!-- 15. 二次型 -->
-  <section class="slide" data-title="二次型">
-    <p class="kicker">13 · 线代</p>
-    <h2 class="h2">把二次型化为标准形 / 规范形。</h2>
-    <div class="grid g2 mt-l" style="align-items:start">
-      <div>
-        <div class="fbox" data-tag="定义">
-          $$f(x_1,\ldots,x_n) = x^T A x,\quad A = A^T$$
-          <p>$A$ 称为二次型矩阵；二次型本质就是对称矩阵.</p>
-        </div>
-        <div class="fbox key mt-m" data-tag="化标准形">
-          <p>方法 1：<b>配方法</b>（拉格朗日）— 逐项凑平方.</p>
-          <p>方法 2：<b>正交变换</b> $x = Qy$，得 $\sum \lambda_i y_i^2$，$\lambda_i$ 是 $A$ 的特征值.</p>
-          <p>合同对角化：$C^T A C = \Lambda$.</p>
-        </div>
-      </div>
-      <div>
-        <div class="fbox key" data-tag="正定 ★">
-          <p>$f > 0$ 对所有 $x\ne 0$ 成立 $\Leftrightarrow$ $A$ 正定.</p>
-          <p>等价条件：</p>
-          <ul style="font-size:15px;line-height:1.9">
-            <li>所有顺序主子式 $> 0$</li>
-            <li>所有特征值 $> 0$</li>
-            <li>合同于 $I_n$</li>
-            <li>存在可逆 $P$ 使 $A = P^T P$</li>
+        <div class="fbox mt-m" data-tag="特殊矩阵">
+          <ul style="font-size:14px;line-height:1.85">
+            <li>对称：$A^T = A$，$a_{ij}=a_{ji}$</li>
+            <li>反对称：$A^T = -A$，对角元为 0</li>
+            <li>正交：$AA^T = I$，$|A| = \pm 1$</li>
+            <li>幂等：$A^2 = A$</li>
+            <li>幂零：$A^k = 0$</li>
           </ul>
         </div>
-        <div class="fbox mt-m" data-tag="惯性定理">
-          <p>同一个二次型化标准形，正项个数 $p$、负项个数 $q$、零项个数 $n-p-q$ 唯一确定（不依赖变换方法）.</p>
-          <p>规范形：$y_1^2+\cdots+y_p^2 - y_{p+1}^2 - \cdots - y_{p+q}^2$.</p>
+      </div>
+      <div>
+        <div class="fbox key" data-tag="秩 r(A)">
+          <p>非零子式的最高阶 = 行最简形中非零行数.</p>
+          <p><b>性质</b>：</p>
+          <ul style="font-size:14px;line-height:1.85">
+            <li>$r(A) = r(A^T)$</li>
+            <li>$r(A+B) \le r(A) + r(B)$</li>
+            <li>$r(AB) \le \min\{r(A), r(B)\}$</li>
+            <li>$A$ 可逆 $\Leftrightarrow$ $r(A) = n$ $\Leftrightarrow$ $|A| \ne 0$</li>
+            <li>$r(A^TA) = r(A)$</li>
+          </ul>
+        </div>
+        <div class="fbox mt-m" data-tag="伴随矩阵">
+          $$A^* = (\text{代数余子式构成的矩阵})^T$$
+          $$AA^* = A^*A = |A|\,I$$
+          $$A^{-1} = \frac{1}{|A|}A^*$$
+          <p>性质：$|A^*| = |A|^{n-1}$；$(A^*)^* = |A|^{n-2}A$.</p>
         </div>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">大题：二次型 → 标准形 + 正定判断</span><span class="slide-number" data-current="15" data-total="18"></span></div>
+    <div class="deck-footer"><span class="mono">AB ≠ BA；但 (AB)C = A(BC)</span><span class="slide-number" data-current="24" data-total="36"></span></div>
   </section>
 
-  <!-- 16. 概率基础 + 随机变量 -->
-  <section class="slide" data-title="概率基础 + 分布">
-    <p class="kicker">14 · 概统</p>
-    <h2 class="h2">事件 · 条件概率 · 常见分布。</h2>
+  <!-- 25. 初等变换 + 求逆 -->
+  <section class="slide" data-title="初等变换 / 求逆">
+    <p class="kicker">12 · 初等变换</p>
+    <h2 class="h2">三种行变换 + 求逆三法。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <div class="fbox key" data-tag="三种行变换">
+          <ol style="font-size:14px;line-height:1.85">
+            <li>交换两行</li>
+            <li>某行乘 $k\ne 0$</li>
+            <li>某行 + 另一行的 $k$ 倍</li>
+          </ol>
+          <p>对应初等矩阵 $E$：</p>
+          <ul style="font-size:13.5px;line-height:1.85">
+            <li>$E$ 左乘 = 行变换</li>
+            <li>$E$ 右乘 = 列变换</li>
+            <li>初等矩阵都可逆，其逆仍是初等矩阵</li>
+          </ul>
+        </div>
+        <div class="fbox mt-m" data-tag="等价 / 相似 / 合同">
+          <p>$A \sim B$ <b>等价</b>：$\exists P, Q$ 可逆使 $PAQ = B$ ⇔ $r(A) = r(B)$.</p>
+          <p>$A \sim B$ <b>相似</b>：$P^{-1}AP = B$，特征值相同.</p>
+          <p>$A \simeq B$ <b>合同</b>：$C^TAC = B$，惯性指数相同.</p>
+        </div>
+      </div>
+      <div>
+        <div class="fbox" data-tag="求逆 3 种方法">
+          <p>① <b>伴随法</b> (≤ 3 阶常用)：</p>
+          $$A^{-1} = \frac{1}{|A|}A^*$$
+          <p>② <b>初等行变换</b>：</p>
+          $$[A \,|\, I] \xrightarrow{\text{行变}} [I \,|\, A^{-1}]$$
+          <p>③ <b>分块矩阵</b>：</p>
+          $$\begin{pmatrix}A&0\\0&B\end{pmatrix}^{-1} = \begin{pmatrix}A^{-1}&0\\0&B^{-1}\end{pmatrix}$$
+        </div>
+        <div class="fbox mt-m" data-tag="求 A^n">
+          <ul style="font-size:13.5px;line-height:1.85">
+            <li>若 $A$ 可对角化：$A = P\Lambda P^{-1}$，$A^n = P\Lambda^n P^{-1}$</li>
+            <li>若 $A = uv^T$（秩 1）：$A^n = (v^Tu)^{n-1}A$</li>
+            <li>若 $A^k = 0$（幂零）：$(I+A)^n$ 用二项式展开（有限项）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">求逆首选行变换</span><span class="slide-number" data-current="25" data-total="36"></span></div>
+  </section>
+
+  <!-- 26. 向量组 -->
+  <section class="slide" data-title="向量组相关性">
+    <p class="kicker">13 · 向量组</p>
+    <h2 class="h2">线性相关 / 无关 + 极大无关组。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <div class="fbox key" data-tag="定义">
+          <p>$\alpha_1, \ldots, \alpha_m$ <b>线性相关</b>：</p>
+          <p>$\exists k_1,\ldots,k_m$ 不全为零，使 $\sum k_i\alpha_i = \mathbf{0}$.</p>
+          <p><b>线性无关</b>：上式仅 $k_i$ 全 0 才成立.</p>
+          <p>等价：$r(\alpha_1,\ldots,\alpha_m) = m$ ⇔ 线性无关；$<m$ ⇔ 相关.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="必相关条件">
+          <ul style="font-size:14px;line-height:1.85">
+            <li>$m > n$（个数 > 维数）→ 必相关</li>
+            <li>含零向量 → 必相关</li>
+            <li>有两个相等向量 → 必相关</li>
+            <li>一个向量是其他线性组合 → 相关</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="fbox" data-tag="重要定理">
+          <p>① 若 $\beta$ 可由 $\alpha_1,\ldots,\alpha_m$ 唯一表示 → 该组线性无关.</p>
+          <p>② 部分相关 → 全体相关；全体无关 → 部分无关.</p>
+          <p>③ 高维向量加分量后仍无关；低维 → 不一定.</p>
+          <p>④ $\beta_1, \ldots, \beta_s$ 可由 $\alpha_1, \ldots, \alpha_r$ 表示，$s > r$ → $\beta$ 组必相关.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="极大无关组">
+          <p>向量组的秩 = 极大无关组所含向量数.</p>
+          <p>把向量按列组成矩阵 $A$，化为行最简形：</p>
+          <ul style="font-size:13.5px;line-height:1.85">
+            <li>主元所在的列对应原向量组中的极大无关组</li>
+            <li>非主元列向量 = 主元列的线性组合（系数即行最简的对应位置）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">行秩 = 列秩 = 矩阵秩</span><span class="slide-number" data-current="26" data-total="36"></span></div>
+  </section>
+
+  <!-- 27. 线性方程组 -->
+  <section class="slide" data-title="线性方程组">
+    <p class="kicker">14 · 方程组</p>
+    <h2 class="h2">解的存在唯一 + 通解结构。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <div class="fbox key" data-tag="$Ax = b$ 解的判定">
+          <p>令 $r = r(A), \bar r = r(A|b)$（增广矩阵秩）.</p>
+          <p>$r = \bar r = n$ ⇒ <b>唯一解</b>.</p>
+          <p>$r = \bar r < n$ ⇒ <b>无穷多解</b>，自由变量数 = $n - r$.</p>
+          <p>$r < \bar r$ ⇒ <b>无解</b>.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="齐次 Ax=0">
+          <p>恒有零解；非零解 ⇔ $r(A) < n$.</p>
+          <p>解空间维数 = $n - r$，称<b>基础解系</b>.</p>
+          <p>解的<b>线性组合</b>仍是齐次的解（解空间是向量空间）.</p>
+        </div>
+      </div>
+      <div>
+        <div class="fbox key" data-tag="非齐次通解">
+          $$x = \xi^* + k_1\eta_1 + \cdots + k_{n-r}\eta_{n-r}$$
+          <p>$\xi^*$ = 某个特解；$\{\eta_i\}$ = 对应齐次的基础解系.</p>
+          <p>解之间关系：非齐次两解之差 = 齐次解.</p>
+        </div>
+        <div class="ex-card mt-m">
+          <div class="lbl">Example · 求基础解系</div>
+          <div class="q">$Ax = 0$，$A$ 化为行最简：<br>$\begin{pmatrix}1 & 0 & 2 & 1\\ 0 & 1 & -1 & 3\\ 0 & 0 & 0 & 0\end{pmatrix}$</div>
+          <div class="s">主元在 $x_1, x_2$；自由变量 $x_3, x_4$.<br>$x_1 = -2x_3 - x_4$，$x_2 = x_3 - 3x_4$.<br>设 $x_3=1, x_4=0$ → $\eta_1 = (-2, 1, 1, 0)^T$.<br>设 $x_3=0, x_4=1$ → $\eta_2 = (-1, -3, 0, 1)^T$.<br>通解 $x = k_1\eta_1 + k_2\eta_2$.</div>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">大题：基础解系 + 通解</span><span class="slide-number" data-current="27" data-total="36"></span></div>
+  </section>
+
+  <!-- 28. 特征值 / 对角化 -->
+  <section class="slide" data-title="特征值 / 对角化">
+    <p class="kicker">15 · 特征值</p>
+    <h2 class="h2">从 $Ax = \lambda x$ 到正交对角化。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <div class="fbox" data-tag="求法">
+          <p>① 解 $|A - \lambda I| = 0$ → 特征值 $\lambda_1,\ldots,\lambda_n$.</p>
+          <p>② 每个 $\lambda$ 解 $(A - \lambda I)x = 0$ → 特征向量.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="性质">
+          <ul style="font-size:14px;line-height:1.85">
+            <li>$\sum \lambda_i = \text{tr}(A)$（对角线之和）</li>
+            <li>$\prod \lambda_i = |A|$</li>
+            <li>$f(A)$ 的特征值 = $f(\lambda)$（多项式映射保留特征值）</li>
+            <li>$A^{-1}$ 特征值 = $1/\lambda$，特征向量不变</li>
+            <li>$A^T$ 特征值同 $A$（但特征向量一般不同）</li>
+            <li>相似矩阵特征值相同</li>
+          </ul>
+        </div>
+        <div class="fbox key mt-m" data-tag="可对角化 ★">
+          <p>$A$ 可对角化 $\Leftrightarrow$ 有 $n$ 个线性无关特征向量.</p>
+          <p><b>充分</b>：$n$ 个互异特征值.</p>
+          <p><b>充要</b>：每个 $\lambda_i$ 的几何重数 = 代数重数.</p>
+        </div>
+      </div>
+      <div>
+        <div class="fbox key" data-tag="实对称矩阵 ★★">
+          <ul style="font-size:14px;line-height:1.85">
+            <li>必可对角化</li>
+            <li>不同特征值的特征向量必相互正交</li>
+            <li>存在正交矩阵 $Q$ 使 $Q^TAQ = \Lambda$</li>
+            <li>同一特征值的特征向量可用 Gram-Schmidt 正交化</li>
+          </ul>
+        </div>
+        <div class="ex-card mt-m">
+          <div class="lbl">Example</div>
+          <div class="q">已知 $A$ 特征值 $\lambda_1 = 2, \lambda_2 = -1$，求 $A^5 + A^{-1}$ 的特征值.</div>
+          <div class="s">$f(\lambda) = \lambda^5 + 1/\lambda$.<br>$f(2) = 32 + 1/2 = 65/2$.<br>$f(-1) = -1 + (-1) = -2$.</div>
+        </div>
+        <div class="fbox mt-m" data-tag="正交化步骤">
+          <p>Gram-Schmidt：从 $\alpha_1, \alpha_2, \ldots$ 得正交组 $\beta_1, \beta_2, \ldots$：</p>
+          $$\beta_1 = \alpha_1$$
+          $$\beta_2 = \alpha_2 - \frac{(\alpha_2,\beta_1)}{(\beta_1,\beta_1)}\beta_1$$
+          <p>再单位化即得标准正交.</p>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">实对称矩阵必可正交对角化</span><span class="slide-number" data-current="28" data-total="36"></span></div>
+  </section>
+
+  <!-- 29. 二次型 -->
+  <section class="slide" data-title="二次型">
+    <p class="kicker">16 · 二次型</p>
+    <h2 class="h2">标准形 · 规范形 · 正定。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <div class="fbox" data-tag="二次型矩阵">
+          $$f(x_1,\ldots,x_n) = x^TAx, A=A^T$$
+          <p>例：$f = x^2 + 2xy + 3y^2$ →<br>$A = \begin{pmatrix}1 & 1 \\ 1 & 3\end{pmatrix}$.</p>
+          <p>$f$ 的秩 = $r(A)$.</p>
+        </div>
+        <div class="fbox key mt-m" data-tag="化标准形">
+          <p>方法 1 · <b>配方法</b>（Lagrange）：逐项凑平方</p>
+          <p>方法 2 · <b>正交变换</b> $x = Qy$，$f = \sum \lambda_i y_i^2$，$\lambda_i$ 是 $A$ 的特征值</p>
+          <p>方法 3 · <b>合同变换</b> $C^TAC = \Lambda$，初等行 + 列变换同步</p>
+        </div>
+        <div class="fbox mt-m" data-tag="规范形">
+          $$f = y_1^2 + \cdots + y_p^2 - y_{p+1}^2 - \cdots - y_{p+q}^2$$
+          <p>$p$ = 正惯性指数，$q$ = 负惯性指数。规范形<b>唯一</b>.</p>
+        </div>
+      </div>
+      <div>
+        <div class="fbox key" data-tag="正定二次型 ★">
+          <p>$f > 0$ 对所有 $x \ne 0$ → $A$ 正定. 等价条件：</p>
+          <ul style="font-size:14px;line-height:1.85">
+            <li>所有特征值 $> 0$</li>
+            <li>所有顺序主子式 $> 0$（Sylvester 准则）</li>
+            <li>合同于 $I$（即 $A = P^TP$，$P$ 可逆）</li>
+            <li>正惯性指数 = $n$</li>
+          </ul>
+        </div>
+        <div class="fbox mt-m" data-tag="负定 / 半正定">
+          <p>负定：$f < 0$ 对所有 $x\ne 0$ ⇔ 所有特征值 $< 0$ ⇔ 奇数阶主子式 $< 0$，偶数阶 $> 0$.</p>
+          <p>半正定：$f \ge 0$ ⇔ 所有特征值 $\ge 0$.</p>
+        </div>
+        <div class="ex-card mt-m">
+          <div class="lbl">Example</div>
+          <div class="q">判断 $f = 2x^2 + 4xy + 3y^2$ 正定性.</div>
+          <div class="s">$A = \begin{pmatrix}2 & 2 \\ 2 & 3\end{pmatrix}$，$\det = 6-4 = 2 > 0$，主对角 $2 > 0$ → 正定.</div>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">大题：标准形 + 正定判断</span><span class="slide-number" data-current="29" data-total="36"></span></div>
+  </section>
+
+  <!-- 30. 概率基础 -->
+  <section class="slide" data-title="概率基础">
+    <p class="kicker">17 · 概率</p>
+    <h2 class="h2">事件 · 条件 · 独立 · 全概率 · 贝叶斯。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
         <div class="fbox" data-tag="基本公式">
-          <p>$P(A\cup B) = P(A)+P(B)-P(AB)$.</p>
-          <p>条件：$P(A|B) = P(AB)/P(B)$.</p>
-          <p>独立：$P(AB) = P(A)P(B)$.</p>
-          <p>全概率：$P(A) = \sum P(A|B_i)P(B_i)$.</p>
-          <p>贝叶斯：$P(B_i|A) = \dfrac{P(A|B_i)P(B_i)}{\sum P(A|B_j)P(B_j)}$.</p>
+          $$P(A\cup B) = P(A) + P(B) - P(AB)$$
+          $$P(A_1 \cup A_2 \cup A_3) = \sum P(A_i) - \sum P(A_iA_j) + P(A_1A_2A_3)$$
+          <p>对立：$P(\bar A) = 1 - P(A)$.</p>
+          <p>差：$P(A-B) = P(A) - P(AB)$.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="条件概率 / 独立">
+          $$P(A|B) = \frac{P(AB)}{P(B)}, P(B) > 0$$
+          $$P(AB) = P(A)P(B|A) = P(B)P(A|B)$$
+          <p><b>独立</b>：$P(AB) = P(A)P(B)$，等价于 $P(A|B) = P(A)$.</p>
+          <p>独立 ⇒ 不相关，反之不真.</p>
+        </div>
+      </div>
+      <div>
+        <div class="fbox key" data-tag="全概率公式">
+          <p>$B_1, \ldots, B_n$ 是完备事件组（互斥且并 = 全空间）：</p>
+          $$P(A) = \sum_{i=1}^n P(A|B_i)P(B_i)$$
+        </div>
+        <div class="fbox key mt-m" data-tag="Bayes 公式">
+          $$P(B_i|A) = \frac{P(A|B_i)P(B_i)}{\sum_j P(A|B_j)P(B_j)}$$
+          <p>$P(B_i)$ 称<b>先验</b>，$P(B_i|A)$ 称<b>后验</b>.</p>
+        </div>
+        <div class="ex-card mt-m">
+          <div class="lbl">Example</div>
+          <div class="q">3 个工厂，产量比 2:3:5，次品率分别 0.02, 0.01, 0.03。随机取一件是次品，问来自厂 1 的概率.</div>
+          <div class="s">$P(A) = 0.2\cdot0.02 + 0.3\cdot0.01 + 0.5\cdot0.03 = 0.022$.<br>$P(B_1|A) = \frac{0.2\cdot0.02}{0.022} = \frac{2}{11}$.</div>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">大题：全概率 + Bayes</span><span class="slide-number" data-current="30" data-total="36"></span></div>
+  </section>
+
+  <!-- 31. 一维随机变量 -->
+  <section class="slide" data-title="一维随机变量">
+    <p class="kicker">18 · 分布</p>
+    <h2 class="h2">离散 + 连续 + 常见分布。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <div class="fbox" data-tag="分布函数 / 密度">
+          $$F(x) = P(X \le x)$$
+          $$P(a < X \le b) = F(b) - F(a)$$
+          <p>连续型：$f(x) = F'(x)$，$\int_{-\infty}^{\infty}f = 1$.</p>
+          <p>性质：$F$ 单调不减、右连续，$F(-\infty) = 0$，$F(+\infty) = 1$.</p>
         </div>
         <div class="fbox mt-m" data-tag="离散分布">
-          <p>0-1 分布 $B(1,p)$：$P(X=k)=p^k(1-p)^{1-k}$.</p>
-          <p>二项 $B(n,p)$：$P(X=k)=C_n^k p^k(1-p)^{n-k}$.</p>
-          <p>泊松 $P(\lambda)$：$P(X=k)=\tfrac{\lambda^k e^{-\lambda}}{k!}$.</p>
-          <p>几何分布：$P(X=k)=(1-p)^{k-1}p$.</p>
-          <p>超几何分布：抽 n 件次品数.</p>
+          <table class="cmp-table mt-s">
+            <tr><th>分布</th><th>$P(X=k)$</th></tr>
+            <tr><td>0-1</td><td>$p^k(1-p)^{1-k}$</td></tr>
+            <tr><td>二项 $B(n,p)$</td><td>$C_n^k p^k(1-p)^{n-k}$</td></tr>
+            <tr><td>泊松 $P(\lambda)$</td><td>$\frac{\lambda^k e^{-\lambda}}{k!}$</td></tr>
+            <tr><td>几何</td><td>$(1-p)^{k-1}p$，$k\ge 1$</td></tr>
+            <tr><td>超几何</td><td>$\frac{C_K^k C_{N-K}^{n-k}}{C_N^n}$</td></tr>
+          </table>
         </div>
       </div>
       <div>
         <div class="fbox" data-tag="连续分布">
-          <p>均匀 $U(a,b)$：$f(x) = \tfrac{1}{b-a}$.</p>
-          <p>指数 $E(\lambda)$：$f(x) = \lambda e^{-\lambda x}$ ($x>0$).</p>
-          <p>正态 $N(\mu,\sigma^2)$：$f(x) = \tfrac{1}{\sqrt{2\pi}\sigma}e^{-\frac{(x-\mu)^2}{2\sigma^2}}$.</p>
+          <p><b>均匀</b> $U(a,b)$：$f = \frac{1}{b-a}$，$x\in[a,b]$.</p>
+          <p><b>指数</b> $E(\lambda)$：$f = \lambda e^{-\lambda x}$，$x > 0$.<br>"无记忆性"：$P(X > s+t | X > s) = P(X > t)$.</p>
+          <p><b>正态</b> $N(\mu,\sigma^2)$：$f = \frac{1}{\sqrt{2\pi}\sigma}e^{-\frac{(x-\mu)^2}{2\sigma^2}}$.</p>
         </div>
         <div class="fbox key mt-m" data-tag="正态标准化">
-          $$Z = \dfrac{X-\mu}{\sigma}\sim N(0,1)$$
-          $$P(X\le a) = \Phi\left(\dfrac{a-\mu}{\sigma}\right)$$
-          <p>对称性：$\Phi(-x) = 1 - \Phi(x)$.</p>
+          $$Z = \frac{X-\mu}{\sigma}\sim N(0,1)$$
+          $$P(X\le a) = \Phi\left(\frac{a-\mu}{\sigma}\right)$$
+          <p>对称：$\Phi(-x) = 1 - \Phi(x)$.</p>
         </div>
-        <div class="fbox mt-m" data-tag="分布函数 / 密度">
-          <p>$F(x) = P(X\le x)$，连续型 $F'(x) = f(x)$.</p>
-          <p>$P(a<X\le b) = F(b) - F(a) = \int_a^b f(x)\,dx$.</p>
+        <div class="fbox mt-m" data-tag="变换 Y = g(X)">
+          <p>若 $y = g(x)$ 单调可导，反函数 $x = h(y)$：</p>
+          $$f_Y(y) = f_X(h(y))\cdot |h'(y)|$$
+          <p>多段单调时分段处理.</p>
         </div>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">必背：常见分布的参数 + 期望方差</span><span class="slide-number" data-current="16" data-total="18"></span></div>
+    <div class="deck-footer"><span class="mono">指数分布有无记忆性</span><span class="slide-number" data-current="31" data-total="36"></span></div>
   </section>
 
-  <!-- 17. 多维随机变量 + 数字特征 -->
-  <section class="slide" data-title="多维 + 数字特征">
-    <p class="kicker">15 · 概统</p>
-    <h2 class="h2">联合分布 · 期望 · 方差 · 协方差。</h2>
+  <!-- 32. 多维随机变量 -->
+  <section class="slide" data-title="多维随机变量">
+    <p class="kicker">19 · 多维</p>
+    <h2 class="h2">联合 · 边缘 · 条件 · 独立。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
-        <div class="fbox" data-tag="二维随机变量">
-          <p>联合分布函数 $F(x,y) = P(X\le x, Y\le y)$.</p>
-          <p>边缘：$F_X(x) = \lim_{y\to\infty}F(x,y)$，对密度积分.</p>
-          <p>条件密度：$f_{X|Y}(x|y) = \dfrac{f(x,y)}{f_Y(y)}$.</p>
-          <p>独立：$F(x,y) = F_X(x)F_Y(y)$ 或 $f(x,y) = f_X(x)f_Y(y)$.</p>
+        <div class="fbox" data-tag="联合分布">
+          $$F(x,y) = P(X\le x, Y\le y)$$
+          <p>连续型：$f(x,y)$ 满足 $\iint f = 1$.</p>
+          <p>性质：$P((X,Y) \in D) = \iint_D f(x,y)\,dxdy$.</p>
         </div>
-        <div class="fbox key mt-m" data-tag="期望与方差">
-          <p>$E(X) = \sum x_i p_i$ 或 $\int x f(x)\,dx$.</p>
-          <p>$D(X) = E(X^2) - [E(X)]^2$.</p>
-          <p>性质：$E(aX+b) = aE(X)+b$，$D(aX+b)=a^2 D(X)$.</p>
-          <p>独立时 $E(XY) = E(X)E(Y)$，$D(X+Y) = D(X)+D(Y)$.</p>
+        <div class="fbox mt-m" data-tag="边缘分布">
+          $$f_X(x) = \int_{-\infty}^{\infty} f(x,y)\,dy$$
+          $$f_Y(y) = \int_{-\infty}^{\infty} f(x,y)\,dx$$
+        </div>
+        <div class="fbox mt-m" data-tag="条件分布">
+          $$f_{X|Y}(x|y) = \frac{f(x,y)}{f_Y(y)}$$
+          <p>给定 $Y=y$ 下 $X$ 的密度.</p>
         </div>
       </div>
       <div>
-        <div class="fbox" data-tag="常见分布的 E / D">
-          <table class="cmp-table" style="font-size:13px">
-            <tr><th>分布</th><th>E(X)</th><th>D(X)</th></tr>
+        <div class="fbox key" data-tag="独立性">
+          <p>$X, Y$ 独立 $\Leftrightarrow$</p>
+          $$F(x,y) = F_X(x)F_Y(y)$$
+          $$f(x,y) = f_X(x)f_Y(y)$$
+          <p>常见独立分布：正态 $N(\mu_1,\sigma_1^2)$ 和 $N(\mu_2,\sigma_2^2)$ 独立时，<br>$X+Y \sim N(\mu_1+\mu_2, \sigma_1^2+\sigma_2^2)$.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="二维正态">
+          <p>$(X,Y) \sim N(\mu_1,\mu_2;\sigma_1^2,\sigma_2^2;\rho)$，</p>
+          <p>边缘 $X\sim N(\mu_1,\sigma_1^2)$，$Y\sim N(\mu_2,\sigma_2^2)$.</p>
+          <p>$\rho = 0$ ⇔ 不相关 ⇔ 独立（二维正态特殊性质）.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="Z=X+Y 的分布">
+          <p>卷积公式：</p>
+          $$f_Z(z) = \int_{-\infty}^{\infty} f(x, z-x)\,dx$$
+          <p>独立时：$f_Z(z) = \int f_X(x)f_Y(z-x)\,dx$.</p>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">二维正态：不相关 ⇔ 独立</span><span class="slide-number" data-current="32" data-total="36"></span></div>
+  </section>
+
+  <!-- 33. 数字特征 -->
+  <section class="slide" data-title="数字特征">
+    <p class="kicker">20 · 数字特征</p>
+    <h2 class="h2">期望 · 方差 · 协方差。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <div class="fbox" data-tag="期望 E(X)">
+          <p>离散：$E(X) = \sum_i x_i p_i$.</p>
+          <p>连续：$E(X) = \int x f(x)\,dx$.</p>
+          <p>函数：$E[g(X)] = \int g(x) f(x)\,dx$.</p>
+          <p><b>线性</b>：$E(aX+b) = aE(X)+b$，$E(X+Y) = E(X)+E(Y)$（恒成立）.</p>
+          <p>独立时：$E(XY) = E(X)E(Y)$.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="方差 D(X) = Var(X)">
+          $$D(X) = E\{[X-E(X)]^2\} = E(X^2) - [E(X)]^2$$
+          <p>$D(aX+b) = a^2 D(X)$.</p>
+          <p>独立时：$D(X+Y) = D(X) + D(Y)$.</p>
+          <p>一般：$D(X+Y) = D(X) + D(Y) + 2\text{Cov}(X,Y)$.</p>
+        </div>
+        <div class="fbox key mt-m" data-tag="常见分布的 E / D">
+          <table class="cmp-table mt-s">
+            <tr><th>分布</th><th>E</th><th>D</th></tr>
             <tr><td>$B(n,p)$</td><td>$np$</td><td>$np(1-p)$</td></tr>
             <tr><td>$P(\lambda)$</td><td>$\lambda$</td><td>$\lambda$</td></tr>
             <tr><td>$U(a,b)$</td><td>$\frac{a+b}{2}$</td><td>$\frac{(b-a)^2}{12}$</td></tr>
@@ -628,59 +1357,167 @@
             <tr><td>$N(\mu,\sigma^2)$</td><td>$\mu$</td><td>$\sigma^2$</td></tr>
           </table>
         </div>
-        <div class="fbox key mt-m" data-tag="协方差与相关">
+      </div>
+      <div>
+        <div class="fbox key" data-tag="协方差">
           $$\text{Cov}(X,Y) = E(XY) - E(X)E(Y)$$
-          $$\rho_{XY} = \dfrac{\text{Cov}(X,Y)}{\sqrt{D(X)D(Y)}} \in [-1,1]$$
-          <p>$\rho = 0$ 称不相关（线性无关），但不一定独立；正态情况下不相关 $\Leftrightarrow$ 独立.</p>
-          <p>$D(X+Y) = D(X)+D(Y) + 2\text{Cov}(X,Y)$.</p>
+          <p>性质：</p>
+          <ul style="font-size:13px;line-height:1.85">
+            <li>$\text{Cov}(X,Y) = \text{Cov}(Y,X)$</li>
+            <li>$\text{Cov}(aX+b, cY+d) = ac\,\text{Cov}(X,Y)$</li>
+            <li>$\text{Cov}(X_1+X_2, Y) = \text{Cov}(X_1,Y) + \text{Cov}(X_2,Y)$</li>
+            <li>$\text{Cov}(X,X) = D(X)$</li>
+          </ul>
+        </div>
+        <div class="fbox key mt-m" data-tag="相关系数">
+          $$\rho_{XY} = \frac{\text{Cov}(X,Y)}{\sqrt{D(X)D(Y)}} \in [-1,1]$$
+          <p>$\rho = 0$ → 不相关（仅指线性无关）.</p>
+          <p>$|\rho| = 1$ ⇔ 存在 $a,b$ 使 $Y = aX+b$ 几乎处处成立.</p>
+        </div>
+        <div class="ex-card mt-m">
+          <div class="lbl">Tip</div>
+          <div class="q">$D(\bar X)$ 怎么求？</div>
+          <div class="s">$\bar X = \frac{1}{n}\sum X_i$，若 $X_i$ 独立同 $D(X_i) = \sigma^2$：<br>$D(\bar X) = \frac{1}{n^2}\sum D(X_i) = \frac{\sigma^2}{n}$.</div>
         </div>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">大题：联合密度 → 边缘 + 数字特征</span><span class="slide-number" data-current="17" data-total="18"></span></div>
+    <div class="deck-footer"><span class="mono">不相关 ≠ 独立（仅正态时等价）</span><span class="slide-number" data-current="33" data-total="36"></span></div>
   </section>
 
-  <!-- 18. 大数定律 + 数理统计 -->
-  <section class="slide" data-title="大数定律 + 统计">
-    <p class="kicker">16 · 概统</p>
-    <h2 class="h2">从样本到推断。</h2>
+  <!-- 34. 大数律 + 中心极限 -->
+  <section class="slide" data-title="大数律 + 中心极限">
+    <p class="kicker">21 · 极限定理</p>
+    <h2 class="h2">大数律 + 中心极限定理。</h2>
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
-        <div class="fbox" data-tag="大数定律">
-          <p>切比雪夫不等式：$P(|X - \mu| \ge \varepsilon) \le \dfrac{D(X)}{\varepsilon^2}$.</p>
-          <p>大数定律（频率稳定性）：$\dfrac{1}{n}\sum X_i \xrightarrow{P} E(X)$.</p>
+        <div class="fbox" data-tag="切比雪夫不等式">
+          $$P(|X-\mu| \ge \varepsilon) \le \frac{D(X)}{\varepsilon^2}$$
+          <p>不要求知道分布，只需要 E 和 D。用于估计概率上界.</p>
         </div>
-        <div class="fbox key mt-m" data-tag="中心极限定理">
-          <p>独立同分布、E、D 存在，则当 $n$ 较大：</p>
-          $$\dfrac{\sum X_i - n\mu}{\sqrt{n}\,\sigma}\;\xrightarrow{d}\; N(0,1)$$
-          <p>意义：足够多次独立相加，再标准化即近似正态。"为什么世界是正态的"的来源.</p>
-        </div>
-        <div class="fbox mt-m" data-tag="样本统计量">
-          <p>样本均值 $\bar X = \tfrac{1}{n}\sum X_i$，样本方差 $S^2 = \tfrac{1}{n-1}\sum(X_i - \bar X)^2$（除 $n-1$）.</p>
-          <p>$E(\bar X) = \mu$，$D(\bar X) = \sigma^2/n$；$E(S^2) = \sigma^2$.</p>
+        <div class="fbox mt-m" data-tag="3 种大数律">
+          <p><b>切比雪夫大数律</b>：$X_i$ 两两不相关、方差有共同上界 → $\frac{1}{n}\sum X_i \xrightarrow{P} \frac{1}{n}\sum E(X_i)$.</p>
+          <p><b>伯努利大数律</b>：n 次独立试验，事件 A 发生频率 $\xrightarrow{P}$ 概率.</p>
+          <p><b>辛钦大数律</b>：独立同分布、E 存在 → $\frac{1}{n}\sum X_i \xrightarrow{P} \mu$.</p>
+          <p>$\xrightarrow{P}$ 称<b>依概率收敛</b>.</p>
         </div>
       </div>
       <div>
-        <div class="fbox key" data-tag="三大抽样分布">
-          <p>$\chi^2(n) = \sum_{i=1}^n Z_i^2$，$Z_i\sim N(0,1)$ 独立.</p>
-          <p>$t(n) = \dfrac{Z}{\sqrt{\chi^2(n)/n}}$，关于 0 对称.</p>
-          <p>$F(n_1,n_2) = \dfrac{\chi^2(n_1)/n_1}{\chi^2(n_2)/n_2}$.</p>
+        <div class="fbox key" data-tag="中心极限定理">
+          <p>$X_1, X_2, \ldots$ 独立同分布，$E(X_i) = \mu$，$D(X_i) = \sigma^2$，则：</p>
+          $$\frac{\sum_{i=1}^n X_i - n\mu}{\sqrt n \sigma} \xrightarrow{d} N(0,1)$$
+          <p>等价：当 $n$ 较大时，</p>
+          $$\sum_{i=1}^n X_i \approx N(n\mu, n\sigma^2)$$
+          $$\bar X \approx N(\mu, \sigma^2/n)$$
         </div>
-        <div class="fbox mt-m" data-tag="参数估计">
-          <p><b>矩估计</b>：用样本矩代替总体矩，列方程解 $\hat\theta$.</p>
-          <p><b>极大似然估计</b>：取似然 $L(\theta) = \prod f(x_i;\theta)$，对 $\ln L$ 求导，令 0 解出 $\hat\theta$.</p>
-          <p>区间估计 $\mu$（$\sigma^2$ 未知）：$\bar X \pm t_{\alpha/2}(n-1)\cdot S/\sqrt n$.</p>
+        <div class="fbox mt-m" data-tag="棣莫弗 - 拉普拉斯">
+          <p>二项 $B(n,p)$ 的中心极限：当 $n$ 大、$np \ge 5$、$n(1-p) \ge 5$：</p>
+          $$\frac{X - np}{\sqrt{np(1-p)}} \approx N(0,1)$$
+          <p>可用正态近似计算二项概率.</p>
         </div>
-        <div class="fbox mt-m" data-tag="假设检验">
-          <p>$H_0$：原假设；$H_1$：备择。两类错误：</p>
-          <ul style="font-size:14px;line-height:1.85">
+        <div class="ex-card mt-m">
+          <div class="lbl">Example</div>
+          <div class="q">$n = 100$，每次抽 $X_i \sim U(0,1)$，求 $P(\sum X_i > 55)$.</div>
+          <div class="s">$\mu = 0.5, \sigma^2 = 1/12$.<br>$\sum X_i \approx N(50, 100/12)$, $\sigma\approx 2.89$.<br>$P(>55) = P(Z > 5/2.89) = P(Z > 1.73) \approx 0.042$.</div>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">CLT 是统计的"魔法基础"</span><span class="slide-number" data-current="34" data-total="36"></span></div>
+  </section>
+
+  <!-- 35. 抽样分布 + 参数估计 + 假设检验 -->
+  <section class="slide" data-title="数理统计">
+    <p class="kicker">22 · 统计</p>
+    <h2 class="h2">三大抽样分布 + 估计 + 检验。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <div class="fbox" data-tag="样本统计量">
+          $$\bar X = \frac{1}{n}\sum X_i \quad S^2 = \frac{1}{n-1}\sum(X_i-\bar X)^2$$
+          <p>$E(\bar X) = \mu$，$D(\bar X) = \sigma^2/n$.</p>
+          <p>$E(S^2) = \sigma^2$（这就是除以 $n-1$ 的原因）.</p>
+        </div>
+        <div class="fbox key mt-m" data-tag="三大分布">
+          <p><b>卡方</b> $\chi^2(n) = \sum_{i=1}^n Z_i^2$，$Z_i\sim N(0,1)$ 独立。</p>
+          <p><b>t 分布</b> $t(n) = \frac{Z}{\sqrt{\chi^2(n)/n}}$，关于 0 对称。</p>
+          <p><b>F 分布</b> $F(n_1,n_2) = \frac{\chi^2(n_1)/n_1}{\chi^2(n_2)/n_2}$。</p>
+        </div>
+        <div class="fbox mt-m" data-tag="正态样本几个结论">
+          <p>$\bar X \sim N(\mu, \sigma^2/n)$.</p>
+          <p>$\frac{(n-1)S^2}{\sigma^2} \sim \chi^2(n-1)$.</p>
+          <p>$\bar X$ 与 $S^2$ 相互独立.</p>
+          <p>$\frac{\bar X - \mu}{S/\sqrt n} \sim t(n-1)$.</p>
+        </div>
+      </div>
+      <div>
+        <div class="fbox" data-tag="参数估计">
+          <p><b>矩估计</b>：用样本矩代替总体矩：$E(X) = \bar X$，$D(X) = S^2$. 列方程解 $\hat\theta$.</p>
+          <p><b>极大似然估计</b>：</p>
+          $$L(\theta) = \prod_{i=1}^n f(x_i;\theta)$$
+          <p>取 $\ln L$ 求导，令 = 0，解 $\hat\theta$.</p>
+        </div>
+        <div class="fbox mt-m" data-tag="区间估计">
+          <p>$\mu$ 的置信区间（$\sigma^2$ 未知）：</p>
+          $$\bar X \pm t_{\alpha/2}(n-1)\cdot \frac{S}{\sqrt n}$$
+          <p>$\sigma^2$ 的置信区间：</p>
+          $$\left(\frac{(n-1)S^2}{\chi^2_{\alpha/2}(n-1)}, \frac{(n-1)S^2}{\chi^2_{1-\alpha/2}(n-1)}\right)$$
+        </div>
+        <div class="fbox key mt-m" data-tag="假设检验">
+          <p>$H_0$：原假设；$H_1$：备择.</p>
+          <p>两类错误：</p>
+          <ul style="font-size:13px;line-height:1.85">
             <li>第一类（弃真）：拒绝真的 $H_0$，概率 $\alpha$</li>
             <li>第二类（取伪）：接受假的 $H_0$，概率 $\beta$</li>
           </ul>
-          <p>常用：$Z$ 检验、$t$ 检验、$\chi^2$ 拟合度检验.</p>
+          <p>常用：$Z$ 检验（$\sigma$ 已知）、$t$ 检验（$\sigma$ 未知）、$\chi^2$ 检验（方差或拟合优度）.</p>
         </div>
       </div>
     </div>
-    <div class="deck-footer"><span class="mono">大题：参数估计 + 假设检验</span><span class="slide-number" data-current="18" data-total="18"></span></div>
+    <div class="deck-footer"><span class="mono">$S^2$ 除以 $n-1$ 是无偏估计</span><span class="slide-number" data-current="35" data-total="36"></span></div>
+  </section>
+
+  <!-- 36. 知识地图 -->
+  <section class="slide" data-title="知识地图">
+    <p class="kicker">// summary</p>
+    <h2 class="h2">三大块串成一张图。</h2>
+    <div class="grid g3 mt-l">
+      <div class="card">
+        <h4><span class="sub-badge sb-calc">高数</span> 4 大模块</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>① 极限连续 / 一元微积分</li>
+          <li>② 多元微积分</li>
+          <li>③ 重积分 / 曲线曲面 / 三大公式</li>
+          <li>④ 级数 / 微分方程</li>
+        </ul>
+        <p class="dim mt-m" style="font-size:12.5px"><b>必会公式</b>：泰勒展开 6 个、等价无穷小 10 个、基本积分 8 个、中值定理 3 个.</p>
+      </div>
+      <div class="card">
+        <h4><span class="sub-badge sb-la">线代</span> 6 主题</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>① 行列式（性质 + Cramer）</li>
+          <li>② 矩阵（运算 + 秩 + 逆）</li>
+          <li>③ 向量组（相关 / 极大无关）</li>
+          <li>④ 线性方程组（解结构）</li>
+          <li>⑤ 特征值（对角化）</li>
+          <li>⑥ 二次型（正定）</li>
+        </ul>
+        <p class="dim mt-m" style="font-size:12.5px">主线：<b>方程组 → 矩阵 → 特征值</b>，几乎每道大题都涉及.</p>
+      </div>
+      <div class="card">
+        <h4><span class="sub-badge sb-prob">概统</span> 5 阶段</h4>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>① 概率 / 全概率 / Bayes</li>
+          <li>② 一维随机变量 / 常见分布</li>
+          <li>③ 多维 / 边缘 / 独立</li>
+          <li>④ 数字特征 / 协方差</li>
+          <li>⑤ 大数律 / 中心极限 / 统计</li>
+        </ul>
+        <p class="dim mt-m" style="font-size:12.5px">5 个常见分布的 E/D 务必背熟.</p>
+      </div>
+    </div>
+    <div class="card mt-l">
+      <h4>📚 最后的备考建议</h4>
+      <p class="dim mt-s" style="font-size:13.5px">真题反推考点：把 5 年真题分专题做完，标注每题的"对应教材章节 + 知识点"，然后回到本站对应那张卡片巩固。<br>所有定理、公式、技巧的"为什么"都要弄清楚 — 否则换个外壳就不会。</p>
+    </div>
+    <div class="deck-footer"><span class="mono">36 张卡到此结束，祝高分！</span><span class="slide-number" data-current="36" data-total="36"></span></div>
   </section>
 
 </div>
