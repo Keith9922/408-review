@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>考研 408 · 数学一 · 复习中心</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+  :root{
+    --bg:#0b0d12; --bg-soft:#10131b; --surface:#161a25; --surface-2:#1d2230;
+    --border:rgba(255,255,255,.08); --border-strong:rgba(255,255,255,.16);
+    --text-1:#f4f5f8; --text-2:#a8adbe; --text-3:#6f7587;
+    --accent:#7aa2f7; --accent-2:#bb9af7; --accent-3:#f7768e;
+    --good:#9ece6a; --warn:#e0af68; --bad:#f7768e;
+    --grad:linear-gradient(135deg,#7aa2f7,#bb9af7 55%,#f7768e);
+    --grad-soft:linear-gradient(135deg,#1a1d2c,#231a2e 55%,#2a1e26);
+    --shadow:0 12px 40px rgba(0,0,0,.5), 0 2px 8px rgba(0,0,0,.3);
+    --shadow-lg:0 24px 72px rgba(0,0,0,.6), 0 8px 20px rgba(0,0,0,.4);
+    --radius:18px; --radius-sm:12px; --radius-lg:26px;
+    --font-sans:'Inter','Noto Sans SC',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
+    --font-serif:'Playfair Display','Noto Serif SC',Georgia,serif;
+    --font-mono:'JetBrains Mono','IBM Plex Mono',SFMono-Regular,Menlo,monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text-1);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;line-height:1.6}
+  body{
+    background:
+      radial-gradient(1200px 600px at 80% -10%,rgba(122,162,247,.15),transparent),
+      radial-gradient(900px 500px at -10% 30%,rgba(187,154,247,.12),transparent),
+      radial-gradient(800px 500px at 50% 110%,rgba(247,118,142,.10),transparent),
+      var(--bg);
+    min-height:100vh;
+  }
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 36px}
+
+  /* ===== HERO ===== */
+  .hero{padding:96px 0 60px;position:relative}
+  .hero .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:24px;display:flex;gap:12px;align-items:center}
+  .hero .kicker::before{content:"";width:36px;height:2px;background:var(--accent);display:block}
+  .hero h1{font-family:var(--font-serif);font-size:96px;line-height:.98;font-weight:800;letter-spacing:-.04em;margin:0 0 28px;color:var(--text-1)}
+  .hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+  .hero .lede{font-size:22px;line-height:1.55;color:var(--text-2);max-width:64ch;font-weight:300}
+  .hero .meta{display:flex;gap:32px;margin-top:36px;flex-wrap:wrap}
+  .hero .meta b{font-family:var(--font-serif);font-size:40px;font-weight:700;color:var(--text-1);display:block;line-height:1}
+  .hero .meta span{font-size:13px;color:var(--text-3);letter-spacing:.06em;text-transform:uppercase;margin-top:6px;display:block}
+
+  /* ===== SECTION TITLE ===== */
+  .sec-title{display:flex;align-items:baseline;gap:16px;margin:64px 0 28px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+  .sec-title h2{font-family:var(--font-serif);font-size:38px;font-weight:700;margin:0;letter-spacing:-.02em}
+  .sec-title .badge{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-3);padding:5px 12px;border:1px solid var(--border);border-radius:999px}
+  .sec-title .right{margin-left:auto;color:var(--text-3);font-size:13px}
+
+  /* ===== SUBJECT CARDS ===== */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  @media (max-width:1080px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:720px){.grid{grid-template-columns:1fr}}
+
+  .card{
+    position:relative;display:flex;flex-direction:column;
+    padding:30px 28px 28px;border-radius:var(--radius);
+    background:linear-gradient(180deg,var(--surface),var(--bg-soft));
+    border:1px solid var(--border);box-shadow:var(--shadow);
+    transition:transform .35s cubic-bezier(.4,0,.2,1), box-shadow .35s, border-color .35s;
+    overflow:hidden;text-decoration:none;color:inherit;
+    min-height:380px;
+  }
+  .card::before{content:"";position:absolute;inset:0;background:var(--accent-fade);opacity:.0;transition:opacity .35s;pointer-events:none}
+  .card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:var(--shadow-lg);text-decoration:none}
+  .card:hover::before{opacity:.15}
+
+  .card .num{font-family:var(--font-mono);font-size:13px;color:var(--text-3);letter-spacing:.1em}
+  .card .icon{
+    width:64px;height:64px;border-radius:16px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--icon-bg);margin:18px 0 22px;
+    font-size:34px;line-height:1;
+  }
+  .card h3{font-family:var(--font-serif);font-size:32px;font-weight:700;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
+  .card .sub{font-size:14px;color:var(--text-3);letter-spacing:.02em;margin-bottom:14px}
+  .card .desc{font-size:15px;line-height:1.6;color:var(--text-2);margin:0 0 20px;flex:1}
+  .card ul{list-style:none;padding:0;margin:0 0 20px;font-size:13px;color:var(--text-2);display:flex;flex-wrap:wrap;gap:6px}
+  .card ul li{padding:4px 10px;border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,.02)}
+  .card .enter{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--accent);font-family:var(--font-mono);letter-spacing:.05em}
+  .card .enter::after{content:"→";transition:transform .3s}
+  .card:hover .enter::after{transform:translateX(6px)}
+
+  /* per-card accents */
+  .card.ds   { --accent:#7aa2f7; --icon-bg:linear-gradient(135deg,#1e2a4a,#2a3a64); --accent-fade:radial-gradient(400px 200px at 100% 0%,rgba(122,162,247,.4),transparent) }
+  .card.os   { --accent:#9ece6a; --icon-bg:linear-gradient(135deg,#1e3a25,#2a5236); --accent-fade:radial-gradient(400px 200px at 100% 0%,rgba(158,206,106,.4),transparent) }
+  .card.coa  { --accent:#e0af68; --icon-bg:linear-gradient(135deg,#3a2a14,#5a3f1f); --accent-fade:radial-gradient(400px 200px at 100% 0%,rgba(224,175,104,.4),transparent) }
+  .card.net  { --accent:#bb9af7; --icon-bg:linear-gradient(135deg,#2a1e3e,#3e2c5a); --accent-fade:radial-gradient(400px 200px at 100% 0%,rgba(187,154,247,.4),transparent) }
+  .card.math { --accent:#f7768e; --icon-bg:linear-gradient(135deg,#3e1e26,#5a2c39); --accent-fade:radial-gradient(400px 200px at 100% 0%,rgba(247,118,142,.4),transparent) }
+  .card.tips { --accent:#7dcfff; --icon-bg:linear-gradient(135deg,#143240,#1f4a5e); --accent-fade:radial-gradient(400px 200px at 100% 0%,rgba(125,207,255,.4),transparent) }
+
+  /* ===== ROADMAP ===== */
+  .roadmap{margin:60px 0 24px;padding:36px;border-radius:var(--radius-lg);background:linear-gradient(180deg,var(--surface-2),var(--bg-soft));border:1px solid var(--border)}
+  .roadmap h3{font-family:var(--font-serif);font-size:28px;margin:0 0 22px;font-weight:700}
+  .roadmap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  @media (max-width:980px){.roadmap-grid{grid-template-columns:repeat(2,1fr)}}
+  .stage{padding:18px;border-left:3px solid var(--accent);background:rgba(255,255,255,.02);border-radius:0 8px 8px 0}
+  .stage b{display:block;font-size:14px;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;font-family:var(--font-mono);margin-bottom:8px}
+  .stage h4{font-size:18px;margin:0 0 6px;font-weight:600}
+  .stage p{font-size:13px;color:var(--text-2);margin:0;line-height:1.55}
+
+  /* ===== FOOTER ===== */
+  footer{margin-top:80px;padding:48px 0 40px;border-top:1px solid var(--border);color:var(--text-3);font-size:13px;text-align:center}
+  footer .tagline{font-family:var(--font-serif);font-size:24px;color:var(--text-2);margin-bottom:18px;font-style:italic}
+  footer .links{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;font-family:var(--font-mono);font-size:12px;letter-spacing:.05em}
+  footer .links a{color:var(--text-3)}
+  footer .links a:hover{color:var(--accent)}
+
+  /* fade-in on load */
+  @keyframes rise { from {opacity:0;transform:translateY(20px)} to {opacity:1;transform:translateY(0)} }
+  .anim-rise{animation:rise .9s cubic-bezier(.2,.65,.3,1) both}
+  .delay-1{animation-delay:.08s} .delay-2{animation-delay:.16s} .delay-3{animation-delay:.24s}
+  .delay-4{animation-delay:.32s} .delay-5{animation-delay:.40s} .delay-6{animation-delay:.48s}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <section class="hero">
+    <p class="kicker anim-rise">考研复习中心 · 408 + 数学一</p>
+    <h1 class="anim-rise delay-1">向上生长，<br><span class="grad">为热爱所驱动</span>。</h1>
+    <p class="lede anim-rise delay-2">这是一份为计算机科学与技术专业研究生入学考试打造的图文复习站。我们用结构化的 PPT 网页把核心知识点拆解、可视化、串联，让你随时回到任何一个考点的现场。</p>
+    <div class="meta anim-rise delay-3">
+      <div><b>5</b><span>科 · Subjects</span></div>
+      <div><b>120+</b><span>核心知识点 · Topics</span></div>
+      <div><b>∞</b><span>反复阅读 · Re-read</span></div>
+      <div><b>2026</b><span>大纲 · Syllabus</span></div>
+    </div>
+  </section>
+
+  <div class="sec-title">
+    <h2>专业课 · 408</h2>
+    <span class="badge">data structure · OS · COA · Network</span>
+    <span class="right">满分 150 · 时长 180 min</span>
+  </div>
+
+  <div class="grid">
+
+    <a class="card ds" href="data-structure/index.html">
+      <span class="num">01 / DATA-STRUCTURE</span>
+      <div class="icon">🧬</div>
+      <h3>数据结构</h3>
+      <div class="sub">Data Structure · 约 45 分</div>
+      <p class="desc">从顺序表、链表、栈队列到树和图，再到查找与排序。一切算法都从这里出发。</p>
+      <ul>
+        <li>线性表</li><li>栈/队列</li><li>树/二叉树</li><li>图</li><li>查找</li><li>排序</li>
+      </ul>
+      <span class="enter">进入复习</span>
+    </a>
+
+    <a class="card os" href="operating-system/index.html">
+      <span class="num">02 / OPERATING-SYSTEM</span>
+      <div class="icon">⚙️</div>
+      <h3>操作系统</h3>
+      <div class="sub">Operating System · 约 35 分</div>
+      <p class="desc">进程与线程、调度、同步、内存、文件、设备 —— 计算机如何"自我管理"的故事。</p>
+      <ul>
+        <li>进程</li><li>同步互斥</li><li>调度</li><li>内存管理</li><li>虚拟内存</li><li>文件/IO</li>
+      </ul>
+      <span class="enter">进入复习</span>
+    </a>
+
+    <a class="card coa" href="computer-organization/index.html">
+      <span class="num">03 / ORGANIZATION</span>
+      <div class="icon">🔌</div>
+      <h3>计算机组成原理</h3>
+      <div class="sub">Computer Organization · 约 45 分</div>
+      <p class="desc">从 0/1 出发，构建寄存器、Cache、CPU、流水线、总线和 IO，理解程序怎么真正"跑起来"。</p>
+      <ul>
+        <li>数据表示</li><li>存储层次</li><li>Cache</li><li>指令系统</li><li>CPU/流水线</li><li>总线/IO</li>
+      </ul>
+      <span class="enter">进入复习</span>
+    </a>
+
+    <a class="card net" href="computer-network/index.html">
+      <span class="num">04 / NETWORK</span>
+      <div class="icon">🌐</div>
+      <h3>计算机网络</h3>
+      <div class="sub">Computer Network · 约 25 分</div>
+      <p class="desc">五层模型一层层打开 —— 物理层的电流，链路层的帧，IP 的路由，TCP 的握手，HTTP 的请求。</p>
+      <ul>
+        <li>体系结构</li><li>物理/链路</li><li>IP 路由</li><li>TCP/UDP</li><li>HTTP/DNS</li><li>子网划分</li>
+      </ul>
+      <span class="enter">进入复习</span>
+    </a>
+
+    <a class="card math" href="math/index.html">
+      <span class="num">05 / MATHEMATICS</span>
+      <div class="icon">∫</div>
+      <h3>数学一</h3>
+      <div class="sub">Mathematics I · 满分 150</div>
+      <p class="desc">高数（56%）+ 线代（22%）+ 概率统计（22%）。三大基石，是工科考研里最硬的硬骨头。</p>
+      <ul>
+        <li>极限/导数</li><li>积分</li><li>级数/微分方程</li><li>行列式/矩阵</li><li>特征值</li><li>概率/统计</li>
+      </ul>
+      <span class="enter">进入复习</span>
+    </a>
+
+    <a class="card tips" href="#study-tips">
+      <span class="num">06 / STUDY-PLAN</span>
+      <div class="icon">📚</div>
+      <h3>学习建议</h3>
+      <div class="sub">How to use · 复习节奏</div>
+      <p class="desc">一站式建议：怎么排进度、怎么做笔记、怎么真题反推考点、用这个站点的最优姿势。</p>
+      <ul>
+        <li>基础</li><li>强化</li><li>真题</li><li>冲刺</li><li>记忆曲线</li><li>错题复盘</li>
+      </ul>
+      <span class="enter">向下阅读</span>
+    </a>
+
+  </div>
+
+  <div class="sec-title" id="study-tips">
+    <h2>三阶段复习路线</h2>
+    <span class="badge">basics → intensive → mock</span>
+  </div>
+
+  <div class="roadmap">
+    <div class="roadmap-grid">
+      <div class="stage" style="--accent:#7aa2f7">
+        <b>Mar – Jun</b>
+        <h4>基础阶段</h4>
+        <p>过教材 + 视频课，建立完整知识图谱。每个学科按这里的卡片顺序通读 1 遍。</p>
+      </div>
+      <div class="stage" style="--accent:#9ece6a">
+        <b>Jul – Sep</b>
+        <h4>强化阶段</h4>
+        <p>专题刷题，把公式推导、算法手写一遍。本站每一页都可以作为"自测卡片"对照。</p>
+      </div>
+      <div class="stage" style="--accent:#e0af68">
+        <b>Oct – Nov</b>
+        <h4>真题阶段</h4>
+        <p>近 10 年 408 + 数一真题严格计时，错题回到对应学科的对应页二次复盘。</p>
+      </div>
+      <div class="stage" style="--accent:#f7768e">
+        <b>Dec</b>
+        <h4>冲刺阶段</h4>
+        <p>抓高频考点、易错点、模拟卷。本站作为最后通关前的"5 分钟极速回顾"工具。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="tagline">"The best time to plant a tree was 20 years ago. The second best time is now."</div>
+    <div class="links">
+      <a href="data-structure/index.html">DS</a>
+      <a href="operating-system/index.html">OS</a>
+      <a href="computer-organization/index.html">COA</a>
+      <a href="computer-network/index.html">NET</a>
+      <a href="math/index.html">MATH</a>
+    </div>
+    <p style="margin-top:24px;color:var(--text-3)">基于公开教材与社区笔记整理 · 仅供个人学习使用 · Updated 2026</p>
+  </footer>
+
+</div>
+
+</body>
+</html>

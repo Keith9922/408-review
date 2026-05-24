@@ -1,0 +1,42 @@
+/* COA deck — local overrides on top of blueprint */
+.deck-back{position:fixed;top:24px;left:40px;font-family:var(--font-mono);font-size:12px;color:var(--text-3);text-decoration:none;letter-spacing:.06em;z-index:30}
+.deck-back:hover{color:var(--accent)}
+
+.viz{font-family:var(--font-mono);font-size:13px;line-height:1.7;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:18px;color:var(--text-1);white-space:pre;overflow:auto}
+.code-block{font-family:var(--font-mono);font-size:14px;line-height:1.65;background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:12px;padding:18px 22px;color:var(--text-1);overflow:auto;max-height:420px}
+.code-block .k{color:var(--accent)}
+.code-block .s{color:var(--good)}
+.code-block .c{color:var(--text-3);font-style:italic}
+
+table.cmp-table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+table.cmp-table th, table.cmp-table td{padding:10px 14px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+table.cmp-table th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);font-weight:600;background:var(--surface-2)}
+table.cmp-table tr:hover td{background:rgba(255,255,255,.04)}
+table.cmp-table td.mono{font-family:var(--font-mono);color:var(--accent)}
+
+.bits{display:inline-flex;font-family:var(--font-mono);font-size:14px;letter-spacing:.04em;border:1px solid var(--border-strong);border-radius:6px;overflow:hidden;background:var(--surface-2)}
+.bits span{padding:6px 10px;border-right:1px solid var(--border)}
+.bits span:last-child{border-right:0}
+.bits .s{background:rgba(255,80,80,.18);color:#f9a8a8}
+.bits .e{background:rgba(80,180,255,.18);color:#9bd1ff}
+.bits .m{background:rgba(180,80,255,.18);color:#d1a8ff}
+.bits .b{background:rgba(120,220,150,.18);color:#a8e0b8}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;padding:12px 14px 12px 50px;background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:8px;position:relative;font-size:14.5px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:700;font-size:13px}
+
+.h1.huge{font-size:96px;line-height:.98}
+.label-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+
+/* pipeline diagram */
+.pipe{display:grid;grid-template-columns:60px repeat(8,1fr);gap:4px;font-family:var(--font-mono);font-size:12px}
+.pipe .lbl{padding:6px;color:var(--text-3);align-self:center}
+.pipe .c{padding:8px 4px;text-align:center;border-radius:5px;font-weight:600}
+.pipe .if{background:rgba(80,150,255,.25);color:#9bcaff}
+.pipe .id{background:rgba(120,220,150,.25);color:#a8e0b8}
+.pipe .ex{background:rgba(255,180,80,.25);color:#ffd49a}
+.pipe .me{background:rgba(190,120,250,.25);color:#d1a8ff}
+.pipe .wb{background:rgba(250,120,160,.25);color:#f7a8c0}
+.pipe .stall{background:rgba(255,80,80,.20);color:#f9a8a8}
+.pipe .empty{background:transparent}

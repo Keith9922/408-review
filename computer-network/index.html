@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>计算机网络 · 408 复习</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/themes/aurora.css">
+<link rel="stylesheet" href="../assets/animations/animations.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-themes="aurora,tokyo-night,catppuccin-mocha,corporate-clean">
+<a class="deck-back" href="../index.html">← 返回首页</a>
+<div class="deck">
+
+  <!-- 1. Cover -->
+  <section class="slide" data-title="Cover">
+    <p class="kicker">408 · COMPUTER NETWORK · 谢希仁</p>
+    <h1 class="h1 huge anim-fade-up" data-anim="fade-up">计算机网络</h1>
+    <h2 class="h2" style="font-weight:400;color:var(--text-2);margin-top:-8px"><span class="gradient-text">五层之上</span>，每一行字、每一张图，都在跑长跑。</h2>
+    <p class="lede mt-l">点击一次链接，背后发生了什么？DNS 怎么解析？TCP 怎么握手？路由器怎么选路？这一章把这条路一段一段铺开。</p>
+    <div class="label-strip">
+      <span class="pill">~25 分</span>
+      <span class="pill">大题：CRC / 子网 / TCP</span>
+      <span class="pill">小题：协议层次</span>
+    </div>
+    <div class="deck-footer"><span class="mono">#计网 #408</span><span class="slide-number" data-current="1" data-total="14"></span></div>
+  </section>
+
+  <!-- 2. TOC -->
+  <section class="slide" data-title="目录">
+    <p class="kicker">// agenda</p>
+    <h2 class="h2">13 节课走完一次网络之旅</h2>
+    <div class="grid g2 mt-l" style="gap:32px">
+      <ol class="steps" style="counter-reset:s 0">
+        <li>OSI 与 TCP/IP 模型</li>
+        <li>物理层 · 编码与复用</li>
+        <li>数据链路层 · 成帧 / 检错 / 流控</li>
+        <li>局域网 · 以太网 / MAC</li>
+        <li>网络层 · IP 数据报</li>
+        <li>子网划分 · CIDR / NAT</li>
+      </ol>
+      <ol class="steps" style="counter-reset:s 6">
+        <li>路由协议 · RIP / OSPF / BGP</li>
+        <li>ICMP / ARP / DHCP</li>
+        <li>传输层 · UDP / TCP 首部</li>
+        <li>TCP 握手 / 挥手</li>
+        <li>TCP 流量 / 拥塞控制</li>
+        <li>应用层 · DNS / HTTP / Email / FTP</li>
+        <li>整体回看</li>
+      </ol>
+    </div>
+    <div class="deck-footer"><span class="mono">// →/Space 翻页</span><span class="slide-number" data-current="2" data-total="14"></span></div>
+  </section>
+
+  <!-- 3. 模型 -->
+  <section class="slide" data-title="网络模型">
+    <p class="kicker">01 · 体系结构</p>
+    <h2 class="h2">OSI 七层 vs TCP/IP 四层 vs 五层（教学常用）</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <div class="layers">
+          <div class="layer app"><div><span class="ln">应用层</span> · 数据 Data</div><span class="pdu">HTTP / DNS / SMTP</span></div>
+          <div class="layer tra"><div><span class="ln">传输层</span> · 报文段 Segment</div><span class="pdu">TCP / UDP</span></div>
+          <div class="layer net"><div><span class="ln">网络层</span> · 数据报 Packet</div><span class="pdu">IP / ICMP / 路由</span></div>
+          <div class="layer link"><div><span class="ln">数据链路层</span> · 帧 Frame</div><span class="pdu">以太网 / PPP</span></div>
+          <div class="layer phy"><div><span class="ln">物理层</span> · 比特 Bit</div><span class="pdu">电缆 / 光纤 / 无线</span></div>
+        </div>
+        <p class="dim mt-m" style="font-size:13.5px">每层为上一层提供服务；通信是同层对话，但数据沿栈封装/拆封。</p>
+      </div>
+      <div>
+        <h4>同层对应设备</h4>
+        <table class="cmp-table mt-s">
+          <tr><th>层</th><th>设备</th><th>转发依据</th></tr>
+          <tr><td>物理</td><td>中继器、集线器</td><td>仅放大信号</td></tr>
+          <tr><td>链路</td><td>网桥、交换机</td><td>MAC 地址</td></tr>
+          <tr><td>网络</td><td>路由器</td><td>IP 地址</td></tr>
+          <tr><td>传输+</td><td>网关</td><td>协议转换</td></tr>
+        </table>
+        <h4 class="mt-l">两种服务</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li><b>面向连接</b>（如 TCP）：先建立连接、传输、释放，可靠</li>
+          <li><b>无连接</b>（如 UDP / IP）：直接发，速度快</li>
+          <li>可靠性靠确认 + 重传，不靠"连接"本身</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">小题高频：哪一层做什么</span><span class="slide-number" data-current="3" data-total="14"></span></div>
+  </section>
+
+  <!-- 4. 物理层 -->
+  <section class="slide" data-title="物理层">
+    <p class="kicker">02 · 物理层</p>
+    <h2 class="h2">把比特送上线路。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>关键公式</h4>
+        <ul class="dim mt-s" style="font-size:14px;line-height:1.95">
+          <li>奈奎斯特：<b>C = 2W·log₂V</b> (无噪)</li>
+          <li>香农：<b>C = W·log₂(1+S/N)</b> (有噪)</li>
+          <li>S/N(dB) = 10·log₁₀(S/N)</li>
+          <li>码元速率 = 信号变化次数 (Baud)</li>
+          <li>比特率 = 码元 × log₂V</li>
+        </ul>
+        <h4 class="mt-l">编码方式</h4>
+        <div class="viz mt-s" style="font-size:12px">
+不归零 NRZ：    高=1, 低=0
+归零 RZ：        每位前半信号，后半零电平
+曼彻斯特：      高→低=0, 低→高=1 (以太网经典)
+差分曼彻斯特：每位起点是否跳变决定 0/1</div>
+      </div>
+      <div>
+        <h4>多路复用 Multiplexing</h4>
+        <table class="cmp-table mt-s">
+          <tr><th>类型</th><th>原理</th></tr>
+          <tr><td>FDM 频分</td><td>不同频段（广播电台）</td></tr>
+          <tr><td>TDM 时分</td><td>不同时隙轮流（同步 / 统计）</td></tr>
+          <tr><td>WDM 波分</td><td>光纤中不同波长</td></tr>
+          <tr><td>CDM 码分</td><td>不同正交码，可同时同频</td></tr>
+        </table>
+        <h4 class="mt-l">传输介质</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li>双绞线（UTP）：5e / 6 类</li>
+          <li>同轴电缆：CATV、早期以太</li>
+          <li>光纤：单模（长距）/ 多模（短距）</li>
+          <li>无线：微波、卫星、Wi-Fi</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">奈奎斯特/香农是高频公式题</span><span class="slide-number" data-current="4" data-total="14"></span></div>
+  </section>
+
+  <!-- 5. 数据链路层 -->
+  <section class="slide" data-title="数据链路层">
+    <p class="kicker">03 · 链路层</p>
+    <h2 class="h2">成帧 · 差错检测 · 流量控制</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>成帧方式</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li>字符计数法：首字段记长度（错传一字全乱）</li>
+          <li>字符填充：用 ESC 转义 FLAG（PPP 用）</li>
+          <li>零比特填充：连续 5 个 1 后插 0（HDLC）</li>
+          <li>违规编码：链路层用物理冲突识别帧边</li>
+        </ul>
+        <h4 class="mt-l">CRC 循环冗余</h4>
+        <pre class="code-block" style="font-size:12.5px">
+M(x) ·  2^r   除以  G(x)
+    = Q(x) · G(x) + R(x)
+
+发送：(M(x)·2^r) XOR R(x)
+接收方用 G(x) 去除帧；
+余数为 0 即无错
+
+例：M=101001, G=1101 (r=3)
+    被除：101001000
+    余数：001
+    帧 = 101001 001</pre>
+        <p class="dim mt-s" style="font-size:13px">CRC 只能"检错"，不能纠错（除非用更长的多项式）。</p>
+      </div>
+      <div>
+        <h4>流量控制 + ARQ</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li><b>停-等</b>：发一帧等一应答 → 信道利用率低</li>
+          <li><b>GBN 后退 N</b>：发送窗口 W=2^n−1；丢失某帧后所有后帧重传</li>
+          <li><b>SR 选择重传</b>：发/收窗口均 W=2^(n−1)，仅重传丢失帧</li>
+        </ul>
+        <h4 class="mt-l">利用率</h4>
+        <p class="mono mt-s" style="background:var(--surface-2);padding:12px;border-radius:8px;font-size:13px">
+          U = W·T<sub>d</sub> / (T<sub>d</sub> + RTT)<br>
+          <span class="dim">// 窗口越大，越能填满"飞行中"</span>
+        </p>
+        <h4 class="mt-m">介质访问控制</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li>静态：FDM / TDM</li>
+          <li>动态-随机：ALOHA / CSMA / CSMA/CD / CSMA/CA</li>
+          <li>动态-轮询：令牌环、令牌总线</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">大题：手算 CRC 余数</span><span class="slide-number" data-current="5" data-total="14"></span></div>
+  </section>
+
+  <!-- 6. 局域网 / 以太网 -->
+  <section class="slide" data-title="以太网">
+    <p class="kicker">04 · LAN</p>
+    <h2 class="h2">以太网 = CSMA/CD + 曼彻斯特编码 + 6 字节 MAC</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>以太网帧格式（DIX V2 / 802.3）</h4>
+        <div class="packet mt-s">
+          <div><b>Preamble</b>7</div>
+          <div><b>SFD</b>1</div>
+          <div><b>DST</b>6</div>
+          <div><b>SRC</b>6</div>
+          <div><b>Type/Len</b>2</div>
+          <div><b>Data</b>46-1500</div>
+          <div><b>FCS</b>4</div>
+        </div>
+        <p class="dim mt-s" style="font-size:13px">最小帧 64 B（不含前导码）— 用来在 CSMA/CD 下"听到"冲突；最大 1518 B。</p>
+        <h4 class="mt-l">CSMA/CD 五点</h4>
+        <ol class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li>先听后发（CSMA）</li>
+          <li>边发边听（CD）</li>
+          <li>冲突后立即停止，发干扰信号 32 bit</li>
+          <li>二进制指数退避：rand(0, 2^k − 1) × 51.2μs，k≤10</li>
+          <li>16 次都冲突则报错</li>
+        </ol>
+      </div>
+      <div>
+        <h4>交换机 vs 集线器</h4>
+        <table class="cmp-table mt-s">
+          <tr><th></th><th>集线器</th><th>交换机</th></tr>
+          <tr><td>层次</td><td>物理</td><td>链路</td></tr>
+          <tr><td>转发</td><td>广播</td><td>按 MAC 表</td></tr>
+          <tr><td>冲突域</td><td>所有端口一个</td><td>每端口独立</td></tr>
+          <tr><td>带宽</td><td>共享</td><td>独享</td></tr>
+        </table>
+        <h4 class="mt-l">VLAN</h4>
+        <p class="dim mt-s" style="font-size:13.5px">在一台物理交换机上划分多个逻辑广播域，跨 VLAN 必须经过三层设备。802.1Q 帧加 4 字节 VLAN Tag。</p>
+        <h4 class="mt-m">无线 802.11 / CSMA/CA</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li>无线不能边发边听 → 避免冲突，需 ACK</li>
+          <li>RTS / CTS 解决"隐藏终端"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">为啥最小 64B？冲突检测窗口</span><span class="slide-number" data-current="6" data-total="14"></span></div>
+  </section>
+
+  <!-- 7. 网络层 IP -->
+  <section class="slide" data-title="网络层 IP">
+    <p class="kicker">05 · 网络层</p>
+    <h2 class="h2">IP 报文跨越路由器，奔向另一片网。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>IPv4 首部（20 ~ 60 字节）</h4>
+        <div class="packet mt-s" style="flex-direction:column">
+          <div style="display:flex"><div><b>Ver</b>4b</div><div><b>IHL</b>4b</div><div><b>TOS</b>8b</div><div><b>Total Length</b>16b</div></div>
+          <div style="display:flex"><div><b>ID</b>16b</div><div><b>Flag</b>3b</div><div><b>Frag Offset</b>13b</div></div>
+          <div style="display:flex"><div><b>TTL</b>8b</div><div><b>Proto</b>8b</div><div><b>Header Checksum</b>16b</div></div>
+          <div style="display:flex"><div style="flex:2"><b>Source IP</b> 32b</div></div>
+          <div style="display:flex"><div style="flex:2"><b>Destination IP</b> 32b</div></div>
+          <div style="display:flex"><div><b>Options + Padding</b></div></div>
+        </div>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>TTL：每跳 −1，到 0 即丢弃，防环</li>
+          <li>Protocol：TCP=6, UDP=17, ICMP=1</li>
+          <li>Fragmentation：MTU 不够时分片重组（接收方做）</li>
+        </ul>
+      </div>
+      <div>
+        <h4>IP 地址分类（旧）</h4>
+        <table class="cmp-table mt-s">
+          <tr><th>类</th><th>首位</th><th>网络号</th><th>范围</th></tr>
+          <tr><td>A</td><td>0</td><td>8</td><td>0–127</td></tr>
+          <tr><td>B</td><td>10</td><td>16</td><td>128–191</td></tr>
+          <tr><td>C</td><td>110</td><td>24</td><td>192–223</td></tr>
+          <tr><td>D</td><td>1110</td><td>multicast</td><td>224–239</td></tr>
+        </table>
+        <h4 class="mt-l">特殊地址</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li>0.0.0.0：本网未知主机</li>
+          <li>255.255.255.255：本网广播</li>
+          <li>127.x.x.x：本机环回</li>
+          <li>10/8、172.16/12、192.168/16：私网</li>
+          <li>169.254/16：APIPA 链路本地</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">注意：MTU 分片偏移以 8 字节为单位</span><span class="slide-number" data-current="7" data-total="14"></span></div>
+  </section>
+
+  <!-- 8. 子网划分 -->
+  <section class="slide" data-title="子网划分">
+    <p class="kicker">06 · 子网 / CIDR</p>
+    <h2 class="h2">从分类网到 CIDR，地址越来越精打细算。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>子网掩码</h4>
+        <pre class="code-block" style="font-size:12.5px">
+192.168.1.0  / 24
+掩码: 11111111.11111111.11111111.00000000
+     = 255.255.255.0
+
+要划分 4 个子网 → 借 2 位 (2² = 4)
+新掩码 /26 = 255.255.255.192
+
+子网 0: 192.168.1.0   ~ 1.63
+子网 1: 192.168.1.64  ~ 1.127
+子网 2: 192.168.1.128 ~ 1.191
+子网 3: 192.168.1.192 ~ 1.255
+每个子网可用主机 = 2^6 − 2 = 62</pre>
+        <h4 class="mt-m">VLSM / CIDR</h4>
+        <p class="dim mt-s" style="font-size:13.5px">VLSM 允许同一网内不同子网用不同掩码长度，按需分配。<br>CIDR 用 /n 描述任意掩码长度，路由聚合（supernetting）减少路由表。</p>
+      </div>
+      <div>
+        <h4>路由表查找 · 最长前缀匹配</h4>
+        <p class="dim mt-s" style="font-size:13.5px">收到一个 IP，逐项比对路由表的 (前缀, 下一跳)，取最长匹配的前缀 → 决定出接口。</p>
+        <table class="cmp-table mt-s">
+          <tr><th>前缀</th><th>下一跳</th></tr>
+          <tr><td>0.0.0.0/0</td><td>R1 (默认)</td></tr>
+          <tr><td>192.168.0.0/16</td><td>R2</td></tr>
+          <tr><td>192.168.1.0/24</td><td>R3</td></tr>
+        </table>
+        <p class="dim mt-s" style="font-size:13px">192.168.1.5 → 命中最长 /24 → 走 R3</p>
+        <h4 class="mt-l">NAT</h4>
+        <p class="dim mt-s" style="font-size:13.5px">私网地址出口被路由器改写为公网 IP + 不同端口；端口区分内部多台机；解决 IPv4 不够用，副作用是 P2P 难穿透。</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">大题：子网划分 + 路由表填空</span><span class="slide-number" data-current="8" data-total="14"></span></div>
+  </section>
+
+  <!-- 9. 路由 + ICMP/ARP/DHCP -->
+  <section class="slide" data-title="路由 + 辅助协议">
+    <p class="kicker">07 · 路由 & 辅助</p>
+    <h2 class="h2">RIP / OSPF / BGP · ICMP / ARP / DHCP</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>三类路由协议</h4>
+        <table class="cmp-table mt-s">
+          <tr><th></th><th>RIP</th><th>OSPF</th><th>BGP</th></tr>
+          <tr><td>算法</td><td>距离向量</td><td>链路状态</td><td>路径向量</td></tr>
+          <tr><td>度量</td><td>跳数 ≤15</td><td>带宽 cost</td><td>策略</td></tr>
+          <tr><td>范围</td><td>小型内网</td><td>大型 AS 内</td><td>AS 之间</td></tr>
+          <tr><td>更新</td><td>30s 全表</td><td>有变才发</td><td>有变才发</td></tr>
+        </table>
+        <p class="dim mt-s" style="font-size:13px">距离向量易出"计数到无穷"，OSPF 用 Dijkstra 算最短路径树避免。</p>
+      </div>
+      <div>
+        <h4>ICMP</h4>
+        <p class="dim mt-s" style="font-size:13.5px">用于报告差错和查询。<b>ping</b> = 回送请求/应答；<b>traceroute</b> = 故意发 TTL=1/2/3… 收 ICMP 超时显示中间跳。</p>
+        <h4 class="mt-m">ARP</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li>解决"IP → MAC"映射</li>
+          <li>广播 ARP 请求，目标主机单播回应</li>
+          <li>ARP 缓存表自动维护</li>
+          <li>免费 ARP 用于检测 IP 冲突</li>
+        </ul>
+        <h4 class="mt-m">DHCP</h4>
+        <p class="dim mt-s" style="font-size:13.5px">动态分配 IP / 网关 / DNS：Discover → Offer → Request → Ack（DORA）。基于 UDP 67/68。</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">易考：ARP/ICMP 在哪一层？网络层</span><span class="slide-number" data-current="9" data-total="14"></span></div>
+  </section>
+
+  <!-- 10. 传输层 -->
+  <section class="slide" data-title="传输层">
+    <p class="kicker">08 · UDP / TCP</p>
+    <h2 class="h2">UDP 像明信片，TCP 像挂号信。</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>UDP 首部（8 字节）</h4>
+        <div class="packet mt-s" style="flex-direction:column">
+          <div style="display:flex"><div><b>Source Port</b>16b</div><div><b>Dest Port</b>16b</div></div>
+          <div style="display:flex"><div><b>Length</b>16b</div><div><b>Checksum</b>16b</div></div>
+        </div>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>无连接，无序，无重传</li>
+          <li>面向报文，应用层一次写多大就发多大</li>
+          <li>开销小，实时性高（DNS、视频、游戏）</li>
+        </ul>
+        <h4 class="mt-l">复用 / 分用</h4>
+        <p class="dim mt-s" style="font-size:13.5px">UDP/TCP 用端口区分应用：源/目的端口对 = 套接字。同一台主机不同进程拿不同端口。</p>
+      </div>
+      <div>
+        <h4>TCP 首部（20 字节起）</h4>
+        <div class="packet mt-s" style="flex-direction:column;font-size:11px">
+          <div style="display:flex"><div><b>Src Port</b>16b</div><div><b>Dst Port</b>16b</div></div>
+          <div style="display:flex"><div><b>Seq Number</b> 32b</div></div>
+          <div style="display:flex"><div><b>Ack Number</b> 32b</div></div>
+          <div style="display:flex"><div><b>HL</b>4b</div><div><b>Rsv</b>6b</div><div><b>Flags</b>6b<br>U A P R S F</div><div><b>Window</b>16b</div></div>
+          <div style="display:flex"><div><b>Checksum</b>16b</div><div><b>Urg Ptr</b>16b</div></div>
+          <div style="display:flex"><div><b>Options</b></div></div>
+        </div>
+        <ul class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>SYN：建立请求；ACK：确认；FIN：终止；RST：复位；PSH：紧急上交；URG：紧急数据</li>
+          <li>Seq：本报文段第一个字节在数据流中的序号</li>
+          <li>Ack：期望下一个收到的字节序号（累计）</li>
+          <li>Window：本端剩余可接收字节数</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">关键：Seq 和 Ack 都基于字节</span><span class="slide-number" data-current="10" data-total="14"></span></div>
+  </section>
+
+  <!-- 11. 握手挥手 -->
+  <section class="slide" data-title="TCP 握手挥手">
+    <p class="kicker">09 · 三次握手 + 四次挥手</p>
+    <h2 class="h2">为什么是三次？为什么是四次？</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>三次握手</h4>
+        <div class="flow mt-s">
+          <div class="lhs">Client</div><div class="arr">SYN <small>seq=x</small> →</div><div class="rhs">Server</div>
+          <div class="lhs"></div><div class="arr">← SYN+ACK <small>seq=y, ack=x+1</small></div><div class="rhs"></div>
+          <div class="lhs"></div><div class="arr">ACK <small>seq=x+1, ack=y+1</small> →</div><div class="rhs"></div>
+        </div>
+        <p class="dim mt-m" style="font-size:13.5px"><b>为什么三次？</b>避免历史延迟的 SYN 报文导致服务端建立"假连接"浪费资源；同时双方都确认自己和对方的收发能力。</p>
+      </div>
+      <div>
+        <h4>四次挥手</h4>
+        <div class="flow mt-s">
+          <div class="lhs">主动 Active</div><div class="arr">FIN <small>seq=u</small> →</div><div class="rhs">被动 Passive</div>
+          <div class="lhs"></div><div class="arr">← ACK <small>ack=u+1</small></div><div class="rhs"></div>
+          <div class="lhs"></div><div class="arr">← FIN <small>seq=v</small></div><div class="rhs"></div>
+          <div class="lhs"></div><div class="arr">ACK <small>ack=v+1</small> →</div><div class="rhs"></div>
+        </div>
+        <p class="dim mt-m" style="font-size:13px"><b>为什么四次？</b>TCP 全双工，关一个方向只能停止己方发送，对方可能还有数据要传，所以 FIN/ACK 分两组。</p>
+        <p class="dim mt-s" style="font-size:13px"><b>TIME_WAIT 2MSL</b>：等待网络中残留报文消失；保证对端能收到最后的 ACK。</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">最高频大题：标号 Seq/Ack</span><span class="slide-number" data-current="11" data-total="14"></span></div>
+  </section>
+
+  <!-- 12. 流量 + 拥塞 -->
+  <section class="slide" data-title="TCP 流控 / 拥塞">
+    <p class="kicker">10 · 流量与拥塞控制</p>
+    <h2 class="h2">滑动窗口 + AIMD</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>流量控制 · 接收方驱动</h4>
+        <p class="dim mt-s" style="font-size:13.5px">接收方在 ACK 中通告 rwnd，发送方"发送窗口 ≤ rwnd"。若 rwnd=0 则停发，发送方启动持续计时器周期探测以防死锁。</p>
+        <h4 class="mt-l">拥塞控制 · 网络驱动</h4>
+        <ol class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li><b>慢开始</b>：cwnd 从 1 开始，每 RTT 翻倍</li>
+          <li><b>拥塞避免</b>：cwnd ≥ ssthresh 后，每 RTT +1（线性）</li>
+          <li><b>快重传</b>：收到 3 个重复 ACK，立刻重传（不等超时）</li>
+          <li><b>快恢复</b>：ssthresh = cwnd/2；cwnd = ssthresh，进入拥塞避免</li>
+        </ol>
+      </div>
+      <div>
+        <h4>cwnd 曲线（直觉）</h4>
+        <div class="viz mt-s" style="font-size:12px">
+cwnd
+ │             /\\
+ │           /    \\
+ │ ssthresh-/-----/\\----- (新 ssthresh)
+ │         /      ↓
+ │        /   超时 → cwnd=1
+ │       /         (回到慢开始)
+ │ ____/
+ 0 ────────────────→ RTT
+   慢开始  拥塞避免  3 dup ACK 快恢复</div>
+        <h4 class="mt-l">发送窗口的真实大小</h4>
+        <p class="mono mt-s" style="background:var(--surface-2);padding:12px;border-radius:8px;font-size:14px">swnd = min(cwnd, rwnd)</p>
+        <p class="dim mt-s" style="font-size:13px">最终发送速率被"接收能力 vs 网络容量"中较小的一个限制。</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">考点：模拟 cwnd 变化过程</span><span class="slide-number" data-current="12" data-total="14"></span></div>
+  </section>
+
+  <!-- 13. 应用层 -->
+  <section class="slide" data-title="应用层">
+    <p class="kicker">11 · 应用层</p>
+    <h2 class="h2">DNS · HTTP · Email · FTP</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <h4>DNS</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li>层次域名 → IP：. → com → example → www</li>
+          <li>递归查询（客户 → 本地 DNS）+ 迭代查询（本地 DNS → 根 → TLD）</li>
+          <li>记录：A（IPv4）/ AAAA（IPv6）/ CNAME（别名）/ MX（邮件）/ NS（权威）</li>
+          <li>UDP 53 端口；区域传送用 TCP</li>
+        </ul>
+        <h4 class="mt-l">HTTP</h4>
+        <ul class="dim mt-s" style="font-size:13.5px;line-height:1.85">
+          <li>请求-响应模型，TCP 80（HTTPS 443）</li>
+          <li>方法：GET / POST / PUT / DELETE / HEAD / OPTIONS</li>
+          <li>状态码：2xx 成功 / 3xx 重定向 / 4xx 客户错 / 5xx 服务器错</li>
+          <li>HTTP/1.0 非持久 → 1.1 持久 + 流水 → 2.0 二进制多路复用 → 3.0 基于 QUIC/UDP</li>
+        </ul>
+      </div>
+      <div>
+        <h4>电子邮件</h4>
+        <table class="cmp-table mt-s">
+          <tr><th>协议</th><th>端口</th><th>方向</th></tr>
+          <tr><td>SMTP</td><td>25 / 465 / 587</td><td>发送（推）</td></tr>
+          <tr><td>POP3</td><td>110</td><td>下载到本地</td></tr>
+          <tr><td>IMAP</td><td>143</td><td>服务器留存 + 同步</td></tr>
+          <tr><td>MIME</td><td>—</td><td>多媒体扩展</td></tr>
+        </table>
+        <h4 class="mt-l">FTP / 一次访问网页发生了什么</h4>
+        <ol class="dim mt-s" style="font-size:13px;line-height:1.85">
+          <li>DNS：先查域名 → IP</li>
+          <li>TCP：三次握手 80 端口</li>
+          <li>HTTP：发 GET，收 HTML</li>
+          <li>解析 HTML → 同源请求 CSS / JS / 图片</li>
+          <li>TCP 四次挥手</li>
+        </ol>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">FTP 用两条 TCP：控制 21 + 数据 20</span><span class="slide-number" data-current="13" data-total="14"></span></div>
+  </section>
+
+  <!-- 14. 回顾 -->
+  <section class="slide" data-title="知识地图">
+    <p class="kicker">// summary</p>
+    <h2 class="h2">把整个网络体系一图回看。</h2>
+    <div class="grid g2 mt-l">
+      <div class="card">
+        <h4>每层在干什么</h4>
+        <ul class="dim mt-s" style="font-size:14px;line-height:2">
+          <li><b>应用</b> · 进程交互 / 报文</li>
+          <li><b>传输</b> · 端到端可靠 / 报文段</li>
+          <li><b>网络</b> · 主机到主机路由 / 数据报</li>
+          <li><b>链路</b> · 相邻节点 / 帧</li>
+          <li><b>物理</b> · 比特</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>三个最容易丢分的点</h4>
+        <ol class="dim mt-s" style="font-size:13.5px;line-height:1.9">
+          <li>OSI 与设备对应（中继器 ≠ 路由器）</li>
+          <li>子网掩码 / CIDR 计算</li>
+          <li>TCP 三/四次握手 Seq、Ack 的具体值</li>
+        </ol>
+        <h4 class="mt-l">三个常考公式</h4>
+        <p class="mono mt-s" style="background:var(--surface-2);padding:12px;border-radius:8px;font-size:13.5px;line-height:1.95">
+          奈奎斯特：C = 2W log₂V<br>
+          香农：C = W log₂(1+S/N)<br>
+          停-等 U = T<sub>d</sub>/(T<sub>d</sub>+RTT)
+        </p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="mono">三件套：协议 + 设备 + 计算</span><span class="slide-number" data-current="14" data-total="14"></span></div>
+  </section>
+
+</div>
+
+<div class="progress-bar"><span></span></div>
+<script src="../assets/runtime.js"></script>
+</body>
+</html>
