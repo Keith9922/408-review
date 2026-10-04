@@ -1,263 +1,172 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>考研 408 · 数学一 · 复习中心</title>
-<link rel="stylesheet" href="assets/fonts.css">
-<style>
-  :root{
-    --bg:#0b0d12; --bg-soft:#10131b; --surface:#161a25; --surface-2:#1d2230;
-    --border:rgba(255,255,255,.08); --border-strong:rgba(255,255,255,.16);
-    --text-1:#f4f5f8; --text-2:#a8adbe; --text-3:#6f7587;
-    --accent:#7aa2f7; --accent-2:#bb9af7; --accent-3:#f7768e;
-    --good:#9ece6a; --warn:#e0af68; --bad:#f7768e;
-    --grad:linear-gradient(135deg,#7aa2f7,#bb9af7 55%,#f7768e);
-    --grad-soft:linear-gradient(135deg,#1a1d2c,#231a2e 55%,#2a1e26);
-    --shadow:0 12px 40px rgba(0,0,0,.5), 0 2px 8px rgba(0,0,0,.3);
-    --shadow-lg:0 24px 72px rgba(0,0,0,.6), 0 8px 20px rgba(0,0,0,.4);
-    --radius:18px; --radius-sm:12px; --radius-lg:26px;
-    --font-sans:'Inter','Noto Sans SC',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
-    --font-serif:'Playfair Display','Noto Serif SC',Georgia,serif;
-    --font-mono:'JetBrains Mono','IBM Plex Mono',SFMono-Regular,Menlo,monospace;
-  }
-  *,*::before,*::after{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--text-1);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;line-height:1.6}
-  body{
-    background:
-      radial-gradient(1200px 600px at 80% -10%,rgba(122,162,247,.15),transparent),
-      radial-gradient(900px 500px at -10% 30%,rgba(187,154,247,.12),transparent),
-      radial-gradient(800px 500px at 50% 110%,rgba(247,118,142,.10),transparent),
-      var(--bg);
-    min-height:100vh;
-  }
-  a{color:var(--accent);text-decoration:none}
-  .wrap{max-width:1280px;margin:0 auto;padding:0 36px}
-
-  /* ===== HERO ===== */
-  .hero{padding:96px 0 60px;position:relative}
-  .hero .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:24px;display:flex;gap:12px;align-items:center}
-  .hero .kicker::before{content:"";width:36px;height:2px;background:var(--accent);display:block}
-  .hero h1{font-family:var(--font-serif);font-size:96px;line-height:.98;font-weight:800;letter-spacing:-.04em;margin:0 0 28px;color:var(--text-1)}
-  .hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-  .hero .lede{font-size:22px;line-height:1.55;color:var(--text-2);max-width:64ch;font-weight:300}
-  .hero .meta{display:flex;gap:32px;margin-top:36px;flex-wrap:wrap}
-  .hero .meta b{font-family:var(--font-serif);font-size:40px;font-weight:700;color:var(--text-1);display:block;line-height:1}
-  .hero .meta span{font-size:13px;color:var(--text-3);letter-spacing:.06em;text-transform:uppercase;margin-top:6px;display:block}
-
-  /* ===== SECTION TITLE ===== */
-  .sec-title{display:flex;align-items:baseline;gap:16px;margin:64px 0 28px;padding-bottom:14px;border-bottom:1px solid var(--border)}
-  .sec-title h2{font-family:var(--font-serif);font-size:38px;font-weight:700;margin:0;letter-spacing:-.02em}
-  .sec-title .badge{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-3);padding:5px 12px;border:1px solid var(--border);border-radius:999px}
-  .sec-title .right{margin-left:auto;color:var(--text-3);font-size:13px}
-
-  /* ===== SUBJECT CARDS ===== */
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  @media (max-width:1080px){.grid{grid-template-columns:repeat(2,1fr)}}
-  @media (max-width:720px){.grid{grid-template-columns:1fr}}
-
-  .card{
-    position:relative;display:flex;flex-direction:column;
-    padding:30px 28px 28px;border-radius:var(--radius);
-    background:linear-gradient(180deg,var(--surface),var(--bg-soft));
-    border:1px solid var(--border);box-shadow:var(--shadow);
-    transition:transform .35s cubic-bezier(.4,0,.2,1), box-shadow .35s, border-color .35s;
-    overflow:hidden;text-decoration:none;color:inherit;
-    min-height:380px;
-  }
-  .card::before{content:"";position:absolute;inset:0;background:var(--accent-fade);opacity:.0;transition:opacity .35s;pointer-events:none}
-  .card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:var(--shadow-lg);text-decoration:none}
-  .card:hover::before{opacity:.15}
-
-  .card .num{font-family:var(--font-mono);font-size:13px;color:var(--text-3);letter-spacing:.1em}
-  .card .icon{
-    width:64px;height:64px;border-radius:16px;
-    display:flex;align-items:center;justify-content:center;
-    background:var(--icon-bg);margin:18px 0 22px;
-    font-size:34px;line-height:1;
-  }
-  .card h3{font-family:var(--font-serif);font-size:32px;font-weight:700;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
-  .card .sub{font-size:14px;color:var(--text-3);letter-spacing:.02em;margin-bottom:14px}
-  .card .desc{font-size:15px;line-height:1.6;color:var(--text-2);margin:0 0 20px;flex:1}
-  .card ul{list-style:none;padding:0;margin:0 0 20px;font-size:13px;color:var(--text-2);display:flex;flex-wrap:wrap;gap:6px}
-  .card ul li{padding:4px 10px;border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,.02)}
-  .card .enter{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--accent);font-family:var(--font-mono);letter-spacing:.05em}
-  .card .enter::after{content:"→";transition:transform .3s}
-  .card:hover .enter::after{transform:translateX(6px)}
-
-  /* per-card accents */
-  .card.ds   { --accent:#7aa2f7; --icon-bg:linear-gradient(135deg,#1e2a4a,#2a3a64); --accent-fade:radial-gradient(400px 200px at 100% 0%,rgba(122,162,247,.4),transparent) }
-  .card.os   { --accent:#9ece6a; --icon-bg:linear-gradient(135deg,#1e3a25,#2a5236); --accent-fade:radial-gradient(400px 200px at 100% 0%,rgba(158,206,106,.4),transparent) }
-  .card.coa  { --accent:#e0af68; --icon-bg:linear-gradient(135deg,#3a2a14,#5a3f1f); --accent-fade:radial-gradient(400px 200px at 100% 0%,rgba(224,175,104,.4),transparent) }
-  .card.net  { --accent:#bb9af7; --icon-bg:linear-gradient(135deg,#2a1e3e,#3e2c5a); --accent-fade:radial-gradient(400px 200px at 100% 0%,rgba(187,154,247,.4),transparent) }
-  .card.math { --accent:#f7768e; --icon-bg:linear-gradient(135deg,#3e1e26,#5a2c39); --accent-fade:radial-gradient(400px 200px at 100% 0%,rgba(247,118,142,.4),transparent) }
-  .card.tips { --accent:#7dcfff; --icon-bg:linear-gradient(135deg,#143240,#1f4a5e); --accent-fade:radial-gradient(400px 200px at 100% 0%,rgba(125,207,255,.4),transparent) }
-
-  /* ===== ROADMAP ===== */
-  .roadmap{margin:60px 0 24px;padding:36px;border-radius:var(--radius-lg);background:linear-gradient(180deg,var(--surface-2),var(--bg-soft));border:1px solid var(--border)}
-  .roadmap h3{font-family:var(--font-serif);font-size:28px;margin:0 0 22px;font-weight:700}
-  .roadmap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-  @media (max-width:980px){.roadmap-grid{grid-template-columns:repeat(2,1fr)}}
-  .stage{padding:18px;border-left:3px solid var(--accent);background:rgba(255,255,255,.02);border-radius:0 8px 8px 0}
-  .stage b{display:block;font-size:14px;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;font-family:var(--font-mono);margin-bottom:8px}
-  .stage h4{font-size:18px;margin:0 0 6px;font-weight:600}
-  .stage p{font-size:13px;color:var(--text-2);margin:0;line-height:1.55}
-
-  /* ===== FOOTER ===== */
-  footer{margin-top:80px;padding:48px 0 40px;border-top:1px solid var(--border);color:var(--text-3);font-size:13px;text-align:center}
-  footer .tagline{font-family:var(--font-serif);font-size:24px;color:var(--text-2);margin-bottom:18px;font-style:italic}
-  footer .links{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;font-family:var(--font-mono);font-size:12px;letter-spacing:.05em}
-  footer .links a{color:var(--text-3)}
-  footer .links a:hover{color:var(--accent)}
-
-  /* fade-in on load */
-  @keyframes rise { from {opacity:0;transform:translateY(20px)} to {opacity:1;transform:translateY(0)} }
-  .anim-rise{animation:rise .9s cubic-bezier(.2,.65,.3,1) both}
-  .delay-1{animation-delay:.08s} .delay-2{animation-delay:.16s} .delay-3{animation-delay:.24s}
-  .delay-4{animation-delay:.32s} .delay-5{animation-delay:.40s} .delay-6{animation-delay:.48s}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="计算机 408 高频考点学习地图：数据结构、操作系统、计算机组成原理与计算机网络。">
+  <title>408 学习地图 · 先学会，再刷题</title>
+  <script>
+    try {
+      var savedPreferences = JSON.parse(localStorage.getItem('kaoyan408-study:v1:preferences') || '{}');
+      if (savedPreferences.theme === 'light' || savedPreferences.theme === 'dark') {
+        document.documentElement.dataset.theme = savedPreferences.theme;
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
 
-<div class="wrap">
-
-  <section class="hero">
-    <p class="kicker anim-rise">考研复习中心 · 408 + 数学一</p>
-    <h1 class="anim-rise delay-1">向上生长，<br><span class="grad">为热爱所驱动</span>。</h1>
-    <p class="lede anim-rise delay-2">这是一份为计算机科学与技术专业研究生入学考试打造的图文复习站。我们用结构化的 PPT 网页把核心知识点拆解、可视化、串联，让你随时回到任何一个考点的现场。</p>
-    <div class="meta anim-rise delay-3">
-      <div><b>5</b><span>科 · Subjects</span></div>
-      <div><b>150+</b><span>核心知识点 · Topics</span></div>
-      <div><b>∞</b><span>反复阅读 · Re-read</span></div>
-      <div><b>2026</b><span>大纲 · Syllabus</span></div>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="408 学习地图首页">
+        <span class="brand__mark" aria-hidden="true">408</span>
+        <span class="brand__text">408 学习地图</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#priority">高频主线</a>
+        <a href="#subjects">四科资料</a>
+        <a href="#method">学习闭环</a>
+        <button class="appearance-toggle" type="button" data-theme-toggle aria-label="切换为深色外观" title="切换外观">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.64 5.64 7.2 7.2M16.8 16.8l1.56 1.56M18.36 5.64 16.8 7.2M7.2 16.8l-1.56 1.56"/><circle cx="12" cy="12" r="4.1"/></svg>
+        </button>
+      </nav>
     </div>
-  </section>
+  </header>
 
-  <div class="sec-title">
-    <h2>专业课 · 408</h2>
-    <span class="badge">data structure · OS · COA · Network</span>
-    <span class="right">满分 150 · 时长 180 min</span>
-  </div>
-
-  <div class="grid">
-
-    <a class="card ds" href="data-structure/index.html">
-      <span class="num">01 / DATA-STRUCTURE</span>
-      <div class="icon">🧬</div>
-      <h3>数据结构</h3>
-      <div class="sub">Data Structure · 约 45 分</div>
-      <p class="desc">从顺序表、链表、栈队列到树和图，再到查找与排序。一切算法都从这里出发。</p>
-      <ul>
-        <li>30 张</li><li>线性表</li><li>栈/队列</li><li>树/二叉树</li><li>图</li><li>查找</li><li>排序</li><li>代码</li>
-      </ul>
-      <span class="enter">进入复习</span>
-    </a>
-
-    <a class="card os" href="operating-system/index.html">
-      <span class="num">02 / OPERATING-SYSTEM</span>
-      <div class="icon">⚙️</div>
-      <h3>操作系统</h3>
-      <div class="sub">Operating System · 约 35 分</div>
-      <p class="desc">进程与线程、调度、同步、内存、文件、设备 —— 计算机如何"自我管理"的故事。</p>
-      <ul>
-        <li>28 张</li><li>进程</li><li>同步</li><li>调度</li><li>死锁</li><li>内存</li><li>虚存</li><li>文件/IO</li>
-      </ul>
-      <span class="enter">进入复习</span>
-    </a>
-
-    <a class="card coa" href="computer-organization/index.html">
-      <span class="num">03 / ORGANIZATION</span>
-      <div class="icon">🔌</div>
-      <h3>计算机组成原理</h3>
-      <div class="sub">Computer Organization · 约 45 分</div>
-      <p class="desc">从 0/1 出发，构建寄存器、Cache、CPU、流水线、总线和 IO，理解程序怎么真正"跑起来"。</p>
-      <ul>
-        <li>28 张</li><li>数据表示</li><li>存储</li><li>Cache</li><li>指令</li><li>CPU</li><li>流水线</li><li>总线/IO</li>
-      </ul>
-      <span class="enter">进入复习</span>
-    </a>
-
-    <a class="card net" href="computer-network/index.html">
-      <span class="num">04 / NETWORK</span>
-      <div class="icon">🌐</div>
-      <h3>计算机网络</h3>
-      <div class="sub">Computer Network · 约 25 分</div>
-      <p class="desc">五层模型一层层打开 —— 物理层的电流，链路层的帧，IP 的路由，TCP 的握手，HTTP 的请求。</p>
-      <ul>
-        <li>28 张</li><li>物理/链路</li><li>IP/路由</li><li>TCP/UDP</li><li>HTTP/DNS</li><li>子网</li><li>CRC</li>
-      </ul>
-      <span class="enter">进入复习</span>
-    </a>
-
-    <a class="card math" href="math/index.html">
-      <span class="num">05 / MATHEMATICS</span>
-      <div class="icon">∫</div>
-      <h3>数学一</h3>
-      <div class="sub">Mathematics I · 满分 150</div>
-      <p class="desc">高数（56%）+ 线代（22%）+ 概率统计（22%）。三大基石，是工科考研里最硬的硬骨头。</p>
-      <ul>
-        <li>36 张</li><li>极限/导数</li><li>积分</li><li>多元/级数</li><li>线代</li><li>特征值</li><li>概率统计</li><li>MathJax</li>
-      </ul>
-      <span class="enter">进入复习</span>
-    </a>
-
-    <a class="card tips" href="#study-tips">
-      <span class="num">06 / STUDY-PLAN</span>
-      <div class="icon">📚</div>
-      <h3>学习建议</h3>
-      <div class="sub">How to use · 复习节奏</div>
-      <p class="desc">一站式建议：怎么排进度、怎么做笔记、怎么真题反推考点、用这个站点的最优姿势。</p>
-      <ul>
-        <li>基础</li><li>强化</li><li>真题</li><li>冲刺</li><li>记忆曲线</li><li>错题复盘</li>
-      </ul>
-      <span class="enter">向下阅读</span>
-    </a>
-
-  </div>
-
-  <div class="sec-title" id="study-tips">
-    <h2>三阶段复习路线</h2>
-    <span class="badge">basics → intensive → mock</span>
-  </div>
-
-  <div class="roadmap">
-    <div class="roadmap-grid">
-      <div class="stage" style="--accent:#7aa2f7">
-        <b>Mar – Jun</b>
-        <h4>基础阶段</h4>
-        <p>过教材 + 视频课，建立完整知识图谱。每个学科按这里的卡片顺序通读 1 遍。</p>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Computer Science 408 · 高频优先</p>
+        <h1 id="hero-title">先把主线学会，再开始刷题。</h1>
+        <p class="hero__lede">四科不再是四堆孤立知识点。先抓链表、PV、Cache、TCP 这些稳定高频母题，理解机制，手推一遍，再用真题把它们连成网。</p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#subjects">从四科高频开始</a>
+          <a class="button button--secondary" data-continue href="data-structure/index.html">继续上次学习</a>
+        </div>
+        <div class="hero__meta" aria-label="资料概况">
+          <span><i aria-hidden="true"></i>四科完整覆盖</span>
+          <span><i aria-hidden="true"></i>114 个知识卡片</span>
+          <span><i aria-hidden="true"></i>进度保存在本机</span>
+        </div>
       </div>
-      <div class="stage" style="--accent:#9ece6a">
-        <b>Jul – Sep</b>
-        <h4>强化阶段</h4>
-        <p>专题刷题，把公式推导、算法手写一遍。本站每一页都可以作为"自测卡片"对照。</p>
+
+      <aside class="today-card" aria-labelledby="today-title">
+        <div class="today-card__top">
+          <div>
+            <p class="today-card__label">第一轮 · 先学这些</p>
+            <h2 id="today-title">四条 S 级主线</h2>
+          </div>
+          <span class="today-card__badge">高频优先</span>
+        </div>
+        <ol class="today-list">
+          <li><span class="today-list__n">01</span><span><strong>树、图、查找与排序</strong><small>数据结构 · 先会手算和复杂度</small></span><span class="today-list__tag">DS</span></li>
+          <li><span class="today-list__n">02</span><span><strong>调度、PV、死锁、虚存</strong><small>操作系统 · 先画状态与时间线</small></span><span class="today-list__tag">OS</span></li>
+          <li><span class="today-list__n">03</span><span><strong>Cache、指令、CPU、流水线</strong><small>组成原理 · 沿一条指令串起来</small></span><span class="today-list__tag">CO</span></li>
+          <li><span class="today-list__n">04</span><span><strong>子网、可靠传输与 TCP</strong><small>计算机网络 · 用网页访问串五层</small></span><span class="today-list__tag">CN</span></li>
+        </ol>
+      </aside>
+    </section>
+
+    <section class="section section--tinted" id="priority" aria-labelledby="priority-title">
+      <div class="section__inner">
+        <div class="section__head">
+          <h2 id="priority-title">高频，不等于死记。</h2>
+          <p>先掌握每科最能迁移的母题：知道它解决什么问题、状态怎样变化、公式什么时候能用。精确题频会随年份波动，所以这里用 S/A/B 级，不伪造“出现次数”。</p>
+        </div>
+        <div class="priority-grid">
+          <article class="priority-item"><span class="priority-item__subject">Data Structure</span><h3>数据怎么组织，算法怎样保持不变量</h3><p>链表指针、二叉树递归、图算法、散列与三大排序。</p></article>
+          <article class="priority-item"><span class="priority-item__subject">Operating System</span><h3>资源怎样被多个执行流安全共享</h3><p>状态调度、PV 约束、死锁、页表与页面置换。</p></article>
+          <article class="priority-item"><span class="priority-item__subject">Organization</span><h3>一条指令怎样在硬件上真正跑起来</h3><p>补码、Cache、寻址、数据通路与流水线冒险。</p></article>
+          <article class="priority-item"><span class="priority-item__subject">Network</span><h3>一段数据怎样跨层、跨网络到达进程</h3><p>CRC/窗口、IPv4/CIDR、TCP 可靠与拥塞控制。</p></article>
+        </div>
       </div>
-      <div class="stage" style="--accent:#e0af68">
-        <b>Oct – Nov</b>
-        <h4>真题阶段</h4>
-        <p>近 10 年 408 + 数一真题严格计时，错题回到对应学科的对应页二次复盘。</p>
+    </section>
+
+    <section class="section" id="subjects" aria-labelledby="subjects-title">
+      <div class="section__inner">
+        <div class="section__head">
+          <h2 id="subjects-title">四科，从最值钱的地方开始。</h2>
+          <p>每个学科页默认是连续阅读模式：能滚动、回看、用目录跳转；也可以切回卡片模式。阅读位置和“已掌握”由你自己标记，不会把“看过”冒充“学会”。</p>
+        </div>
+
+        <div class="course-grid">
+          <article class="course-card course-card--ds" data-course="data-structure" data-total="30">
+            <div class="course-card__head"><span class="course-card__mark" aria-hidden="true">DS</span><span class="course-card__score">约 45 分 · 30 节</span></div>
+            <h3>数据结构</h3>
+            <p class="course-card__desc">从链表的指针不变量，到树与图的递归/遍历，再到查找和排序的完整做题框架。</p>
+            <div class="course-card__topics" aria-label="高频模块"><span>链表</span><span>二叉树</span><span>图</span><span>查找</span><span>排序</span></div>
+            <div class="course-card__footer">
+              <div class="course-progress"><div class="course-progress__label"><span>已掌握</span><span data-course-count>0 / 30</span></div><div class="course-progress__track"><span class="course-progress__fill" data-course-fill></span></div></div>
+              <a class="course-card__link" data-course-link href="data-structure/index.html">开始学习</a>
+            </div>
+          </article>
+
+          <article class="course-card course-card--os" data-course="operating-system" data-total="28">
+            <div class="course-card__head"><span class="course-card__mark" aria-hidden="true">OS</span><span class="course-card__score">约 35 分 · 28 节</span></div>
+            <h3>操作系统</h3>
+            <p class="course-card__desc">把进程状态、同步约束、死锁和虚拟内存串成一条“资源如何被管理”的主线。</p>
+            <div class="course-card__topics" aria-label="高频模块"><span>调度</span><span>PV</span><span>死锁</span><span>虚拟内存</span></div>
+            <div class="course-card__footer">
+              <div class="course-progress"><div class="course-progress__label"><span>已掌握</span><span data-course-count>0 / 28</span></div><div class="course-progress__track"><span class="course-progress__fill" data-course-fill></span></div></div>
+              <a class="course-card__link" data-course-link href="operating-system/index.html">开始学习</a>
+            </div>
+          </article>
+
+          <article class="course-card course-card--co" data-course="computer-organization" data-total="28">
+            <div class="course-card__head"><span class="course-card__mark" aria-hidden="true">CO</span><span class="course-card__score">约 45 分 · 28 节</span></div>
+            <h3>计算机组成原理</h3>
+            <p class="course-card__desc">沿“一条指令的一生”理解地址、Cache、寻址、数据通路、流水线、中断和 DMA。</p>
+            <div class="course-card__topics" aria-label="高频模块"><span>补码/浮点</span><span>Cache</span><span>CPU</span><span>流水线</span></div>
+            <div class="course-card__footer">
+              <div class="course-progress"><div class="course-progress__label"><span>已掌握</span><span data-course-count>0 / 28</span></div><div class="course-progress__track"><span class="course-progress__fill" data-course-fill></span></div></div>
+              <a class="course-card__link" data-course-link href="computer-organization/index.html">开始学习</a>
+            </div>
+          </article>
+
+          <article class="course-card course-card--net" data-course="computer-network" data-total="28">
+            <div class="course-card__head"><span class="course-card__mark" aria-hidden="true">CN</span><span class="course-card__score">约 25 分 · 28 节</span></div>
+            <h3>计算机网络</h3>
+            <p class="course-card__desc">用网页访问串起五层，再集中攻克 CRC、窗口、IPv4/CIDR 和 TCP 全套机制。</p>
+            <div class="course-card__topics" aria-label="高频模块"><span>可靠传输</span><span>子网</span><span>以太网</span><span>TCP</span></div>
+            <div class="course-card__footer">
+              <div class="course-progress"><div class="course-progress__label"><span>已掌握</span><span data-course-count>0 / 28</span></div><div class="course-progress__track"><span class="course-progress__fill" data-course-fill></span></div></div>
+              <a class="course-card__link" data-course-link href="computer-network/index.html">开始学习</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="extra-course">
+          <div><h3>数学一 · 配套复习</h3><p>高数、线代和概率统计仍保留在站点中，作为 408 之外的补充课程。</p></div>
+          <a href="math/index.html">进入数学一 ›</a>
+        </div>
       </div>
-      <div class="stage" style="--accent:#f7768e">
-        <b>Dec</b>
-        <h4>冲刺阶段</h4>
-        <p>抓高频考点、易错点、模拟卷。本站作为最后通关前的"5 分钟极速回顾"工具。</p>
+    </section>
+
+    <section class="section section--tinted" id="method" aria-labelledby="method-title">
+      <div class="section__inner">
+        <div class="section__head">
+          <h2 id="method-title">“学会”需要一个闭环。</h2>
+          <p>看懂只完成了第一步。每一节都用同一套动作收尾，才能从“有印象”走到“能在考场上输出”。</p>
+        </div>
+        <div class="learning-loop">
+          <article class="loop-step"><span class="loop-step__n">01</span><h3>理解</h3><p>用自己的话说清它解决什么问题，以及核心机制为什么成立。</p></article>
+          <article class="loop-step"><span class="loop-step__n">02</span><h3>闭卷</h3><p>合上资料，写出公式、不变量、状态图或协议时序。</p></article>
+          <article class="loop-step"><span class="loop-step__n">03</span><h3>做题</h3><p>用 5～10 道同类题验证，会算、会画、会解释边界。</p></article>
+          <article class="loop-step"><span class="loop-step__n">04</span><h3>复盘</h3><p>把错误归因到概念、建模、计算或审题，隔天再回忆一次。</p></article>
+        </div>
       </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>408 学习地图 · 以 2026 大纲为范围底稿，报考年度新版发布后请再次核对。</p>
+      <p><a href="#main">回到顶部</a></p>
     </div>
-  </div>
-
-  <footer>
-    <div class="tagline">"The best time to plant a tree was 20 years ago. The second best time is now."</div>
-    <div class="links">
-      <a href="data-structure/index.html">DS</a>
-      <a href="operating-system/index.html">OS</a>
-      <a href="computer-organization/index.html">COA</a>
-      <a href="computer-network/index.html">NET</a>
-      <a href="math/index.html">MATH</a>
-    </div>
-    <p style="margin-top:24px;color:var(--text-3)">基于公开教材与社区笔记整理 · 仅供个人学习使用 · Updated 2026</p>
   </footer>
 
-</div>
-
+  <script src="assets/home.js"></script>
 </body>
 </html>

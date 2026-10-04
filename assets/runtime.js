@@ -262,11 +262,24 @@
         requestAnimationFrame(tick);
       });
 
+      // Small public event surface for optional study-reader chrome.
+      window.dispatchEvent(new CustomEvent('html-ppt:slidechange', {
+        detail: { index: n, total: total }
+      }));
+
       // Broadcast to other window (audience ↔ presenter)
       if (!fromRemote && bc) {
         bc.postMessage({ type: 'go', idx: n });
       }
     }
+
+    // Let external, dependency-free controls navigate without reaching into
+    // this closure. The event is intentionally tiny so the deck still works
+    // unchanged when no study-reader UI is present.
+    window.addEventListener('html-ppt:navigate', function (event) {
+      const target = event && event.detail ? Number(event.detail.index) : NaN;
+      if (Number.isFinite(target)) go(target);
+    });
 
     /* ===== listen for remote navigation / theme changes ===== */
     if (bc) {
@@ -933,6 +946,11 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.metaKey||e.ctrlKey||e.altKey) return;
+      // Reading mode uses native page scrolling. Interactive controls must
+      // also keep Enter/Space instead of advancing the presentation.
+      if (document.documentElement.getAttribute('data-study-mode') === 'reader') return;
+      if (e.target && e.target.closest &&
+          e.target.closest('a,button,input,select,textarea,[contenteditable="true"],[role="button"]')) return;
       switch (e.key) {
         case 'ArrowRight': case ' ': case 'PageDown': case 'Enter': go(idx+1); e.preventDefault(); break;
         case 'ArrowLeft': case 'PageUp': case 'Backspace': go(idx-1); e.preventDefault(); break;
